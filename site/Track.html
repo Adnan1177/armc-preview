@@ -48,6 +48,7 @@ a{color:var(--acc)}a:hover{color:var(--fg)}
 .dline{height:2px;background:repeating-linear-gradient(90deg,rgba(var(--ln),.35) 0 8px,transparent 8px 16px);animation:dash 2.5s linear infinite}
 /* capsule header */
 .capsule{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(26,43,40,0.72);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 22px 8px 8px;box-shadow:0 24px 50px -24px rgba(0,0,0,0.6)}
+.th.light .capsule{background:rgba(31,58,53,0.92);border-color:rgba(255,255,255,0.1);box-shadow:0 24px 50px -22px rgba(26,43,40,0.55)}
 .pl{font-family:inherit;font-size:15px;color:#FFFFFF;text-decoration:none;padding:10px 18px;border-radius:999px;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .25s,color .25s;white-space:nowrap}
 .pl:hover{background:rgba(255,255,255,.1);color:#FFFFFF}
 .pl.on{background:#FFC800;color:#2B4944;font-weight:600}.pl.on:hover{color:#2B4944}
@@ -215,7 +216,7 @@ window.Component = Component;
 <body>
 <template id="dc-tpl">
 
-<div dir="rtl" class="th {{themeCls}}" style="font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif; color: var(--fg); background: var(--bg); min-height: 100vh; position: relative; overflow-x: hidden">
+<div dir="rtl" class="th {{themeCls}}" style="font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif; color: var(--fg); background: var(--bg); min-height: 100vh; position: relative; overflow-x: clip">
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: var(--tex); background: repeating-radial-gradient(circle at 30% 20%, rgba(var(--ln),0.025) 0 1px, transparent 1px 3px)"></div>
 <sc-if value="{{notice}}" hint-placeholder-val="{{ true }}">
 <div role="note" style="position: relative; z-index: 41; background: #0F1B19; color: #FFC800; padding: 8px 24px; text-align: center; font-size: 13px; line-height: 1.7">تصميم أولي للعرض فقط — جميع الحقوق محفوظة © 2026 للمهندس عدنان البنا. يُمنع نسخ هذا التصميم أو استخدامه أو تنفيذه لدى أي جهة أخرى دون إذن كتابي مسبق.</div>
