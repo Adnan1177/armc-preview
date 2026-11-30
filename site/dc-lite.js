@@ -93,7 +93,7 @@
   function render() {
     const saved = {};
     root.querySelectorAll('input,select,textarea').forEach((el, i) => {
-      saved[fieldKey(el, i)] = el.type === 'checkbox' ? el.checked : el.value;
+      if (el.type === 'file') return; saved[fieldKey(el, i)] = el.type === 'checkbox' ? el.checked : el.value;
     });
     if (rendered) root.classList.add('rerender');
     rendered = true;
@@ -104,7 +104,7 @@
     root.replaceChildren(...holder.childNodes);
     root.querySelectorAll('input,select,textarea').forEach((el, i) => {
       const k = fieldKey(el, i);
-      if (k in saved) { if (el.type === 'checkbox') el.checked = saved[k]; else el.value = saved[k]; }
+      if (el.type === 'file') return; if (k in saved) { if (el.type === 'checkbox') el.checked = saved[k]; else el.value = saved[k]; }
     });
   }
 

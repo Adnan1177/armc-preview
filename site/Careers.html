@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أفكار الريادة — انضم إلينا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;family=IBM+Plex+Sans:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#F7F2EB}
+.th{--bg:#1A2B28;--bg3:#1E322F;--fg:#FFFFFF;--fg2:#D3E0DC;--fg3:#B9CCC7;--acc:#FFC800;--acc2:#FFC800;--ln:255,255,255;--logo:#FFFFFF;--wa:#7FD9A6;--tglow:0 0 40px rgba(255,200,0,0.45);--tglow2:0 0 30px rgba(255,200,0,0.4);--card:rgba(var(--ln),0.05);--soft:rgba(var(--ln),0.04);--shadow:0 30px 80px -30px rgba(0,0,0,0.6);--tex:.5;--glow:1}
+.th.light{--bg:#F7F2EB;--bg3:#FFFFFF;--fg:#1F2D2A;--fg2:#3E524E;--fg3:#4A5E5A;--acc:#A84F00;--acc2:#2B4944;--ln:43,73,68;--logo:#2B4944;--wa:#1E7A47;--tglow:none;--tglow2:none;--card:#FFFFFF;--soft:#EFE8DC;--shadow:0 30px 70px -36px rgba(43,73,68,0.45);--tex:0;--glow:.55}
+.th .keepdark,.th.light .keepdark{--bg:#1A2B28;--fg:#FFFFFF;--fg2:#D3E0DC;--fg3:#B9CCC7;--acc:#FFC800;--ln:255,255,255;--logo:#FFFFFF}
+.th.light .keepdark{background:#233B37 !important}
+.th{transition:background .4s,color .4s}
+body:has(.th:not(.light)){background:#1A2B28}
+a{color:var(--acc)}a:hover{color:var(--fg)}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.08)}}
+@keyframes breathe{0%,100%{filter:drop-shadow(0 0 18px rgba(255,200,0,.45))}50%{filter:drop-shadow(0 0 42px rgba(255,200,0,.85))}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,165,95,.5)}100%{box-shadow:0 0 0 20px rgba(37,165,95,0)}}
+@keyframes shine{from{transform:translateX(120%) skewX(-20deg)}to{transform:translateX(-220%) skewX(-20deg)}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes sheet{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes dash{to{background-position:-40px 0}}
+.up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+.spin{animation:spin 100s linear infinite}.spin-r{animation:spin 140s linear infinite reverse}
+.glow{animation:glow 7s ease-in-out infinite}
+.breathe{animation:breathe 4s ease-in-out infinite}
+.wa{animation:ring 2.4s ease-out infinite}
+.drop{animation:drop .35s cubic-bezier(.2,.7,.2,1) both}
+.sheet{animation:sheet .4s cubic-bezier(.2,.7,.2,1) both}
+.btn{transition:transform .25s ease,box-shadow .25s ease;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
+.btn-y::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.5s ease-in-out infinite}
+.navl{position:relative;transition:color .2s}
+.navl::after{content:"";position:absolute;right:0;bottom:-6px;height:2px;width:0;background:#FFC800;transition:width .3s}
+.navl:hover{color:#FFC800 !important}.navl:hover::after{width:100%}
+.glass{transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .45s,box-shadow .45s}
+.glass:hover{transform:translateY(-8px);border-color:rgba(255,200,0,.55) !important;box-shadow:0 30px 60px -24px rgba(255,200,0,.25)}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--acc);font-weight:600}
+.eyebrow b{font-family:'IBM Plex Sans',sans-serif;font-weight:500}
+.eyebrow i{width:48px;height:1px;background:var(--acc);display:inline-block}
+.step .dot{transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
+.step:hover .dot{transform:scale(1.1);background:#FFC800;color:#1A2B28}
+.dline{height:2px;background:repeating-linear-gradient(90deg,rgba(var(--ln),.35) 0 8px,transparent 8px 16px);animation:dash 2.5s linear infinite}
+/* capsule header */
+.capsule{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(26,43,40,0.72);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 22px 8px 8px;box-shadow:0 24px 50px -24px rgba(0,0,0,0.6)}
+.pl{font-family:inherit;font-size:15px;color:#FFFFFF;text-decoration:none;padding:10px 18px;border-radius:999px;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .25s,color .25s;white-space:nowrap}
+.pl:hover{background:rgba(255,255,255,.1);color:#FFFFFF}
+.pl.on{background:#FFC800;color:#2B4944;font-weight:600}.pl.on:hover{color:#2B4944}
+.pl svg{transition:transform .3s}
+.ib{display:inline-flex;align-items:center;gap:8px;color:#FFFFFF;text-decoration:none;font-size:15px;padding:6px 14px 6px 6px;border-radius:999px;transition:background .25s;white-space:nowrap}
+.ib:hover{background:rgba(255,255,255,.08);color:#FFFFFF}
+.ib span.c,.icon-b{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.icon-b{background:transparent;color:#FFFFFF;cursor:pointer;padding:0;font-family:inherit;transition:background .25s}
+.icon-b:hover{background:rgba(255,255,255,.1)}
+.cta1{display:inline-flex;align-items:center;gap:10px;background:#FFC800;color:#2B4944;text-decoration:none;font-weight:700;font-size:15px;padding:6px 6px 6px 18px;padding-inline-start:20px;border-radius:999px;white-space:nowrap;position:relative;overflow:hidden}
+.cta1:hover{color:#2B4944}
+.cta1 span.c{width:36px;height:36px;border-radius:50%;background:#2B4944;color:#FFC800;display:inline-flex;align-items:center;justify-content:center;transition:transform .3s}
+.cta1:hover span.c{transform:translateX(-4px)}
+.tcol .tt{display:flex;align-items:center;gap:12px;text-decoration:none;color:#2B4944;font-weight:700;font-size:17px}
+.tcol .tt:hover{color:#A84F00}
+.icb{width:44px;height:44px;border-radius:14px;background:#2B4944;display:inline-flex;align-items:center;justify-content:center;flex:none;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.tcol:hover .icb{transform:rotate(-10deg) scale(1.06)}
+.sub{display:flex;align-items:center;gap:10px;text-decoration:none;padding:7px 0;font-size:15px;color:#1F2D2A;transition:color .2s,transform .25s}
+.sub:hover{color:#A84F00;transform:translateX(-4px)}
+.sub i{width:6px;height:6px;border-radius:50%;background:#D96C00;flex:none;display:inline-block}
+.ml{display:flex;align-items:center;justify-content:space-between;padding:16px 4px;border-bottom:1px solid #E9E2D6;font-size:19px;font-weight:600;color:#2B4944;text-decoration:none}
+.mbtn{display:none !important}
+@keyframes nodepulse{0%{box-shadow:0 0 0 0 rgba(255,200,0,.6),0 0 30px rgba(255,200,0,.6)}100%{box-shadow:0 0 0 22px rgba(255,200,0,0),0 0 30px rgba(255,200,0,.6)}}
+.node{transition:transform .3s,background .3s,color .3s}.node:hover{transform:scale(1.08)}
+.node-on{animation:nodepulse 2s ease-out infinite}
+@keyframes drawer{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.drawer{animation:drawer .5s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+@media (max-width: 1060px){.hnav{display:none !important}.mbtn{display:inline-flex !important}.megap{display:none !important}}
+@media (max-width: 640px){h1{font-size:44px !important}h2{font-size:30px !important}section{padding-left:16px !important;padding-right:16px !important}.ib{display:none}.cta1 .t2{display:none}.capsule{padding:6px 10px 6px 6px}.hv{min-height:320px !important;zoom:.78}.ring{zoom:.64}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}
+.fl{display:flex;flex-direction:column;gap:8px;min-width:0}.full{grid-column:1/-1}
+.lb{font-weight:600;font-size:15px;color:var(--fg)}.lb em{color:#E07B1F;font-style:normal}.lb small{font-weight:400;color:var(--fg3);font-size:13px}
+.in{font-family:inherit;font-size:16px;padding:14px 16px;border:1.5px solid rgba(var(--ln),0.22);border-radius:14px;background:var(--bg3);color:var(--fg);outline:none;transition:border-color .2s,box-shadow .2s;width:100%;box-sizing:border-box}
+.in:focus{border-color:#FFC800 !important;box-shadow:0 0 0 4px rgba(255,200,0,.2)}
+.in::placeholder{color:var(--fg3);opacity:.75}
+.ltr{direction:ltr;text-align:right;font-family:'IBM Plex Sans',sans-serif}
+select.in{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:22px 52%,16px 52%;background-size:6px 6px;background-repeat:no-repeat}
+textarea.in{resize:vertical;min-height:120px;line-height:1.8}
+.er{color:#E07B1F;font-size:13px;font-weight:600}
+.hint{color:var(--fg3);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font-family:inherit;font-size:15px;font-weight:600;color:var(--fg);background:var(--bg3);border:1.5px solid rgba(var(--ln),0.22);border-radius:999px;padding:11px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-align:right;transition:border-color .2s,background .2s,transform .2s}
+.opt:hover{border-color:rgba(255,200,0,.6);transform:translateY(-1px)}
+.opt::before{content:"";width:18px;height:18px;border:2px solid rgba(var(--ln),.45);border-radius:50%;flex:none;box-sizing:border-box;transition:all .2s}
+.opt.m::before{border-radius:6px}
+.opt[aria-pressed="true"]{background:rgba(255,200,0,.14);border-color:#FFC800}
+.opt[aria-pressed="true"]::before{background:#FFC800;border-color:#FFC800;box-shadow:inset 0 0 0 3px var(--bg3)}
+.opt.m[aria-pressed="true"]::before{box-shadow:none;background:#FFC800 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A2B28' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.opt.g{border-style:dashed}
+.subbox{grid-column:1/-1;border:1px dashed rgba(255,200,0,.5);border-radius:22px;padding:20px 22px;background:rgba(255,200,0,.05);display:flex;flex-direction:column;gap:12px}
+.subbox h4{margin:0;font-size:16px;display:flex;align-items:center;gap:10px}
+.fcard{background:var(--card);border:1px solid rgba(var(--ln),.12);border-radius:32px;padding:40px 36px;box-shadow:var(--shadow);box-sizing:border-box;min-width:0}
+.sect{grid-column:1/-1;margin:16px 0 0;font-size:14px;color:var(--acc);font-weight:700;display:flex;align-items:center;gap:12px}
+.sect::after{content:"";flex:1;height:1px;background:rgba(var(--ln),.14)}
+.sect:first-child{margin-top:0}
+.fileb{display:flex;align-items:center;gap:14px;border:1.5px dashed rgba(var(--ln),.32);border-radius:18px;padding:18px 20px;cursor:pointer;background:var(--bg3);transition:border-color .2s}
+.fileb:hover{border-color:#FFC800}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.otp{width:66px;height:74px;text-align:center;font-size:30px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;border:2px solid rgba(var(--ln),.35);border-radius:16px;background:var(--bg3);color:var(--fg);outline:none}
+.otp:focus{border-color:#FFC800}
+.tabs{display:inline-flex;gap:4px;background:var(--card);border:1px solid rgba(var(--ln),.14);border-radius:999px;padding:5px}
+.tab{font-family:inherit;font-size:16px;font-weight:600;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;background:transparent;color:var(--fg)}
+.tab[aria-selected="true"]{background:#FFC800;color:#1A2B28}
+.pbtn{width:100%;min-height:58px;font-family:inherit;font-size:17px;font-weight:700;border:0;border-radius:999px;background:#FFC800;color:#1A2B28;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.sbtn{min-height:56px;padding:0 26px;font-family:inherit;font-size:16px;font-weight:600;border:1.5px solid rgba(var(--ln),.3);border-radius:999px;background:transparent;color:var(--fg);cursor:pointer}
+.side{background:#2B4944;color:#FFFFFF;border-radius:32px 32px 32px 96px;padding:34px 30px;box-sizing:border-box;position:relative;overflow:hidden;min-width:0}
+.side dt{color:#B9CCC7}.side dd{margin:0;font-weight:600;text-align:left}
+@media (max-width: 640px){.fgrid{grid-template-columns:1fr}.fcard{padding:28px 20px;border-radius:26px}.otp{width:56px;height:64px}}
+</style>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { light: false, mega: false, menu: false, kind: 'job', tried: false, sent: false, first: '', last: '', phone: '', email: '', city: '', qual: '', major: '', exp: '', start: '', uni: '', ttype: '', period: '', cv: '', cvBad: '', linkedin: '', bio: '', birk: '' };
+  }
+  renderVals() {
+    const st = this.state;
+    const PH = /^05\d{8}$/, EM = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const REQ = 'هذا الحقل مطلوب';
+    const one = (k, opts) => opts.map((o) => ({ label: o, cls: '', pressed: st[k] === o ? 'true' : 'false', pick: () => this.setState({ [k]: o }) }));
+    const many = (k, opts, guide) => opts.map((o) => { const on = st[k].includes(o); return { label: o, cls: o === guide ? 'g' : '', pressed: on ? 'true' : 'false', pick: () => { let v = st[k].slice(); if (on) v = v.filter((x) => x !== o); else if (o === guide) v = [o]; else v = v.filter((x) => x !== guide).concat(o); this.setState({ [k]: v }); } }; });
+    const fileOn = (k, re, msg) => (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const ok = re.test(f.name) && f.size <= 5 * 1024 * 1024; this.setState({ [k]: ok ? f.name : '', [k + 'Bad']: ok ? '' : msg }); };
+    const F = {};
+    const bind = (keys, errs, show) => keys.forEach((k) => { const e = show ? (errs[k] || '') : ''; F['v_' + k] = st[k]; F['on_' + k] = (ev) => this.setState({ [k]: ev.target.value }); F['e_' + k] = e; F['b_' + k] = e ? '#E07B1F' : 'rgba(var(--ln),0.22)'; });
+    const isJob = st.kind === 'job';
+    const errs = {};
+    ['first', 'last', 'city', 'major'].forEach((k) => { if (!st[k].trim()) errs[k] = REQ; });
+    if (!PH.test(st.phone.trim())) errs.phone = st.phone.trim() ? 'أدخل رقم جوال صحيحًا بصيغة 05xxxxxxxx' : REQ;
+    if (!EM.test(st.email.trim())) errs.email = st.email.trim() ? 'أدخل بريدًا إلكترونيًا صحيحًا' : REQ;
+    if (!st.qual) errs.qual = REQ;
+    if (isJob) { if (!st.exp) errs.exp = REQ; if (!st.start) errs.start = REQ; }
+    else { if (!st.uni.trim()) errs.uni = REQ; if (!st.period.trim()) errs.period = REQ; if (!st.ttype) errs.ttype = 'اختر نوع التدريب'; }
+    if (!st.cv) errs.cv = st.cvBad || 'أرفق سيرتك الذاتية';
+    if (!st.birk) errs.birk = 'اختر إجابة';
+    bind(['first', 'last', 'phone', 'email', 'city', 'qual', 'major', 'exp', 'start', 'uni', 'ttype', 'period', 'cv', 'linkedin', 'bio', 'birk'], errs, st.tried);
+    if (st.cvBad) { F.e_cv = st.cvBad; F.b_cv = '#E07B1F'; }
+    F.on_cv = fileOn('cv', /\.pdf$/i, 'ارفع ملف PDF بحجم لا يتجاوز 5 ميجابايت');
+    F.fn_cv = st.cv || 'اضغط لاختيار الملف';
+    return {
+      notice: this.props.notice ?? true,
+      isLight: this.state.light, isDark: !this.state.light, themeCls: this.state.light ? 'light' : '',
+      lightPressed: this.state.light ? 'true' : 'false',
+      themeLabel: this.state.light ? 'التبديل إلى الوضع الداكن' : 'التبديل إلى الوضع الساطع',
+      toggleTheme: () => this.setState({ light: !this.state.light }),
+      mega: this.state.mega, megaExp: this.state.mega ? 'true' : 'false', chev: this.state.mega ? 180 : 0,
+      toggleMega: () => this.setState({ mega: !this.state.mega, menu: false }),
+      menu: this.state.menu, noMenu: !this.state.menu, menuExp: this.state.menu ? 'true' : 'false',
+      toggleMenu: () => this.setState({ menu: !this.state.menu, mega: false }),
+      ...F, isJob, isTrain: !isJob, jobSel: isJob ? 'true' : 'false', trainSel: isJob ? 'false' : 'true',
+      formTitle: isJob ? 'نموذج التوظيف' : 'نموذج التدريب', doneKind: isJob ? 'التوظيف' : 'التدريب',
+      toJob: () => this.setState({ kind: 'job', tried: false }), toTrain: () => this.setState({ kind: 'train', tried: false }),
+      L_ttype: one('ttype', ['تدريب تعاوني (متطلب جامعي)', 'تدريب بعد التخرج']), L_birk: one('birk', ['نعم', 'لا']),
+      sent: st.sent, notSent: !st.sent, showErrNote: st.tried && Object.keys(errs).length > 0,
+      submit: () => { if (Object.keys(errs).length) this.setState({ tried: true }); else this.setState({ sent: true }); },
+    };
+  }
+}
+window.Component = Component;
+</script>
+</head>
+<body>
+<template id="dc-tpl">
+
+<div dir="rtl" class="th {{themeCls}}" style="font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif; color: var(--fg); background: var(--bg); min-height: 100vh; position: relative; overflow-x: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: var(--tex); background: repeating-radial-gradient(circle at 30% 20%, rgba(var(--ln),0.025) 0 1px, transparent 1px 3px)"></div>
+<sc-if value="{{notice}}" hint-placeholder-val="{{ true }}">
+<div role="note" style="position: relative; z-index: 41; background: #0F1B19; color: #FFC800; padding: 8px 24px; text-align: center; font-size: 13px; line-height: 1.7">تصميم أولي للعرض فقط — جميع الحقوق محفوظة © 2026 للمهندس عدنان البنا. يُمنع نسخ هذا التصميم أو استخدامه أو تنفيذه لدى أي جهة أخرى دون إذن كتابي مسبق.</div>
+</sc-if>
+<div style="position: sticky; top: 0; z-index: 40; height: 0; padding: 0 24px">
+<div style="max-width: 1240px; margin: 0 auto; position: relative; top: 18px">
+<header class="capsule">
+<a href="Main.html" aria-label="أفكار الريادة — الرئيسية" style="display: flex; align-items: center; padding-inline-start: 10px"><svg width="108" height="38" viewBox="0 0 545 192" role="img" aria-label="أفكار الريادة"><path d="M107 0H131Q135 0 135 4V30Q135 61 172 64.5L232 72H103V4Q103 0 107 0Z" fill="#FFC800"/><path d="M107 0H131Q135 0 135 4V30Q135 61 172 64.5L232 72H103V4Q103 0 107 0Z" fill="#FFC800" transform="rotate(180 116 72)"/><text x="146" y="188" direction="ltr" unicode-bidi="bidi-override" textLength="392" lengthAdjust="spacingAndGlyphs" font-family="IBM Plex Sans, sans-serif" font-size="172" font-weight="500" letter-spacing="-3" fill="#FFFFFF">armc</text></svg></a>
+<nav class="hnav" aria-label="القائمة الرئيسية" style="display: flex; gap: 2px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 999px; padding: 5px">
+<a class="pl" href="Main.html">الرئيسية</a><a class="pl" href="About.html">من نحن</a><button type="button" class="pl" onClick="{{toggleMega}}" aria-expanded="{{megaExp}}">خدماتنا<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{chev}}deg)"><path d="M6 9l6 6 6-6"/></svg></button><a class="pl on" href="Careers.html" aria-current="page">انضم إلينا</a><a class="pl" href="Contact.html">تواصل معنا</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 6px">
+<button type="button" class="icon-b" onClick="{{toggleTheme}}" aria-pressed="{{lightPressed}}" aria-label="{{themeLabel}}" title="{{themeLabel}}"><sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></sc-if><sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></sc-if></button>
+<a class="ib" href="Track.html"><span class="c"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg></span><span class="t">تابع طلبك</span></a>
+<a class="cta1 btn-y" href="Booking.html"><span class="t2">اطلب استشارة</span><span class="c"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+<button type="button" class="icon-b mbtn" onClick="{{toggleMenu}}" aria-expanded="{{menuExp}}" aria-label="القائمة"><sc-if value="{{menu}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></sc-if><sc-if value="{{noMenu}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg></sc-if></button>
+</div>
+</header>
+<sc-if value="{{mega}}" hint-placeholder-val="{{ false }}">
+<div class="drop megap" role="region" aria-label="قائمة الخدمات" style="position: absolute; top: calc(100% + 12px); right: 0; left: 0; background: #F7F2EB; border-radius: 32px 32px 32px 96px; padding: 30px; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.55); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 290px; gap: 26px">
+<div class="tcol">
+<a class="tt" href="Service-Management.html"><span class="icb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><path d="M15 8h4v4"/></svg></span>الاستشارات الإدارية</a>
+<p style="margin: 12px 0 10px; font-size: 14px; line-height: 1.8; color: #4A5E5A">استراتيجية، هيكلة، أداء.</p>
+<a class="sub" href="Service-Management.html"><i></i>الاستراتيجية وتطوير الأعمال</a><a class="sub" href="Service-Management.html"><i></i>التأسيس والتنظيم الإداري</a><a class="sub" href="Service-Management.html"><i></i>الهياكل التنظيمية والسياسات والإجراءات</a><a class="sub" href="Service-Management.html"><i></i>التشغيل وتحسين العمليات</a>
+<a href="Service-Management.html" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 14px; font-weight: 700; color: #A84F00; text-decoration: none">كل الخدمات (+2)<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+</div><div class="tcol">
+<a class="tt" href="Service-Legal.html"><span class="icb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span>الخدمات القانونية</a>
+<p style="margin: 12px 0 10px; font-size: 14px; line-height: 1.8; color: #4A5E5A">استشارات، عقود، تمثيل.</p>
+<a class="sub" href="Service-Legal.html"><i></i>الاستشارات القانونية</a><a class="sub" href="Service-Legal.html"><i></i>دراسة الملفات القانونية</a><a class="sub" href="Service-Legal.html"><i></i>العقود والاتفاقيات</a><a class="sub" href="Service-Legal.html"><i></i>النزاعات والمطالبات</a>
+<a href="Service-Legal.html" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 14px; font-weight: 700; color: #A84F00; text-decoration: none">كل الخدمات (+4)<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+</div><div class="tcol">
+<a class="tt" href="Service-Accounting.html"><span class="icb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M8.5 6h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5v3M8.5 18h.01M12 18h.01"/></svg></span>الخدمات المالية والضريبية</a>
+<p style="margin: 12px 0 10px; font-size: 14px; line-height: 1.8; color: #4A5E5A">سجلات، امتثال ضريبي وزكوي.</p>
+<a class="sub" href="Service-Accounting.html"><i></i>الاستشارات الضريبية</a><a class="sub" href="Service-Accounting.html"><i></i>مسك الدفاتر</a><a class="sub" href="Service-Accounting.html"><i></i>بناء شجرة الحسابات</a><a class="sub" href="Service-Accounting.html"><i></i>بناء وتطوير النظام المحاسبي</a>
+<a href="Service-Accounting.html" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 14px; font-weight: 700; color: #A84F00; text-decoration: none">كل الخدمات (+1)<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+</div><div style="background: #2B4944; color: #FFFFFF; border-radius: 24px 24px 24px 72px; padding: 26px; position: relative; overflow: hidden">
+<svg class="spin" style="position: absolute; left: -90px; bottom: -90px; width: 260px; height: 260px; opacity: .2" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#FFC800"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="36"/></g></svg>
+<div style="position: relative">
+<div style="font-size: 13px; color: #FFC800; font-weight: 600">جهة واحدة</div>
+<div style="margin-top: 10px; font-size: 21px; font-weight: 700; line-height: 1.5">لست متأكدًا من الخدمة المناسبة؟</div>
+<p style="margin: 10px 0 18px; font-size: 14px; line-height: 1.8; color: #D3E0DC">اطلب استشارة أولى، ونوجّه طلبك للمختص في الإدارة أو القانون أو المال.</p>
+<a class="btn btn-y" href="Booking.html" style="display: inline-flex; background: #FFC800; color: #2B4944; text-decoration: none; font-weight: 700; padding: 11px 20px; border-radius: 999px; font-size: 14px">اطلب استشارة</a>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{menu}}" hint-placeholder-val="{{ false }}">
+<div class="sheet" role="dialog" aria-label="القائمة" style="position: absolute; top: calc(100% + 12px); right: 0; left: 0; background: #F7F2EB; border-radius: 28px; padding: 14px 22px 22px; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.55)">
+<a class="ml" href="Main.html" style="">الرئيسية<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="ml" href="About.html" style="">من نحن<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="ml" href="Services.html" style="">خدماتنا<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="ml" href="Careers.html" aria-current="page" style="color: #A84F00">انضم إلينا<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="ml" href="Contact.html" style="">تواصل معنا<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="ml" href="Track.html" style="">تابع طلبك<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+<a class="btn btn-y" href="Booking.html" style="margin-top: 18px; display: flex; justify-content: center; background: #FFC800; color: #2B4944; text-decoration: none; font-weight: 700; padding: 15px; border-radius: 999px; font-size: 16px">اطلب استشارة</a>
+</div>
+</sc-if>
+</div>
+</div>
+<section style="position: relative; padding: 170px 24px 60px; overflow: hidden">
+<div class="glow" aria-hidden="true" style="position: absolute; left: 4%; top: 40px; width: 560px; height: 560px; border-radius: 50%; opacity: var(--glow); background: radial-gradient(circle, rgba(255,200,0,0.24) 0%, rgba(255,200,0,0.06) 40%, transparent 70%)"></div>
+<svg class="spin" aria-hidden="true" style="position: absolute; left: 2%; top: -80px; width: 620px; height: 620px; opacity: 0.16" viewBox="0 0 700 700"><g fill="none" stroke="#FFC800" stroke-width="1"><circle cx="350" cy="350" r="340"/><circle cx="350" cy="350" r="260"/><circle cx="350" cy="350" r="180"/></g><circle cx="350" cy="10" r="5" fill="#FFC800"/></svg>
+<div style="max-width: 1240px; margin: 0 auto; position: relative">
+<p class="up d1" style="margin: 0 0 18px; font-size: 15px; color: var(--acc); font-weight: 600; display: inline-flex; align-items: center; gap: 10px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFC800; box-shadow: 0 0 12px #FFC800"></span>انضم إلينا</p>
+<h1 class="up d2" style="margin: 0; font-size: 64px; line-height: 1.2; font-weight: 700">ابنِ مسيرتك <span style="color: var(--acc); text-shadow: var(--tglow)">معنا.</span></h1>
+<p class="up d3" style="margin: 20px 0 0; font-size: 19px; line-height: 1.9; color: var(--fg2); max-width: 680px">نرحّب بالكفاءات في الإدارة والقانون والمال، وبالطلاب والخريجين الباحثين عن تدريب عملي.</p>
+
+</div>
+</section>
+<section style="position: relative; padding: 0 24px 110px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div class="fcard" style="flex: 2 1 600px"><sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}"><div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 26px"><div><h2 style="margin: 0 0 6px; font-size: 30px">{{formTitle}}</h2><p style="margin: 0; color: var(--fg3)">الحقول المعلّمة بـ <span style="color: #E07B1F">*</span> مطلوبة.</p></div><div class="tabs" role="tablist" aria-label="نوع الطلب"><button type="button" role="tab" class="tab" aria-selected="{{jobSel}}" onClick="{{toJob}}">التوظيف</button><button type="button" role="tab" class="tab" aria-selected="{{trainSel}}" onClick="{{toTrain}}">التدريب</button></div></div><sc-if value="{{isJob}}" hint-placeholder-val="{{ true }}"><div class="fgrid"><p class="sect">البيانات الشخصية</p><label class="fl"><span class="lb">الاسم الأول <em>*</em></span><input class="in" type="text" value="{{v_first}}" onChange="{{on_first}}" placeholder="مثال: سارة" style="border-color: {{b_first}}"><sc-if value="{{e_first}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_first}}</span></sc-if></label><label class="fl"><span class="lb">الاسم الأخير <em>*</em></span><input class="in" type="text" value="{{v_last}}" onChange="{{on_last}}" placeholder="مثال: القحطاني" style="border-color: {{b_last}}"><sc-if value="{{e_last}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_last}}</span></sc-if></label><label class="fl"><span class="lb">رقم الجوال <em>*</em></span><input class="in ltr" type="tel" value="{{v_phone}}" onChange="{{on_phone}}" placeholder="05XXXXXXXX" maxlength="10" inputmode="numeric" style="border-color: {{b_phone}}"><sc-if value="{{e_phone}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_phone}}</span></sc-if></label><label class="fl"><span class="lb">البريد الإلكتروني <em>*</em></span><input class="in ltr" type="email" value="{{v_email}}" onChange="{{on_email}}" placeholder="name@example.com" style="border-color: {{b_email}}"><sc-if value="{{e_email}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_email}}</span></sc-if></label><label class="fl"><span class="lb">مدينة الإقامة <em>*</em></span><input class="in" type="text" value="{{v_city}}" onChange="{{on_city}}" placeholder="مثال: جدة" style="border-color: {{b_city}}"><sc-if value="{{e_city}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_city}}</span></sc-if></label><span class="fl" aria-hidden="true"></span><p class="sect">المؤهل والخبرة</p><label class="fl"><span class="lb">المؤهل العلمي <em>*</em></span><select class="in" onChange="{{on_qual}}" style="border-color: {{b_qual}}"><option value="">اختر</option><option value="دبلوم">دبلوم</option><option value="بكالوريوس">بكالوريوس</option><option value="ماجستير">ماجستير</option><option value="دكتوراه">دكتوراه</option></select><sc-if value="{{e_qual}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_qual}}</span></sc-if></label><label class="fl"><span class="lb">التخصص <em>*</em></span><input class="in" type="text" value="{{v_major}}" onChange="{{on_major}}" placeholder="مثال: محاسبة" style="border-color: {{b_major}}"><sc-if value="{{e_major}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_major}}</span></sc-if></label><label class="fl"><span class="lb">سنوات الخبرة <em>*</em></span><select class="in" onChange="{{on_exp}}" style="border-color: {{b_exp}}"><option value="">اختر</option><option value="أقل من سنة">أقل من سنة</option><option value="1–3">1–3</option><option value="4–7">4–7</option><option value="أكثر من 7">أكثر من 7</option></select><sc-if value="{{e_exp}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_exp}}</span></sc-if></label><label class="fl"><span class="lb">متى يمكنك البدء؟ <em>*</em></span><select class="in" onChange="{{on_start}}" style="border-color: {{b_start}}"><option value="">اختر</option><option value="فورًا">فورًا</option><option value="خلال شهر">خلال شهر</option><option value="أكثر من شهر">أكثر من شهر</option></select><sc-if value="{{e_start}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_start}}</span></sc-if></label><p class="sect">المرفقات والتعريف</p><div class="fl full"><span class="lb">السيرة الذاتية <em>*</em></span><label class="fileb" style="border-color: {{b_cv}}"><input class="sr" type="file" accept=".pdf,application/pdf" onChange="{{on_cv}}"><span style="width: 46px; height: 46px; flex: none; border-radius: 14px; background: rgba(255,200,0,.14); color: var(--acc); display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><b style="font-size: 15px; overflow-wrap: anywhere">{{fn_cv}}</b><span class="hint">ملف PDF حتى 5 ميجابايت</span></span></label><sc-if value="{{e_cv}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_cv}}</span></sc-if></div><label class="fl full"><span class="lb">رابط LinkedIn <small>(اختياري)</small></span><input class="in ltr" type="url" value="{{v_linkedin}}" onChange="{{on_linkedin}}" placeholder="https://www.linkedin.com/in/..." style="border-color: {{b_linkedin}}"><sc-if value="{{e_linkedin}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_linkedin}}</span></sc-if></label><label class="fl full"><span class="lb">نبذة مختصرة عنك <small>(اختياري)</small></span><textarea class="in" rows="4" maxlength="500" onChange="{{on_bio}}" placeholder="عرّفنا بنفسك وبخبراتك باختصار" style="border-color: {{b_bio}}">{{v_bio}}</textarea><span class="hint">حتى 500 حرف</span><sc-if value="{{e_bio}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_bio}}</span></sc-if></label><div class="fl full" role="group" aria-label="هل سبق لك إجراء مقياس بيركمان (Birkman)؟"><span class="lb">هل سبق لك إجراء مقياس بيركمان (Birkman)؟ <em>*</em></span><div class="chips"><sc-for list="{{L_birk}}" as="o" hint-placeholder-count="3"><button type="button" class="opt {{o.cls}}" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div><sc-if value="{{e_birk}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_birk}}</span></sc-if></div></div></sc-if><sc-if value="{{isTrain}}" hint-placeholder-val="{{ false }}"><div class="fgrid"><p class="sect">البيانات الشخصية</p><label class="fl"><span class="lb">الاسم الأول <em>*</em></span><input class="in" type="text" value="{{v_first}}" onChange="{{on_first}}" placeholder="مثال: سارة" style="border-color: {{b_first}}"><sc-if value="{{e_first}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_first}}</span></sc-if></label><label class="fl"><span class="lb">الاسم الأخير <em>*</em></span><input class="in" type="text" value="{{v_last}}" onChange="{{on_last}}" placeholder="مثال: القحطاني" style="border-color: {{b_last}}"><sc-if value="{{e_last}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_last}}</span></sc-if></label><label class="fl"><span class="lb">رقم الجوال <em>*</em></span><input class="in ltr" type="tel" value="{{v_phone}}" onChange="{{on_phone}}" placeholder="05XXXXXXXX" maxlength="10" inputmode="numeric" style="border-color: {{b_phone}}"><sc-if value="{{e_phone}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_phone}}</span></sc-if></label><label class="fl"><span class="lb">البريد الإلكتروني <em>*</em></span><input class="in ltr" type="email" value="{{v_email}}" onChange="{{on_email}}" placeholder="name@example.com" style="border-color: {{b_email}}"><sc-if value="{{e_email}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_email}}</span></sc-if></label><label class="fl"><span class="lb">مدينة الإقامة <em>*</em></span><input class="in" type="text" value="{{v_city}}" onChange="{{on_city}}" placeholder="مثال: جدة" style="border-color: {{b_city}}"><sc-if value="{{e_city}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_city}}</span></sc-if></label><span class="fl" aria-hidden="true"></span><p class="sect">التعليم والتدريب</p><label class="fl"><span class="lb">المؤهل العلمي <em>*</em></span><select class="in" onChange="{{on_qual}}" style="border-color: {{b_qual}}"><option value="">اختر</option><option value="دبلوم">دبلوم</option><option value="بكالوريوس">بكالوريوس</option><option value="ماجستير">ماجستير</option><option value="دكتوراه">دكتوراه</option></select><sc-if value="{{e_qual}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_qual}}</span></sc-if></label><label class="fl"><span class="lb">التخصص <em>*</em></span><input class="in" type="text" value="{{v_major}}" onChange="{{on_major}}" placeholder="مثال: محاسبة" style="border-color: {{b_major}}"><sc-if value="{{e_major}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_major}}</span></sc-if></label><label class="fl"><span class="lb">الجامعة أو الجهة التعليمية <em>*</em></span><input class="in" type="text" value="{{v_uni}}" onChange="{{on_uni}}" placeholder="مثال: جامعة الملك عبدالعزيز" style="border-color: {{b_uni}}"><sc-if value="{{e_uni}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_uni}}</span></sc-if></label><label class="fl"><span class="lb">فترة التدريب المطلوبة <em>*</em></span><input class="in" type="text" value="{{v_period}}" onChange="{{on_period}}" placeholder="مثال: من يناير إلى مارس 2027" style="border-color: {{b_period}}"><sc-if value="{{e_period}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_period}}</span></sc-if></label><div class="fl full" role="group" aria-label="نوع التدريب"><span class="lb">نوع التدريب <em>*</em></span><div class="chips"><sc-for list="{{L_ttype}}" as="o" hint-placeholder-count="3"><button type="button" class="opt {{o.cls}}" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div><sc-if value="{{e_ttype}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_ttype}}</span></sc-if></div><p class="sect">المرفقات والتعريف</p><div class="fl full"><span class="lb">السيرة الذاتية <em>*</em></span><label class="fileb" style="border-color: {{b_cv}}"><input class="sr" type="file" accept=".pdf,application/pdf" onChange="{{on_cv}}"><span style="width: 46px; height: 46px; flex: none; border-radius: 14px; background: rgba(255,200,0,.14); color: var(--acc); display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><b style="font-size: 15px; overflow-wrap: anywhere">{{fn_cv}}</b><span class="hint">ملف PDF حتى 5 ميجابايت</span></span></label><sc-if value="{{e_cv}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_cv}}</span></sc-if></div><label class="fl full"><span class="lb">رابط LinkedIn <small>(اختياري)</small></span><input class="in ltr" type="url" value="{{v_linkedin}}" onChange="{{on_linkedin}}" placeholder="https://www.linkedin.com/in/..." style="border-color: {{b_linkedin}}"><sc-if value="{{e_linkedin}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_linkedin}}</span></sc-if></label><label class="fl full"><span class="lb">نبذة مختصرة عنك <small>(اختياري)</small></span><textarea class="in" rows="4" maxlength="500" onChange="{{on_bio}}" placeholder="عرّفنا بنفسك وبخبراتك باختصار" style="border-color: {{b_bio}}">{{v_bio}}</textarea><span class="hint">حتى 500 حرف</span><sc-if value="{{e_bio}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_bio}}</span></sc-if></label><div class="fl full" role="group" aria-label="هل سبق لك إجراء مقياس بيركمان (Birkman)؟"><span class="lb">هل سبق لك إجراء مقياس بيركمان (Birkman)؟ <em>*</em></span><div class="chips"><sc-for list="{{L_birk}}" as="o" hint-placeholder-count="3"><button type="button" class="opt {{o.cls}}" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div><sc-if value="{{e_birk}}" hint-placeholder-val="{{ false }}"><span class="er" role="alert">{{e_birk}}</span></sc-if></div></div></sc-if><sc-if value="{{showErrNote}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 22px 0 0; color: #E07B1F; font-weight: 600">يرجى استكمال الحقول المطلوبة المعلّمة أعلاه.</p></sc-if><button type="button" class="pbtn btn btn-y" onClick="{{submit}}" style="margin-top: 26px">إرسال الطلب<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div></sc-if><sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div style="text-align: center; padding: 30px 0"><div class="pop" style="width: 88px; height: 88px; border-radius: 50%; background: #FFC800; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#1A2B28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 style="margin: 0 0 10px; font-size: 30px">تم استلام طلبك</h2><p style="margin: 0 auto 26px; color: var(--fg3); font-size: 17px; max-width: 460px; line-height: 1.9">شكرًا لاهتمامك بالانضمام إلى أفكار الريادة. وصل طلب {{doneKind}} إلى فريقنا، وسنتواصل معك إن كان ملفك مناسبًا.</p><a class="btn" href="Main.html" style="min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 30px; border-radius: 999px; color: var(--fg); text-decoration: none; font-weight: 600; border: 1.5px solid rgba(var(--ln),.3)">العودة للرئيسية</a></div></sc-if></div>
+<aside class="side keepdark" style="flex: 1 1 300px"><svg class="spin" style="position: absolute; left: -180px; bottom: -200px; width: 400px; opacity: 0.14" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#FFC800"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="130"/></g></svg><h2 style="margin: 0 0 18px; font-size: 20px; color: #FFC800; position: relative">مساران للانضمام</h2><div style="position: relative; display: flex; flex-direction: column; gap: 18px; font-size: 15px; line-height: 1.8; color: #D3E0DC"><div><b style="color: #FFFFFF; font-size: 17px">التوظيف</b><br>للمختصين في الإدارة والقانون والمحاسبة والضريبة.</div><div><b style="color: #FFFFFF; font-size: 17px">التدريب</b><br>تدريب تعاوني كمتطلب جامعي، أو تدريب بعد التخرج.</div><div style="border-top: 1px solid rgba(255,255,255,.18); padding-top: 18px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: flex-start; gap: 10px"><span style="width: 8px; height: 8px; margin-top: 9px; flex: none; border-radius: 50%; background: #FFC800"></span><span>يصل طلبك مباشرة إلى فريقنا</span></div><div style="display: flex; align-items: flex-start; gap: 10px"><span style="width: 8px; height: 8px; margin-top: 9px; flex: none; border-radius: 50%; background: #FFC800"></span><span>جهّز سيرتك الذاتية بصيغة PDF</span></div></div></div></aside>
+</div>
+</section>
+<footer class="keepdark" style="position: relative; background: #0F1B19; color: var(--fg3); padding: 72px 24px 32px; border-top: 1px solid rgba(var(--ln),0.08)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px">
+<div style="flex: 1 1 300px; min-width: 0">
+<svg width="140" height="50" viewBox="0 0 545 192" role="img" aria-label="أفكار الريادة"><path d="M107 0H131Q135 0 135 4V30Q135 61 172 64.5L232 72H103V4Q103 0 107 0Z" fill="#FFC800"/><path d="M107 0H131Q135 0 135 4V30Q135 61 172 64.5L232 72H103V4Q103 0 107 0Z" fill="#FFC800" transform="rotate(180 116 72)"/><text x="146" y="188" direction="ltr" unicode-bidi="bidi-override" textLength="392" lengthAdjust="spacingAndGlyphs" font-family="IBM Plex Sans, sans-serif" font-size="172" font-weight="500" letter-spacing="-3" style="fill: var(--logo)">armc</text></svg>
+<p style="margin: 18px 0 0; line-height: 1.9; max-width: 340px">أفكار الريادة للاستشارات — شريك واحد يفهم الإدارة والقانون والمال، للأفراد والمنشآت.</p>
+</div>
+<div style="flex: 0 1 170px"><h3 style="margin: 0 0 16px; color: var(--acc); font-size: 16px">روابط</h3><div style="display: flex; flex-direction: column; gap: 10px"><a class="navl" href="About.html" style="color: var(--fg3); text-decoration: none">من نحن</a><a class="navl" href="Services.html" style="color: var(--fg3); text-decoration: none">خدماتنا</a><a class="navl" href="Booking.html" style="color: var(--fg3); text-decoration: none">اطلب استشارة</a><a class="navl" href="Track.html" style="color: var(--fg3); text-decoration: none">تابع طلبك</a><a class="navl" href="Careers.html" style="color: var(--fg3); text-decoration: none">انضم إلينا</a><a class="navl" href="Contact.html" style="color: var(--fg3); text-decoration: none">تواصل معنا</a></div></div>
+<div style="flex: 0 1 230px"><h3 style="margin: 0 0 16px; color: var(--acc); font-size: 16px">الخدمات</h3><div style="display: flex; flex-direction: column; gap: 10px"><a class="navl" href="Service-Management.html" style="color: var(--fg3); text-decoration: none">الاستشارات الإدارية</a><a class="navl" href="Service-Legal.html" style="color: var(--fg3); text-decoration: none">الخدمات القانونية</a><a class="navl" href="Service-Accounting.html" style="color: var(--fg3); text-decoration: none">الخدمات المالية والضريبية</a></div></div>
+<div style="flex: 0 1 220px"><h3 style="margin: 0 0 16px; color: var(--acc); font-size: 16px">تواصل</h3><div style="display: flex; flex-direction: column; gap: 10px"><span>[رقم الجوال]</span><span>[البريد الإلكتروني]</span><span>[العنوان — المدينة]</span></div></div>
+</div>
+<div style="max-width: 1240px; margin: 56px auto 0; padding-top: 22px; border-top: 1px solid rgba(var(--ln),0.08); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px">
+<span>© 2026 أفكار الريادة للاستشارات. جميع الحقوق محفوظة.</span><span>[رقم السجل التجاري] · [الرقم الضريبي]</span>
+</div>
+</footer>
+<a class="wa" href="Contact.html" aria-label="تواصل عبر واتساب" style="position: fixed; left: 24px; bottom: 24px; width: 60px; height: 60px; border-radius: 50%; background: #25A55F; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px rgba(0,0,0,0.35); z-index: 50">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.5l1-1.2 1.8.8"/></svg>
+</a>
+</div>
+</template>
+<div id="dc-root"></div>
+</body>
+</html>
