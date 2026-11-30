@@ -88,14 +88,7 @@ class Component extends DCLogic {
     this.state = { light: false, mega: false, menu: false, stage: 0 };
   }
   renderVals() {
-    const defs = [
-      { title: 'اختيار', who: 'أنت ← الموقع', desc: 'تختار المسار ونوع الاستشارة وطريقة الجلسة، وتكتب اسمك ورقم جوالك. البريد الإلكتروني اختياري، وترى التكلفة قبل الدفع.', ch: 'على الموقع', msg: 'يظهر لك ملخص طلبك وتكلفة الاستشارة قبل المتابعة.' },
-      { title: 'تحقق', who: 'الموقع ← رسالة نصية', desc: 'يصلك رمز من 4 أرقام برسالة نصية على جوالك، صالح لمدة 5 دقائق، لتأكيد رقمك.', ch: 'رسالة نصية', msg: 'رمز التحقق الخاص بك لدى أفكار الريادة: [____]، صالح لمدة 5 دقائق.' },
-      { title: 'دفع', who: 'بوابة الدفع ← نظام أودو', desc: 'تدفع بمدى أو فيزا أو ماستركارد أو Apple Pay. فور نجاح الدفع تُصدر فاتورتك تلقائيًا ويُسجل طلبك برقم خاص.', ch: 'واتساب + البريد الإلكتروني', msg: 'تم استلام طلبك رقم [#ARMC-____] ودفع [المبلغ] ريال. مرفق فاتورتك، وسيتواصل معك فريقنا قريبًا.' },
-      { title: 'مراجعة', who: 'فريق أفكار الريادة', desc: 'يستلم المستشار المختص طلبك ويراجعه، ثم يحدد موعد الجلسة وطريقتها، ويصلك تذكير قبل الموعد.', ch: 'واتساب', msg: 'تم تحديد موعد استشارتك: [اليوم والتاريخ] الساعة [الوقت] — [طريقة الجلسة].' },
-      { title: 'استشارة', who: 'الجلسة', desc: 'تحضر الجلسة حضوريًا أو باتصال مرئي أو مكالمة في الموعد المؤكد، ويُضاف ملخص التوصيات إلى صفحة «تابع طلبك».', ch: 'واتساب', msg: 'شكرًا لك. ملخص التوصيات متاح في «تابع طلبك».' },
-      { title: 'متابعة', who: 'عرض سعر وتقييم', desc: 'إن احتجت خدمة كاملة يصلك عرض سعر برابط موافقة ودفع. وعند إغلاق الطلب يصلك رابط خاص لتقييم الخدمة.', ch: 'واتساب + البريد الإلكتروني', msg: 'اكتمل طلبك. يسعدنا تقييم تجربتك: [رابط التقييم].' }
-    ];
+    const defs = [{"title": "اختيار", "who": "أنت ← الموقع", "desc": "تختار الخدمة وطريقة الجلسة، وتكتب بياناتك. يظهر لك ملخص طلبك ورسوم الجلسة الأولى قبل الدفع.", "ch": "على الموقع", "msg": "يظهر لك ملخص طلبك ورسوم الجلسة الأولى قبل المتابعة."}, {"title": "تحقق", "who": "الموقع ← رسالة نصية", "desc": "يصلك رمز من 4 أرقام برسالة نصية على جوالك، صالح لمدة 5 دقائق، لتأكيد رقمك.", "ch": "رسالة نصية", "msg": "رمز التحقق الخاص بك لدى أفكار الريادة: [____]، صالح لمدة 5 دقائق."}, {"title": "دفع", "who": "تم استلام طلبك والدفع", "desc": "وصل طلبك وتم دفع رسوم الجلسة الأولى بنجاح.", "ch": "واتساب", "msg": "مرحبًا [الاسم]، استلمنا طلبك رقم [#] وتم دفع رسوم الجلسة الأولى بنجاح. سيتواصل معك أحد مستشارينا خلال [يوم عمل] لتأكيد الموعد. لمتابعة طلبك: [رابط تابع طلبك]"}, {"title": "مراجعة", "who": "قيد المراجعة", "desc": "المختص يدرس طلبك قبل الجلسة.", "ch": "واتساب", "msg": "مرحبًا [الاسم]، طلبك رقم [#] الآن لدى المختص، وسنتواصل معك لتحديد موعد الجلسة."}, {"title": "الموعد", "who": "تم تأكيد الموعد", "desc": "موعد جلستك ثابت.", "ch": "واتساب", "msg": "مرحبًا [الاسم]، تم تأكيد جلستك يوم [التاريخ] الساعة [الوقت]، عبر الرابط: [رابط الاجتماع]"}, {"title": "الجلسة", "who": "تمت الجلسة", "desc": "انتهت الجلسة الأولى، والفريق يجهّز التشخيص والعرض.", "ch": "واتساب", "msg": "شكرًا لوقتك [الاسم]. نعمل الآن على تشخيص احتياجك، وسنرسل لك خطة العمل والعرض خلال [المدة]."}, {"title": "العرض", "who": "بانتظار موافقتك على العرض", "desc": "استلمت خطة العمل والعرض المكتوب، والفريق ينتظر ردّك.", "ch": "واتساب", "msg": "مرحبًا [الاسم]، أرسلنا لك خطة العمل والعرض المكتوب على بريدك. يمكنك مراجعته والموافقة عليه من هنا: [رابط العرض]"}];
     const N = defs.length, cur = this.state.stage;
     const nodes = defs.map((d, i) => {
       const a = i * 2 * Math.PI / N, l = Math.round(280 + 220 * Math.sin(a) - 36), t = Math.round(280 - 220 * Math.cos(a) - 36);
@@ -241,7 +234,7 @@ window.Component = Component;
 <div style="max-width: 1240px; margin: 0 auto">
 <div class="rv" style="text-align: center; margin-bottom: 52px">
 <div class="eyebrow" style="justify-content: center"><b>02</b><i></i><span>خطوات طلبك في الموقع</span></div>
-<h2 style="margin: 18px 0 0; font-size: 50px; line-height: 1.25">ست محطات. <span style="color: var(--acc)">ولا خطوة مجهولة.</span></h2>
+<h2 style="margin: 18px 0 0; font-size: 50px; line-height: 1.25">سبع محطات. <span style="color: var(--acc)">ولا خطوة مجهولة.</span></h2>
 <p style="margin: 16px auto 0; max-width: 600px; color: var(--fg3); line-height: 1.8; font-size: 17px">اضغط على أي محطة لتعرف ما يحدث فيها، والرسالة التي تصلك تلقائيًا.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: center">
@@ -250,10 +243,10 @@ window.Component = Component;
 <div aria-hidden="true" style="position: absolute; left: 160px; top: 160px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255,200,0,0.22), transparent 70%)"></div>
 <div style="position: absolute; left: 180px; top: 196px; width: 200px; text-align: center">
 <svg style="width: 86px; height: 54px" viewBox="0 0 233 146" aria-hidden="true"><path d="M107 0H131Q135 0 135 4V30Q135 61 172 64.5L232 72H103V4Q103 0 107 0Z" fill="#FFC800"/><path d="M107 0H131Q135 0 135 4V30Q135 61 172 64.5L232 72H103V4Q103 0 107 0Z" fill="#FFC800" transform="rotate(180 116 72)"/></svg>
-<p style="margin: 14px 0 0; font-size: 14px; color: var(--fg3)">المحطة <span style="font-family: 'IBM Plex Sans', sans-serif">{{curNum}} / 6</span></p>
+<p style="margin: 14px 0 0; font-size: 14px; color: var(--fg3)">المحطة <span style="font-family: 'IBM Plex Sans', sans-serif">{{curNum}} / 7</span></p>
 <p style="margin: 4px 0 0; font-size: 24px; font-weight: 700; color: var(--acc)">{{cur.title}}</p>
 </div>
-<sc-for list="{{nodes}}" as="n" hint-placeholder-count="6">
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="7">
 <button type="button" class="node {{n.cls}}" onClick="{{n.pick}}" aria-label="{{n.aria}}" aria-pressed="{{n.pressed}}" style="position: absolute; left: {{n.left}}px; top: {{n.top}}px; width: 72px; height: 72px; border-radius: 50%; cursor: pointer; font-family: 'IBM Plex Sans', sans-serif; font-size: 24px; font-weight: 600; border: 1px solid {{n.border}}; background: {{n.bg}}; color: {{n.fg}}">{{n.num}}</button>
 <span aria-hidden="true" style="position: absolute; left: {{n.labelLeft}}px; top: {{n.labelTop}}px; width: 120px; text-align: center; font-size: 15px; font-weight: 600; color: {{n.labelColor}}">{{n.title}}</span>
 </sc-for>
