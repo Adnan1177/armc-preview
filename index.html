@@ -3,161 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>معرض التصاميم — أفكار الريادة</title>
-<meta name="robots" content="noindex">
+<title>أفكار الريادة — معرض التصميم المعتمد</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-:root{--g:#2B4944;--g2:#233B37;--g3:#1A2B28;--y:#FFC800;--o:#A84F00;--c:#F7F2EB;--ink:#1F2D2A;--mut:#4A5E5A}
+:root{--bg:#14231F;--bg2:#1A2B28;--card:rgba(255,255,255,.04);--ln:rgba(255,255,255,.1);--fg:#FFFFFF;--fg2:#D3E0DC;--fg3:#9FB2AD;--y:#FFC800}
 *{box-sizing:border-box}
-body{margin:0;background:var(--c);color:var(--ink);font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.75}
-.notice{background:var(--g3);color:var(--y);text-align:center;font-size:13px;padding:8px 16px}
-header{background:var(--g);color:#fff;padding:52px 24px 60px;position:relative;overflow:hidden}
-.in{max-width:1240px;margin:0 auto;position:relative}
-header svg.rings{position:absolute;left:-240px;top:-260px;width:760px;opacity:.12}
-.logo{display:flex;align-items:center;gap:14px}
-header h1{margin:26px 0 8px;font-size:48px;line-height:1.25}
-header h1 span{color:var(--y)}
-header p{margin:0;max-width:720px;color:#D3E0DC;font-size:18px}
-nav.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-nav.jump a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font-size:15px}
-nav.jump a:hover{border-color:var(--y);color:var(--y)}
-section{padding:60px 24px 20px}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-h2{margin:0;font-size:34px;color:var(--g)}
-.head p{margin:4px 0 0;color:var(--mut);font-size:16px;max-width:680px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
-.card{display:block;background:#fff;border:1px solid #E6DFD3;border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
-.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(43,73,68,.5)}
-.thumb{position:relative;height:200px;overflow:hidden;background:var(--g)}
-.thumb iframe{position:absolute;top:0;right:0;width:1440px;height:1000px;border:0;transform:scale(.25);transform-origin:top right;pointer-events:none}
-.thumb.wide iframe{width:1920px;height:1400px;transform:scale(.19)}
-.meta{padding:16px 18px 18px}
-.meta b{display:block;font-size:17px;color:var(--g)}
-.meta span{font-size:14px;color:var(--mut)}
-.num{font-family:'IBM Plex Sans',sans-serif;color:var(--o);font-weight:600;font-size:13px}
-.pill{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;background:#FFF1C2;color:#7A5A00;border-radius:999px;padding:2px 10px}
-.pill.new{background:#DDF3E4;color:#1E7A47}
-/* home picker */
-.picker{padding:44px 24px 10px}
-.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
-.opt{font-family:inherit;text-align:right;cursor:pointer;background:#fff;border:2px solid #E6DFD3;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;transition:border-color .2s,transform .2s,box-shadow .2s;color:inherit}
-.opt:hover{transform:translateY(-2px)}
-.opt[aria-pressed="true"]{border-color:var(--y);box-shadow:0 18px 40px -26px rgba(43,73,68,.6);background:#FFFBEA}
-.opt .k{flex:none;width:42px;height:42px;border-radius:14px;background:var(--g);color:var(--y);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
-.opt[aria-pressed="true"] .k{background:var(--y);color:var(--g)}
-.opt b{display:block;font-size:16px;color:var(--g)}
-.opt small{display:block;font-size:13px;color:var(--mut);line-height:1.5}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.bar .now{font-size:15px;color:var(--mut)}.bar .now b{color:var(--g)}
-.seg{display:inline-flex;background:#fff;border:1px solid #E6DFD3;border-radius:999px;padding:4px}
-.seg button{font-family:inherit;border:0;background:transparent;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:600;color:var(--g);cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--g);color:#fff}
-.openfull{display:inline-flex;align-items:center;gap:8px;background:var(--y);color:var(--g);font-weight:700;text-decoration:none;border-radius:999px;padding:9px 18px;font-size:14px}
-.stage{background:#E9E2D6;border-radius:28px;padding:14px;display:flex;justify-content:center;overflow:hidden}
-.screen{position:relative;overflow:hidden;border-radius:16px;background:#fff;box-shadow:0 30px 60px -36px rgba(26,43,40,.6)}
-.screen iframe{position:absolute;top:0;right:0;border:0;transform-origin:top right}
-.screen.mobile{border-radius:40px;border:10px solid #1A2B28}
-@media (max-width:900px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-footer{margin-top:60px;background:var(--g2);color:#B9CCC7;padding:30px 24px;text-align:center;font-size:14px}
-footer a{color:var(--y)}
-@media (max-width:640px){header h1{font-size:34px}h2{font-size:26px}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif}
+a{color:inherit}
+.note{background:#0F1B19;color:var(--y);text-align:center;font-size:13px;padding:8px 16px;line-height:1.7}
+header.top{max-width:1240px;margin:0 auto;padding:56px 24px 24px;position:relative}
+header.top::before{content:"";position:absolute;inset:-40px auto auto 0;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,0,.18),transparent 65%);pointer-events:none}
+.kick{color:var(--y);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:10px}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 12px var(--y)}
+h1{margin:16px 0 0;font-size:52px;line-height:1.2}
+h1 span{color:var(--y)}
+.lead{color:var(--fg2);font-size:18px;line-height:1.9;max-width:720px;margin:16px 0 0}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.jump a{text-decoration:none;border:1px solid var(--ln);background:var(--card);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;transition:border-color .2s,color .2s}
+.jump a:hover{border-color:var(--y);color:var(--y)}
+.jump a.pri{background:var(--y);color:#14231F;border-color:var(--y)}
+section{max-width:1240px;margin:0 auto;padding:40px 24px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sh h2{margin:0;font-size:30px}
+.sh p{margin:6px 0 0;color:var(--fg3)}
+.eb{display:flex;align-items:center;gap:12px;color:var(--y);font-size:14px;font-weight:600;margin-bottom:8px}
+.eb b{font-family:'IBM Plex Sans',sans-serif;font-weight:500}.eb i{width:40px;height:1px;background:var(--y)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--ln);border-radius:22px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(255,200,0,.55);box-shadow:0 24px 50px -24px rgba(255,200,0,.3)}
+.thumb{position:relative;height:190px;overflow:hidden;background:#0F1B19;border-bottom:1px solid var(--ln)}
+.thumb iframe{position:absolute;top:0;right:0;width:1440px;height:1000px;border:0;transform-origin:top right;pointer-events:none}
+[dir=ltr] .thumb iframe{right:auto;left:0;transform-origin:top left}
+.meta{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.meta b{font-size:16px}.meta small{display:block;color:var(--fg3);font-size:13px;margin-top:2px;font-weight:400}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:rgba(255,200,0,.14);color:var(--y);white-space:nowrap}
+.wide .thumb{height:300px}
+.arch{display:flex;flex-wrap:wrap;gap:12px}
+.arch a{display:flex;flex-direction:column;gap:4px;text-decoration:none;border:1px dashed var(--ln);border-radius:18px;padding:16px 18px;min-width:240px;flex:1;transition:border-color .2s}
+.arch a:hover{border-color:var(--y)}
+.arch small{color:var(--fg3)}
+footer{max-width:1240px;margin:0 auto;padding:30px 24px 60px;color:var(--fg3);font-size:14px;border-top:1px solid var(--ln)}
+@media (max-width:640px){h1{font-size:34px}.lead{font-size:16px}section{padding:28px 16px}header.top{padding:36px 16px 10px}}
 </style>
 </head>
 <body>
-<div class="notice">تصميم أولي للعرض فقط — جميع الحقوق محفوظة © 2026 للمهندس عدنان البنا. يُمنع نسخ هذا التصميم أو استخدامه لدى أي جهة أخرى دون إذن كتابي مسبق.</div>
-<header>
-<svg class="rings" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#fff"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="90"/></g></svg>
-<div class="in">
-<div class="logo"><svg width="140" height="50" viewBox="0 0 545 192" role="img" aria-label="أفكار الريادة"><path d="M107 0H131Q135 0 135 4V30Q135 61 172 64.5L232 72H103V4Q103 0 107 0Z" fill="#FFC800"/><path d="M107 0H131Q135 0 135 4V30Q135 61 172 64.5L232 72H103V4Q103 0 107 0Z" fill="#FFC800" transform="rotate(180 116 72)"/><text x="146" y="188" direction="ltr" unicode-bidi="bidi-override" textLength="392" lengthAdjust="spacingAndGlyphs" font-family="IBM Plex Sans, sans-serif" font-size="172" font-weight="500" letter-spacing="-3" fill="#FFFFFF">armc</text></svg></div>
-<h1>معرض تصاميم <span>موقع أفكار الريادة</span></h1>
-<p>كل الشاشات تفاعلية: اضغط على أي بطاقة لفتح الصفحة، وجرّب الحجز، ومتابعة الطلب، والقوائم، وزر الوضع الساطع والداكن.</p>
-<nav class="jump" aria-label="أقسام المعرض"><a href="#pick">اختر الرئيسية</a><a href="#site">صفحات الموقع</a><a href="#home">نماذج الرئيسية</a><a href="#nav">القائمة الرئيسية</a><a href="#flow">سير العمل</a></nav>
-</div>
+<div class="note" role="note">تصميم أولي للعرض فقط — جميع الحقوق محفوظة © 2026 للمهندس عدنان البنا. يُمنع نسخ هذا التصميم أو استخدامه أو تنفيذه لدى أي جهة أخرى أو في أي مشروع آخر دون إذن كتابي مسبق.</div>
+
+<header class="top">
+<span class="kick"><i></i>أفكار الريادة للاستشارات</span>
+<h1>التصميم المعتمد <span>للموقع.</span></h1>
+<p class="lead">كل صفحات الموقع بالتصميم المعتمد (ساطع وداكن، مع الهيدر الكبسولة)، بالنسختين العربية والإنجليزية، ولوحة الإدارة، ومراحل الطلب. اضغط على أي صفحة لفتحها والتجربة عليها.</p>
+<nav class="jump" aria-label="أقسام المعرض">
+<a class="pri" href="site/Main.html">افتح الموقع</a>
+<a href="#ar">الصفحات العربية</a>
+<a href="#en">English</a>
+<a href="#admin">لوحة الإدارة</a>
+<a href="#flow">سير العمل</a>
+</nav>
 </header>
 
-<section id="pick" class="picker"><div class="in">
-<div class="head"><div><h2>اختر شكل الصفحة الرئيسية</h2><p>اضغط على أي نموذج ليظهر هنا بكامل الحركات والتفاعل. تقدر تتنقل داخله، وتجرّب الأزرار، وتشوفه على الجوال.</p></div></div>
-<div class="opts" role="group" aria-label="نماذج الرئيسية">
-<button type="button" class="opt" data-k="main" data-src="site/Main.html" data-name="الرئيسية الحالية"><span class="k">١</span><span><b>الرئيسية الحالية</b><small>رحلة الطلب التفاعلية ورسائل واتساب</small></span></button>
-<button type="button" class="opt" data-k="a" data-src="site/Home-V1.html" data-name="النموذج أ · هادئ وتحريري"><span class="k">أ</span><span><b>هادئ وتحريري</b><small>عنوان ضخم ومخطط قنوات الطلب</small></span></button>
-<button type="button" class="opt" data-k="b" data-src="site/Home-V2.html" data-name="النموذج ب · ساطع وداكن"><span class="k">ب</span><span><b>ساطع وداكن</b><small>حلقة المحطات وزر تبديل الوضع</small></span></button>
-<button type="button" class="opt" data-k="c" data-src="site/Home-V3.html" data-name="النموذج ج · تفاعلي بالمسارات"><span class="k">ج</span><span><b>تفاعلي بالمسارات</b><small>فلترة الاستشارات ومعاينة الحجز</small></span></button>
+<section id="ar">
+<div class="sh"><div><div class="eb"><b>01</b><i></i><span>الموقع</span></div><h2>الصفحات العربية</h2><p>الوضع الافتراضي داكن، وزر التبديل في الهيدر.</p></div></div>
+<div class="grid" data-pages="ar"></div>
+</section>
+
+<section id="en">
+<div class="sh"><div><div class="eb"><b>02</b><i></i><span>English</span></div><h2>النسخة الإنجليزية</h2><p>زر «EN / ع» في الهيدر ينقل بين اللغتين في نفس الصفحة.</p></div></div>
+<div class="grid" data-pages="en" dir="ltr"></div>
+</section>
+
+<section id="admin">
+<div class="sh"><div><div class="eb"><b>03</b><i></i><span>الإدارة</span></div><h2>لوحة الإدارة</h2><p>نظرة عامة، الطلبات من CRM، التقييمات، التحكم بالرئيسية، التوظيف، الرسائل. لا تظهر في الموقع — داخل نظام أودو للمدراء فقط.</p></div></div>
+<div class="grid"><a class="card wide" style="grid-column: 1 / -1" href="site/Admin.html"><div class="thumb" data-src="site/Admin.html"></div><div class="meta"><span><b>لوحة الإدارة</b><small>بيانات توضيحية للعرض</small></span><span class="tag">تفاعلية</span></div></a></div>
+</section>
+
+<section id="flow">
+<div class="sh"><div><div class="eb"><b>04</b><i></i><span>سير العمل</span></div><h2>مراحل الطلب ورسائلها</h2><p>الجزء الأول (الاستشارة الأولى)، والجزء الثاني (تنفيذ الخدمة)، والحالات الاستثنائية.</p></div></div>
+<div class="grid"><a class="card" href="site/Workflow.html"><div class="thumb" data-src="site/Workflow.html"></div><div class="meta"><span><b>سير العمل</b><small>مرجع للفريق والمطوّر</small></span></div></a></div>
+</section>
+
+<section id="archive">
+<div class="sh"><div><div class="eb"><b>05</b><i></i><span>أرشيف</span></div><h2>مراحل سابقة</h2><p>للرجوع فقط — تم اعتماد التصميم أعلاه.</p></div></div>
+<div class="arch">
+<a href="old.html"><b>المعرض السابق</b><small>نماذج الرئيسية الثلاثة ونماذج القائمة</small></a>
+<a href="v1/index.html"><b>النسخة الأولى</b><small>التصميم الأولي</small></a>
 </div>
-<div class="bar">
-<span class="now">المعروض الآن: <b id="nowName">الرئيسية الحالية</b></span>
-<span style="display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap">
-<span class="seg" role="group" aria-label="حجم الشاشة"><button type="button" id="vDesk" aria-pressed="true">كمبيوتر</button><button type="button" id="vMob" aria-pressed="false">جوال</button></span>
-<a class="openfull" id="openFull" href="site/Main.html" target="_blank" rel="noopener">فتح بملء الشاشة ↗</a>
-</span>
-</div>
-<div class="stage" id="stage"><div class="screen" id="screen"><iframe id="live" src="site/Main.html" title="معاينة الصفحة الرئيسية المختارة"></iframe></div></div>
-</div></section>
+</section>
 
-<section id="site"><div class="in">
-<div class="head"><div><h2>صفحات الموقع</h2><p>الصفحات التسع بالهوية المعتمدة، مع صفحة لكل مسار استشاري.</p></div></div>
-<div class="grid">
-<a class="card" href="site/Main.html"><div class="thumb"><iframe src="site/Main.html" loading="lazy" tabindex="-1" title="معاينة الرئيسية"></iframe></div><div class="meta"><span class="num">01</span><b>الرئيسية</b><span>رحلة الطلب التفاعلية ورسائل واتساب</span></div></a>
-<a class="card" href="site/About.html"><div class="thumb"><iframe src="site/About.html" loading="lazy" tabindex="-1" title="معاينة من نحن"></iframe></div><div class="meta"><span class="num">02</span><b>من نحن</b><span>قصة الهوية، الرؤية والرسالة والقيم</span></div></a>
-<a class="card" href="site/Services.html"><div class="thumb"><iframe src="site/Services.html" loading="lazy" tabindex="-1" title="معاينة خدماتنا"></iframe></div><div class="meta"><span class="num">03</span><b>خدماتنا</b><span>أداة «أي مسار يناسبك؟» والمسارات الثلاثة</span></div></a>
-<a class="card" href="site/Service-Management.html"><div class="thumb"><iframe src="site/Service-Management.html" loading="lazy" tabindex="-1" title="معاينة الاستشارات الإدارية"></iframe></div><div class="meta"><span class="num">04</span><b>الاستشارات الإدارية</b><span>ست استشارات، أسئلة شائعة</span></div></a>
-<a class="card" href="site/Service-Legal.html"><div class="thumb"><iframe src="site/Service-Legal.html" loading="lazy" tabindex="-1" title="معاينة الاستشارات القانونية"></iframe></div><div class="meta"><span class="num">05</span><b>الاستشارات القانونية</b><span>استشارات فقط دون ترافع</span></div></a>
-<a class="card" href="site/Service-Accounting.html"><div class="thumb"><iframe src="site/Service-Accounting.html" loading="lazy" tabindex="-1" title="معاينة الاستشارات المحاسبية"></iframe></div><div class="meta"><span class="num">06</span><b>المحاسبية والضريبية</b><span>خمس استشارات محاسبية وضريبية</span></div></a>
-<a class="card" href="site/Contact.html"><div class="thumb"><iframe src="site/Contact.html" loading="lazy" tabindex="-1" title="معاينة تواصل معنا"></iframe></div><div class="meta"><span class="num">07</span><b>تواصل معنا</b><span>نموذج تواصل وواتساب وخريطة</span></div></a>
-<a class="card" href="site/Booking.html"><div class="thumb"><iframe src="site/Booking.html" loading="lazy" tabindex="-1" title="معاينة حجز استشارة"></iframe></div><div class="meta"><span class="num">08</span><b>حجز استشارة والتحقق</b><span>أربع خطوات مع رمز التحقق (رمز التجربة 4821)</span></div></a>
-<a class="card" href="site/Track.html"><div class="thumb"><iframe src="site/Track.html" loading="lazy" tabindex="-1" title="معاينة تابع طلبك"></iframe></div><div class="meta"><span class="num">09</span><b>تابع طلبك</b><span>دخول بالجوال، مراحل الطلب، الدفع</span></div></a>
-</div></div></section>
+<footer>© 2026 — معرض تصميم موقع أفكار الريادة للاستشارات.</footer>
 
-<section id="home"><div class="in">
-<div class="head"><div><h2>نماذج الصفحة الرئيسية</h2><p>ثلاثة اتجاهات مستوحاة من أسلوب منصة صوت، لاعتماد واحد منها.</p></div></div>
-<div class="grid">
-<a class="card" href="site/Home-V1.html"><div class="thumb"><iframe src="site/Home-V1.html" loading="lazy" tabindex="-1" title="معاينة النموذج أ"></iframe></div><div class="meta"><span class="num">أ</span><b>هادئ وتحريري</b><span>عنوان ضخم ومخطط قنوات الطلب</span></div></a>
-<a class="card" href="site/Home-V2.html"><div class="thumb"><iframe src="site/Home-V2.html" loading="lazy" tabindex="-1" title="معاينة النموذج ب"></iframe></div><div class="meta"><span class="num">ب</span><b>ساطع وداكن</b><span>حلقة المحطات الخمس، وزر تبديل الوضع</span><br><span class="pill new">جديد: الوضع الساطع</span></div></a>
-<a class="card" href="site/Home-V3.html"><div class="thumb"><iframe src="site/Home-V3.html" loading="lazy" tabindex="-1" title="معاينة النموذج ج"></iframe></div><div class="meta"><span class="num">ج</span><b>تفاعلي بالمسارات</b><span>فلترة 17 استشارة حسب نوع العميل</span></div></a>
-</div></div></section>
-
-<section id="nav"><div class="in">
-<div class="head"><div><h2>نماذج القائمة الرئيسية</h2><p>ثلاث قوائم فوق الرئيسية الحالية، مع حالة القائمة المفتوحة وشكلها على الجوال.</p></div></div>
-<div class="grid">
-<a class="card" href="site/Nav-V1.html"><div class="thumb"><iframe src="site/Nav-V1.html" loading="lazy" tabindex="-1" title="معاينة القائمة أ"></iframe></div><div class="meta"><span class="num">أ</span><b>الكبسولة العائمة</b><span>شريط زجاجي وقائمة خدمات بثلاثة مسارات</span></div></a>
-<a class="card" href="site/Nav-V2.html"><div class="thumb"><iframe src="site/Nav-V2.html" loading="lazy" tabindex="-1" title="معاينة القائمة ب"></iframe></div><div class="meta"><span class="num">ب</span><b>الشريط المزدوج الفاتح</b><span>لوحة خدمات بعرض الشاشة وتبويب المسارات</span></div></a>
-<a class="card" href="site/Nav-V3.html"><div class="thumb"><iframe src="site/Nav-V3.html" loading="lazy" tabindex="-1" title="معاينة القائمة ج"></iframe></div><div class="meta"><span class="num">ج</span><b>البحث أولًا</b><span>بحث فوري وقائمة بملء الشاشة</span></div></a>
-</div></div></section>
-
-<section id="flow"><div class="in">
-<div class="head"><div><h2>سير العمل</h2><p>الربط بين الموقع ونظام أودو وواتساب وبوابة الدفع.</p></div></div>
-<div class="grid">
-<a class="card" href="workflow-new.html"><div class="thumb"><iframe src="workflow-new.html" loading="lazy" tabindex="-1" title="معاينة سير العمل الجديد"></iframe></div><div class="meta"><b>سير العمل الجديد — الدفع عند الحجز</b><span>ثماني خطوات، مراحل أودو ورسائلها، وطريقة الربط</span><br><span class="pill new">المعتمد في الخطة</span></div></a>
-<a class="card" href="site/Workflow.html"><div class="thumb wide"><iframe src="site/Workflow.html" loading="lazy" tabindex="-1" title="معاينة سير العمل السابق"></iframe></div><div class="meta"><b>سير العمل السابق — المراجعة ثم الدفع</b><span>المخطط الأول قبل تعديل النطاق</span><br><span class="pill">للمرجع</span></div></a>
-</div></div></section>
-
-<footer>أفكار الريادة للاستشارات · <a href="v1/index.html">التصميم الأولي (النسخة الأولى)</a> · <a href="code/pages.html">ملفات التصميم للمطوّر</a></footer>
 <script>
-(function(){
-  var opts=[].slice.call(document.querySelectorAll('.opt')), live=document.getElementById('live'), screen=document.getElementById('screen'), stage=document.getElementById('stage');
-  var full=document.getElementById('openFull'), nowName=document.getElementById('nowName'), bD=document.getElementById('vDesk'), bM=document.getElementById('vMob');
-  var mobile=false;
-  function fit(){
-    var avail=stage.clientWidth-28, vw=mobile?390:1440, vh=mobile?780:900;
-    var s=Math.min(1,avail/vw); if(mobile) s=Math.min(1,s);
-    var h=Math.round((mobile?vh:Math.min(window.innerHeight*0.78,760)));
-    live.style.width=vw+'px'; live.style.height=Math.round(h/s)+'px'; live.style.transform='scale('+s+')';
-    screen.style.width=Math.round(vw*s)+(mobile?20:0)+'px'; screen.style.height=h+(mobile?20:0)+'px';
-    if(mobile){live.style.top='0';live.style.right='0';}
+(function () {
+  var AR = [['Main', 'الرئيسية'], ['About', 'من نحن'], ['Services', 'خدماتنا'], ['Service-Management', 'الاستشارات الإدارية'], ['Service-Legal', 'الخدمات القانونية'], ['Service-Accounting', 'الخدمات المالية والضريبية'], ['Booking', 'طلب استشارة', 'نموذج + تحقق + دفع'], ['Track', 'تابع طلبك', 'دخول + مراحل الطلب'], ['Careers', 'انضم إلينا', 'توظيف وتدريب'], ['Contact', 'تواصل معنا']];
+  var EN = [['Main', 'Home'], ['About', 'About Us'], ['Services', 'Services'], ['Service-Management', 'Management Consulting'], ['Service-Legal', 'Legal Services'], ['Service-Accounting', 'Financial & Tax Services'], ['Booking', 'Request a Consultation', 'Form + SMS code + payment'], ['Track', 'Track Request', 'Sign-in + request stages'], ['Careers', 'Join Us', 'Jobs & training'], ['Contact', 'Contact Us']];
+  function build(el, list, suffix) {
+    list.forEach(function (p, i) {
+      var a = document.createElement('a');
+      a.className = 'card'; a.href = 'site/' + p[0] + suffix + '.html';
+      a.innerHTML = '<div class="thumb" data-src="' + a.getAttribute('href') + '"></div><div class="meta"><span><b>' + p[1] + '</b>' + (p[2] ? '<small>' + p[2] + '</small>' : '') + '</span><span class="tag" style="background:transparent;color:#9FB2AD;font-family:IBM Plex Sans">' + String(i + 1).padStart(2, '0') + '</span></div>';
+      el.appendChild(a);
+    });
   }
-  function pick(btn,push){
-    opts.forEach(function(o){o.setAttribute('aria-pressed',o===btn?'true':'false');});
-    var src=btn.getAttribute('data-src'); if(live.getAttribute('src')!==src) live.setAttribute('src',src);
-    full.href=src; nowName.textContent=btn.getAttribute('data-name');
-    if(push){ try{history.replaceState(null,'','#home='+btn.getAttribute('data-k'));}catch(e){} }
+  build(document.querySelector('[data-pages=ar]'), AR, '');
+  build(document.querySelector('[data-pages=en]'), EN, '-EN');
+  function load(t) {
+    if (t.dataset.done) return; t.dataset.done = '1';
+    var f = document.createElement('iframe'); f.src = t.dataset.src; f.loading = 'lazy'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
+    var s = t.clientWidth / 1440; f.style.transform = 'scale(' + s + ')'; t.appendChild(f);
   }
-  opts.forEach(function(o){o.addEventListener('click',function(){pick(o,true);});});
-  function setMode(m){mobile=m;bD.setAttribute('aria-pressed',m?'false':'true');bM.setAttribute('aria-pressed',m?'true':'false');screen.classList.toggle('mobile',m);fit();}
-  bD.addEventListener('click',function(){setMode(false);}); bM.addEventListener('click',function(){setMode(true);});
-  window.addEventListener('resize',fit);
-  var m=(location.hash||'').match(/home=(\w+)/), start=opts[0];
-  if(m){opts.forEach(function(o){if(o.getAttribute('data-k')===m[1])start=o;});}
-  pick(start,false); fit();
+  var thumbs = document.querySelectorAll('.thumb');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } }); }, { rootMargin: '300px' });
+    thumbs.forEach(function (t) { io.observe(t); });
+  } else thumbs.forEach(load);
+  window.addEventListener('resize', function () { document.querySelectorAll('.thumb iframe').forEach(function (f) { f.style.transform = 'scale(' + (f.parentNode.clientWidth / 1440) + ')'; }); });
 })();
 </script>
 </body>
