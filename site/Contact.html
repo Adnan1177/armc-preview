@@ -99,8 +99,9 @@ a{color:var(--acc)}a:hover{color:var(--fg)}
 .icon-b:hover{border-color:#FFC800;color:#FFC800;background:rgba(255,200,0,.1);transform:translateY(-1px)}
 .icon-b svg{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .icon-b[aria-pressed]:hover svg{transform:rotate(40deg)}
-.ib.trk{gap:10px;padding:5px 18px 5px 5px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);font-weight:600;transition:background .3s,border-color .3s,transform .3s,box-shadow .3s,color .3s}
+.ib.trk{gap:12px;padding:5px 6px 5px 24px;padding-inline-start:6px;padding-inline-end:24px;min-width:158px;min-height:46px;box-sizing:border-box;justify-content:flex-start;line-height:1;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);font-weight:600;transition:background .3s,border-color .3s,transform .3s,box-shadow .3s,color .3s}
 .ib.trk:hover{background:rgba(255,200,0,.12);border-color:rgba(255,200,0,.6);color:#FFC800;transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(255,200,0,.6)}
+.ib.trk .t{flex:1;text-align:center;font-size:15px;line-height:1}
 .ib.trk span.c{position:relative;width:34px;height:34px;background:rgba(255,200,0,.14);border-color:rgba(255,200,0,.45);color:#FFC800}
 .ib.trk span.c::after{content:"";position:absolute;top:1px;right:1px;width:8px;height:8px;border-radius:50%;background:#25A55F;border:1.5px solid #1A2B28;animation:ping 2s ease-out infinite}
 .ib.trk:hover span.c svg{animation:wig .5s ease}
@@ -114,7 +115,7 @@ a{color:var(--acc)}a:hover{color:var(--fg)}
 @keyframes drawer{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 .drawer{animation:drawer .5s cubic-bezier(.2,.7,.2,1) both}
 @supports (animation-timeline: view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
-@media (max-width: 1060px){.hnav{display:none !important}.mbtn{display:inline-flex !important}.megap{display:none !important}}
+@media (max-width: 1280px){.hnav{display:none !important}.mbtn{display:inline-flex !important}.megap{display:none !important}}
 @media (max-width: 640px){.hwrap{padding:0 12px !important}h1{font-size:44px !important}h2{font-size:30px !important}section{padding-left:16px !important;padding-right:16px !important}.ib{display:none}.cta1 .t2{display:none}.capsule{padding:6px 10px 6px 6px}.hv{min-height:320px !important;zoom:.78}.ring{zoom:.64}}
 @media (max-width: 640px){
 .hero{padding-top:122px !important;padding-bottom:36px !important}
