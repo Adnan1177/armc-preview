@@ -149,13 +149,13 @@ class Component extends DCLogic {
     this.state = { light: false, mega: false, menu: false, stage: 0 };
   }
   renderVals() {
-    const defs = [{"title": "اختيار", "who": "أنت ← الموقع", "desc": "تختار الخدمة وطريقة الجلسة، وتكتب بياناتك. يظهر لك ملخص طلبك ورسوم الجلسة الأولى قبل الدفع.", "ch": "على الموقع", "msg": "يظهر لك ملخص طلبك ورسوم الجلسة الأولى قبل المتابعة."}, {"title": "تحقق", "who": "الموقع ← رسالة نصية", "desc": "يصلك رمز من 4 أرقام برسالة نصية على جوالك، صالح لمدة 5 دقائق، لتأكيد رقمك.", "ch": "رسالة نصية", "msg": "رمز التحقق الخاص بك لدى أفكار الريادة: [____]، صالح لمدة 5 دقائق."}, {"title": "دفع", "who": "تم استلام طلبك والدفع", "desc": "وصل طلبك وتم دفع رسوم الجلسة الأولى بنجاح.", "ch": "واتساب", "msg": "مرحبًا [الاسم]، استلمنا طلبك رقم [#] وتم دفع رسوم الجلسة الأولى بنجاح. سيتواصل معك أحد مستشارينا خلال [يوم عمل] لتأكيد الموعد. لمتابعة طلبك: [رابط تابع طلبك]"}, {"title": "مراجعة", "who": "قيد المراجعة", "desc": "المختص يدرس طلبك قبل الجلسة.", "ch": "واتساب", "msg": "مرحبًا [الاسم]، طلبك رقم [#] الآن لدى المختص، وسنتواصل معك لتحديد موعد الجلسة."}, {"title": "الموعد", "who": "تم تأكيد الموعد", "desc": "موعد جلستك ثابت.", "ch": "واتساب", "msg": "مرحبًا [الاسم]، تم تأكيد جلستك يوم [التاريخ] الساعة [الوقت]، عبر الرابط: [رابط الاجتماع]"}, {"title": "الجلسة", "who": "تمت الجلسة", "desc": "انتهت الجلسة الأولى، والفريق يجهّز التشخيص والعرض.", "ch": "واتساب", "msg": "شكرًا لوقتك [الاسم]. نعمل الآن على تشخيص احتياجك، وسنرسل لك خطة العمل والعرض خلال [المدة]."}, {"title": "العرض", "who": "بانتظار موافقتك على العرض", "desc": "استلمت خطة العمل والعرض المكتوب، والفريق ينتظر ردّك.", "ch": "واتساب", "msg": "مرحبًا [الاسم]، أرسلنا لك خطة العمل والعرض المكتوب على بريدك. يمكنك مراجعته والموافقة عليه من هنا: [رابط العرض]"}];
+    const defs = [{"title": "جهة واحدة", "desc": "بدل التنقل بين مكاتب منفصلة للإدارة والقانون والمحاسبة."}, {"title": "فهم السوق المحلي", "desc": "خبرة بالأنظمة واللوائح السعودية."}, {"title": "أتمتة الإجراءات", "desc": "نطوّر إجراءاتك ونربطها بالأنظمة الرقمية حتى توفّر الوقت والجهد."}, {"title": "متابعة مستمرة", "desc": "نبقى معك بعد التسليم، لا تقرير وانتهى."}];
     const N = defs.length, cur = this.state.stage;
     const nodes = defs.map((d, i) => {
       const a = i * 2 * Math.PI / N, l = Math.round(280 + 220 * Math.sin(a) - 36), t = Math.round(280 - 220 * Math.cos(a) - 36);
       const on = i === cur, done = i < cur;
       return {
-        num: String(i + 1), title: d.title, aria: 'المحطة ' + (i + 1) + ': ' + d.title, pressed: on ? 'true' : 'false',
+        num: String(i + 1), title: d.title, aria: 'السبب ' + (i + 1) + ': ' + d.title, pressed: on ? 'true' : 'false',
         cls: on ? 'node-on' : '', left: l, top: t, labelLeft: l - 24, labelTop: t + 80,
         bg: on ? '#FFC800' : (done ? 'rgba(255,200,0,0.18)' : 'rgba(var(--ln),0.06)'),
         fg: on ? '#1A2B28' : (done ? 'var(--acc)' : 'var(--fg)'),
@@ -301,21 +301,37 @@ window.Component = Component;
 </a></div>
 </div>
 </section>
-<section style="position: relative; padding: 0 24px 120px">
+<section id="loop" style="position: relative; padding: 0 24px 120px; scroll-margin-top: 90px">
 <div style="max-width: 1240px; margin: 0 auto">
-<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-end; margin-bottom: 52px">
-<div><div class="eyebrow"><b>02</b><i></i><span>لماذا نحن</span></div><h2 style="margin: 18px 0 0; font-size: 50px; line-height: 1.25">لماذا تختار <span style="color: var(--acc)" dir="ltr">ARMC</span>؟</h2></div>
-<p style="margin: 0; max-width: 420px; font-size: 18px; line-height: 1.9; color: var(--fg3)">لأن القرار الإداري له أثر قانوني، والالتزام القانوني له أثر مالي — ونحن نرى الصورة كاملة.</p>
+<div class="rv" style="text-align: center; margin-bottom: 52px">
+<div class="eyebrow" style="justify-content: center"><b>02</b><i></i><span>لماذا نحن</span></div>
+<h2 style="margin: 18px 0 0; font-size: 50px; line-height: 1.25">لماذا تختار <span style="color: var(--acc)" dir="ltr">ARMC</span>؟</h2>
+<p style="margin: 16px auto 0; max-width: 640px; color: var(--fg3); line-height: 1.8; font-size: 17px">لأن القرار الإداري له أثر قانوني، والالتزام القانوني له أثر مالي — ونحن نرى الصورة كاملة.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px"><div class="glass rv" style="background: var(--card); border: 1px solid rgba(var(--ln),0.1); border-radius: 24px; padding: 30px 28px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; align-items: center; justify-content: space-between"><span style="width: 52px; height: 52px; border-radius: 16px; background: rgba(255,200,0,0.12); border: 1px solid rgba(255,200,0,0.35); display: inline-flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--acc)"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></span><span style="font-family: 'IBM Plex Sans', sans-serif; color: var(--fg3); font-size: 14px">/01</span></div>
-<h3 style="margin: 0; font-size: 22px">جهة واحدة</h3><p style="margin: 0; color: var(--fg3); line-height: 1.85; font-size: 16px">بدل التنقل بين مكاتب منفصلة للإدارة والقانون والمحاسبة.</p></div><div class="glass rv" style="background: var(--card); border: 1px solid rgba(var(--ln),0.1); border-radius: 24px; padding: 30px 28px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; align-items: center; justify-content: space-between"><span style="width: 52px; height: 52px; border-radius: 16px; background: rgba(255,200,0,0.12); border: 1px solid rgba(255,200,0,0.35); display: inline-flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--acc)"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span style="font-family: 'IBM Plex Sans', sans-serif; color: var(--fg3); font-size: 14px">/02</span></div>
-<h3 style="margin: 0; font-size: 22px">فهم السوق المحلي</h3><p style="margin: 0; color: var(--fg3); line-height: 1.85; font-size: 16px">خبرة بالأنظمة واللوائح السعودية.</p></div><div class="glass rv" style="background: var(--card); border: 1px solid rgba(var(--ln),0.1); border-radius: 24px; padding: 30px 28px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; align-items: center; justify-content: space-between"><span style="width: 52px; height: 52px; border-radius: 16px; background: rgba(255,200,0,0.12); border: 1px solid rgba(255,200,0,0.35); display: inline-flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--acc)"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 16"/><path d="M4 20v-4h4"/></svg></span><span style="font-family: 'IBM Plex Sans', sans-serif; color: var(--fg3); font-size: 14px">/03</span></div>
-<h3 style="margin: 0; font-size: 22px">أتمتة الإجراءات</h3><p style="margin: 0; color: var(--fg3); line-height: 1.85; font-size: 16px">نطوّر إجراءاتك ونربطها بالأنظمة الرقمية حتى توفّر الوقت والجهد.</p></div><div class="glass rv" style="background: var(--card); border: 1px solid rgba(var(--ln),0.1); border-radius: 24px; padding: 30px 28px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; align-items: center; justify-content: space-between"><span style="width: 52px; height: 52px; border-radius: 16px; background: rgba(255,200,0,0.12); border: 1px solid rgba(255,200,0,0.35); display: inline-flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--acc)"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span style="font-family: 'IBM Plex Sans', sans-serif; color: var(--fg3); font-size: 14px">/04</span></div>
-<h3 style="margin: 0; font-size: 22px">متابعة مستمرة</h3><p style="margin: 0; color: var(--fg3); line-height: 1.85; font-size: 16px">نبقى معك بعد التسليم، لا تقرير وانتهى.</p></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: center">
+<div class="ring" style="flex: 0 0 auto; position: relative; width: 560px; max-width: 100%; height: 560px">
+<svg class="spin-r" aria-hidden="true" style="position: absolute; inset: 0; width: 560px; height: 560px" viewBox="0 0 560 560"><circle cx="280" cy="280" r="220" fill="none" stroke="rgba(255,200,0,0.4)" stroke-width="1.5" stroke-dasharray="4 10"/><circle cx="280" cy="280" r="150" fill="none" style="stroke: rgba(var(--ln),0.1)"/></svg>
+<div aria-hidden="true" style="position: absolute; left: 160px; top: 160px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255,200,0,0.22), transparent 70%)"></div>
+<div style="position: absolute; left: 180px; top: 196px; width: 200px; text-align: center">
+<svg style="width: 86px; height: 54px" viewBox="0 0 233 146" aria-hidden="true"><path d="M107 0H131Q135 0 135 4V30Q135 61 172 64.5L232 72H103V4Q103 0 107 0Z" fill="#FFC800"/><path d="M107 0H131Q135 0 135 4V30Q135 61 172 64.5L232 72H103V4Q103 0 107 0Z" fill="#FFC800" transform="rotate(180 116 72)"/></svg>
+<p style="margin: 14px 0 0; font-size: 14px; color: var(--fg3)">السبب <span style="font-family: 'IBM Plex Sans', sans-serif">{{curNum}} / 4</span></p>
+<p style="margin: 4px 0 0; font-size: 24px; font-weight: 700; color: var(--acc)">{{cur.title}}</p>
+</div>
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="7">
+<button type="button" class="node {{n.cls}}" onClick="{{n.pick}}" aria-label="{{n.aria}}" aria-pressed="{{n.pressed}}" style="position: absolute; left: {{n.left}}px; top: {{n.top}}px; width: 72px; height: 72px; border-radius: 50%; cursor: pointer; font-family: 'IBM Plex Sans', sans-serif; font-size: 24px; font-weight: 600; border: 1px solid {{n.border}}; background: {{n.bg}}; color: {{n.fg}}">{{n.num}}</button>
+<span aria-hidden="true" style="position: absolute; left: {{n.labelLeft}}px; top: {{n.labelTop}}px; width: 120px; text-align: center; font-size: 15px; font-weight: 600; color: {{n.labelColor}}">{{n.title}}</span>
+</sc-for>
+</div>
+<div class="drawer" style="flex: 1 1 380px; max-width: 520px; min-width: 0; background: var(--card); border: 1px solid rgba(255,200,0,0.35); border-radius: 28px; padding: 34px; backdrop-filter: blur(12px); box-shadow: var(--shadow)">
+<p style="margin: 0 0 6px; font-size: 14px; color: var(--acc); font-weight: 600">السبب <span style="font-family: 'IBM Plex Sans', sans-serif">0{{curNum}}</span></p>
+<h3 style="margin: 0 0 12px; font-size: 30px">{{cur.title}}</h3>
+<p style="margin: 0; color: var(--fg2); line-height: 1.9; font-size: 18px">{{cur.desc}}</p>
+<div style="display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap">
+<button type="button" onClick="{{prev}}" style="min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(var(--ln),0.3); background: transparent; color: var(--fg); font-family: inherit; font-size: 15px; cursor: pointer">السابق</button>
+<button type="button" onClick="{{next}}" style="min-height: 46px; padding: 0 22px; border-radius: 999px; border: 0; background: #FFC800; color: #1A2B28; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer">التالي</button>
+</div>
+</div>
+</div>
 </div>
 </section>
 <section id="reviews" style="position: relative; padding: 0 24px 120px">
