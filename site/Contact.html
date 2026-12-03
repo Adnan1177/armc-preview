@@ -32,7 +32,9 @@ a{color:var(--acc)}a:hover{color:var(--fg)}
 .wa{animation:ring 2.4s ease-out infinite}
 .drop{animation:drop .35s cubic-bezier(.2,.7,.2,1) both}
 .sheet{animation:sheet .4s cubic-bezier(.2,.7,.2,1) both}
-.btn{transition:transform .25s ease,box-shadow .25s ease;position:relative;overflow:hidden}
+.btn{transition:transform .25s ease,box-shadow .25s ease;position:relative;overflow:hidden;justify-content:center;text-align:center}
+a.btn{display:inline-flex;align-items:center}
+button{text-align:center}
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
 .btn-y::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.5s ease-in-out infinite}
 .navl{position:relative;transition:color .2s}
