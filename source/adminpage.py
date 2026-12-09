@@ -119,6 +119,26 @@ def nav_btn(k, label, badge=None, disabled=False):
         return f'<button type="button" class="nv dis" aria-disabled="true" title="داخل نظام أودو">{svg(I[k], 19)}{label}<span class="bd" style="background: rgba(255,255,255,.08); color: #9FB2AD">أودو</span></button>'
     return f'<button type="button" class="nv {H("nvc." + k)}" onClick="{H("go." + k)}" aria-current="{H("nva." + k)}">{svg(I[k], 19)}{label}{bd}</button>'
 
+GATE_CSS = r"""
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 16px;background:radial-gradient(circle at 70% 10%,rgba(255,200,0,.14),transparent 45%),#14231F;color:#FFFFFF;font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif}
+.gbox{width:100%;max-width:440px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:32px;padding:40px 34px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);text-align:center}
+.gic{width:62px;height:62px;border-radius:20px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,200,0,.14);color:#FFC800;margin-bottom:18px}
+.gbox h1{margin:0 0 8px;font-size:28px}
+.gsub{margin:0 0 26px;color:#B7C7C2;line-height:1.8;font-size:15px}
+.glbl{display:block;text-align:start;font-weight:600;font-size:14px;margin-bottom:8px}
+.gin{width:100%;box-sizing:border-box;height:54px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.2);color:#FFFFFF;font-size:18px;padding:0 16px;font-family:'IBM Plex Sans',sans-serif;text-align:left;outline:none;transition:border-color .2s,box-shadow .2s}
+.gin:focus{border-color:#FFC800 !important;box-shadow:0 0 0 4px rgba(255,200,0,.15)}
+.gin.code{text-align:center;letter-spacing:.6em;font-size:24px}
+.gerr{margin:8px 0 0;color:#F0A35E;font-size:13px;text-align:start}
+.gbtn{margin-top:20px;width:100%;height:54px;border:0;border-radius:999px;background:#FFC800;color:#14231F;font-family:inherit;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 0 34px rgba(255,200,0,.28);transition:transform .2s}
+.gbtn:hover{transform:translateY(-2px)}
+.gbtn:focus-visible,.glink:focus-visible{outline:2px solid #FFC800;outline-offset:3px}
+.glink{margin-top:14px;background:none;border:0;color:#FFC800;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.gnote{margin:26px 0 0;display:flex;gap:8px;align-items:flex-start;text-align:start;color:#8FA39E;font-size:12.5px;line-height:1.7}
+.gnote svg{flex:none;margin-top:2px}
+@media (max-width:480px){.gbox{padding:32px 22px;border-radius:26px}}
+"""
+
 def admin():
     random.seed(7)
     def series(n, base, amp):
@@ -147,6 +167,7 @@ def admin():
            '<div class="srch" role="search">' + svg(I['search'], 16) + 'بحث برقم الطلب أو اسم العميل</div>'
            '<button type="button" class="ib2" aria-label="الإشعارات">' + svg(I['bell'], 18) + '<span class="dot"></span></button>'
            '<a class="btn2 hidem" href="Main.dc.html">' + svg(I['ext'], 16) + 'عرض الموقع</a>'
+           '<button type="button" class="btn2" onClick="{{logout}}">' + svg('<path d="M15 17l5-5-5-5"/><path d="M20 12H9"/><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/>', 16) + '<span class="hidem">خروج</span></button>'
            '</div></header>')
 
     mobnav = ('<sc-if value="{{navOpen}}" hint-placeholder-val="{{ false }}"><div class="scr" onClick="{{toggleNav}}"></div>'
@@ -303,6 +324,31 @@ def admin():
     body = (f'<div class="adm" dir="rtl">{sidebar}<main class="main">{top}<div class="wrap">'
             f'{overview}{orders}{reviews}{home}{careers}{messages}</div></main>{drawer}{mobnav}</div>')
 
+    phone_ic = '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/>'
+    lock_ic = '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
+    gate = ('<div class="gate" dir="rtl"><div class="gbox">'
+            '<div style="margin-bottom: 28px"><a href="Main.dc.html" aria-label="الرئيسية" style="display: inline-flex">' + logo(130) + '</a></div>'
+            '<span class="gic">' + svg(lock_ic, 26, 'currentColor', 1.9) + '</span>'
+            '<sc-if value="{{gPhone}}" hint-placeholder-val="{{ true }}">'
+            '<h1>دخول الإدارة</h1><p class="gsub">أدخل رقم الجوال المسجّل لدينا كمدير، وسنرسل لك رمز تحقق.</p>'
+            '<label class="glbl" for="aphone">رقم الجوال</label>'
+            '<input id="aphone" class="gin" type="tel" inputmode="numeric" maxlength="10" dir="ltr" placeholder="05XXXXXXXX" value="{{v_aphone}}" onChange="{{on_aphone}}" style="border-color: {{b_aphone}}">'
+            '<sc-if value="{{e_aphone}}" hint-placeholder-val="{{ false }}"><p class="gerr" role="alert">{{e_aphone}}</p></sc-if>'
+            '<button type="button" class="gbtn" onClick="{{sendA}}">أرسل رمز التحقق' + svg(ARROW, 18, '#14231F', 2.2) + '</button>'
+            '</sc-if>'
+            '<sc-if value="{{gCode}}" hint-placeholder-val="{{ false }}">'
+            '<h1>رمز التحقق</h1><p class="gsub">أرسلنا رمزًا من 4 أرقام إلى <bdo dir="ltr" style="font-weight: 700; color: #FFFFFF">{{maskedA}}</bdo></p>'
+            '<label class="glbl" for="acode">الرمز</label>'
+            '<input id="acode" class="gin code" type="text" inputmode="numeric" maxlength="4" dir="ltr" placeholder="• • • •" value="{{v_acode}}" onChange="{{on_acode}}" style="border-color: {{b_acode}}">'
+            '<sc-if value="{{e_acode}}" hint-placeholder-val="{{ false }}"><p class="gerr" role="alert">{{e_acode}}</p></sc-if>'
+            '<button type="button" class="gbtn" onClick="{{verifyA}}">تحقق ودخول' + svg(ARROW, 18, '#14231F', 2.2) + '</button>'
+            '<button type="button" class="glink" onClick="{{backA}}">تغيير الرقم</button>'
+            '</sc-if>'
+            '<p class="gnote">' + svg('<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>', 15) + 'الدخول مقصور على المدراء المسجّلين. في هذه المعاينة يُقبل أي رقم صحيح وأي رمز من 4 أرقام.</p>'
+            '</div></div>')
+    body = ('<sc-if value="{{locked}}" hint-placeholder-val="{{ true }}">' + gate + '</sc-if>'
+            '<sc-if value="{{unlocked}}" hint-placeholder-val="{{ false }}">' + body + '</sc-if>')
+
     data = dict(
         S=S,
         ORDERS=[
@@ -439,12 +485,23 @@ def admin():
       heroTitle: st.heroTitle, heroText: st.heroText, btn1: st.btn1, btn2: st.btn2,
       onHeroTitle: (e) => set({ heroTitle: e.target.value, saved: false }), onHeroText: (e) => set({ heroText: e.target.value, saved: false }), onBtn1: (e) => set({ btn1: e.target.value, saved: false }), onBtn2: (e) => set({ btn2: e.target.value, saved: false }),
       save: () => set({ saved: true }), saveLabel: st.saved ? 'منشور' : 'تعديلات غير محفوظة', saveBg: st.saved ? 'rgba(30,122,71,.1)' : 'rgba(217,108,0,.12)', saveFg: st.saved ? '#1E7A47' : '#B25800',
-      appTabs, apps, msgTabs, msgs,'''
-    state = ("view: 'overview', navOpen: false, range: '30', part: 1, sel: null, revTab: 'all', revSvc: 'الكل', appTab: 'all', msgTab: 'all', saved: true, "
+      appTabs, apps, msgTabs, msgs,
+      locked: st.auth !== 'in', unlocked: st.auth === 'in', gPhone: st.auth === 'phone', gCode: st.auth === 'code',
+      v_aphone: st.aphone, on_aphone: (e) => set({ aphone: e.target.value.replace(/[^0-9]/g, '') }),
+      e_aphone: st.atried && !/^05[0-9]{8}$/.test(st.aphone) ? 'أدخل رقم جوال صحيح يبدأ بـ 05 ومكوّن من 10 أرقام.' : '',
+      b_aphone: st.atried && !/^05[0-9]{8}$/.test(st.aphone) ? '#E07B1F' : 'rgba(255,255,255,.18)',
+      sendA: () => { if (/^05[0-9]{8}$/.test(st.aphone)) set({ auth: 'code', atried: false, acode: '' }); else set({ atried: true }); },
+      maskedA: st.aphone.length === 10 ? st.aphone.slice(0, 3) + ' ••• ••' + st.aphone.slice(-2) : '',
+      v_acode: st.acode, on_acode: (e) => set({ acode: e.target.value.replace(/[^0-9]/g, '') }),
+      e_acode: st.atried && !/^[0-9]{4}$/.test(st.acode) ? 'أدخل الرمز المكوّن من 4 أرقام.' : '',
+      b_acode: st.atried && !/^[0-9]{4}$/.test(st.acode) ? '#E07B1F' : 'rgba(255,255,255,.18)',
+      verifyA: () => { if (/^[0-9]{4}$/.test(st.acode)) set({ auth: 'in', atried: false }); else set({ atried: true }); },
+      backA: () => set({ auth: 'phone', atried: false }), logout: () => set({ auth: 'phone', aphone: '', acode: '', atried: false, navOpen: false, sel: null }),'''
+    state = ("auth: 'phone', aphone: '', acode: '', atried: false, view: 'overview', navOpen: false, range: '30', part: 1, sel: null, revTab: 'all', revSvc: 'الكل', appTab: 'all', msgTab: 'all', saved: true, "
              "orders: " + json.dumps(data['ORDERS'], ensure_ascii=False) + ", reviews: " + json.dumps(data['REVIEWS'], ensure_ascii=False) + ", secs: " + json.dumps(data['SECS'], ensure_ascii=False) +
              ", msgs: " + json.dumps(data['MSGS'], ensure_ascii=False) +
              ", heroTitle: 'قرارات أوضح، حقوق محفوظة، حسابات منضبطة.', heroText: 'نساعد المنشآت على تنظيم أعمالها وضبط حساباتها والتزاماتها الضريبية، ونحمي حقوق الأفراد والمنشآت قانونيًا، مع فريق واحد يرى الصورة كاملة.', btn1: 'اطلب استشارة', btn2: 'تعرّف على خدماتنا', stats: ['[1]', '[1]', '[1]', '[1]']")
-    css = CSS + '@keyframes drr{from{transform:translateX(100%)}to{transform:none}}'
+    css = CSS + '@keyframes drr{from{transform:translateX(100%)}to{transform:none}}' + GATE_CSS
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
 <head>

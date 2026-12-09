@@ -1,5 +1,6 @@
 # Arabic -> English for the public site. Keyed by the Arabic source string.
 EN = {
+'دخول الإدارة': 'Admin sign-in',
 'خطوتك الأولى': 'Your first step',
 'تبدأ بحديث.': 'starts with a conversation.',
 'احجز استشارتك الأولى، ونرسم معك الصورة كاملة إداريًا وقانونيًا وماليًا.': 'Book your initial consultation, and we will map out the full picture with you — managerial, legal, and financial.',
