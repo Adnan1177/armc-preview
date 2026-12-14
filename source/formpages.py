@@ -1,5 +1,6 @@
 """Form pages for the approved theme: Booking (consultation request + SMS code + payment),
 Careers (jobs / training) and Contact. Field specs follow the client's form spec (2026-11-30)."""
+from api_js import API_JS
 from gensite import *  # noqa
 from services_data import SERVICES
 
@@ -92,12 +93,16 @@ def filebox(label, k, accept, hint, req=True):
             + err(k) + '</div>')
 
 
+APIERR = '<sc-if value="{{apiErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 18px 0 0; color: #E07B1F; font-weight: 600">{{apiErr}}</p></sc-if>'
+
 JS_HELPERS = r'''const st = this.state;
+    ''' + API_JS + r'''
     const PH = /^05\d{8}$/, EM = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const REQ = 'هذا الحقل مطلوب';
     const one = (k, opts) => opts.map((o) => ({ label: o, cls: '', pressed: st[k] === o ? 'true' : 'false', pick: () => this.setState({ [k]: o }) }));
     const many = (k, opts, guide) => opts.map((o) => { const on = st[k].includes(o); return { label: o, cls: o === guide ? 'g' : '', pressed: on ? 'true' : 'false', pick: () => { let v = st[k].slice(); if (on) v = v.filter((x) => x !== o); else if (o === guide) v = [o]; else v = v.filter((x) => x !== guide).concat(o); this.setState({ [k]: v }); } }; });
-    const fileOn = (k, re, msg) => (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const ok = re.test(f.name) && f.size <= 5 * 1024 * 1024; this.setState({ [k]: ok ? f.name : '', [k + 'Bad']: ok ? '' : msg }); };
+    const fileOn = (k, re, msg) => (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const ok = re.test(f.name) && f.size <= 5 * 1024 * 1024; window.__armcFiles = window.__armcFiles || {}; window.__armcFiles[k] = ok ? f : null; this.setState({ [k]: ok ? f.name : '', [k + 'Bad']: ok ? '' : msg }); };
+    const post = (path, fields, files) => { const fd = new FormData(); Object.keys(fields).forEach((k) => fd.append(k, Array.isArray(fields[k]) ? JSON.stringify(fields[k]) : (fields[k] == null ? '' : fields[k]))); (files || []).forEach((k) => { const fl = (window.__armcFiles || {})[k]; if (fl) fd.append(k, fl, fl.name); }); fd.append('csrf_token', window.ARMC_API.csrf); return fetch(path, { method: 'POST', credentials: 'same-origin', body: fd }).then((r) => r.json()); };
     const F = {};
     const bind = (keys, errs, show) => keys.forEach((k) => { const e = show ? (errs[k] || '') : ''; F['v_' + k] = st[k]; F['on_' + k] = (ev) => this.setState({ [k]: ev.target.value }); F['e_' + k] = e; F['b_' + k] = e ? '#E07B1F' : 'rgba(var(--ln),0.22)'; });'''
 
@@ -143,8 +148,8 @@ def booking():
              + chips('طريقة الجلسة', 'method')
              + area('وصف مختصر لاحتياجك', 'note', 500, ph='اكتب باختصار ما تحتاج المساعدة فيه')
              + '</div>'
-             '<sc-if value="{{showErrNote}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 22px 0 0; color: #E07B1F; font-weight: 600">يرجى استكمال الحقول المطلوبة المعلّمة أعلاه.</p></sc-if>'
-             '<button type="button" class="pbtn btn btn-y" onClick="{{next}}" style="margin-top: 26px">التالي: التحقق من رقم الجوال' + svg(ARROW, 18, sw=2.2) + '</button>'
+             '<sc-if value="{{showErrNote}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 22px 0 0; color: #E07B1F; font-weight: 600">يرجى استكمال الحقول المطلوبة المعلّمة أعلاه.</p></sc-if>' + APIERR +
+             '<button type="button" class="pbtn btn btn-y" onClick="{{next}}" style="margin-top: 26px">{{nextLabel}}' + svg(ARROW, 18, sw=2.2) + '</button>'
              '</div></sc-if>')
     otp = ''.join(f'<input class="otp" aria-label="الرقم {i+1}" inputmode="numeric" maxlength="1">' for i in range(4))
     step2 = ('<sc-if value="{{isStep2}}" hint-placeholder-val="{{ false }}"><div class="up" style="max-width: 560px">'
@@ -154,28 +159,28 @@ def booking():
              '<p style="margin: 0 0 26px; font-size: 14px; color: var(--fg3)">الرمز صالح لمدة 5 دقائق</p>'
              f'<div role="group" aria-label="رمز التحقق" style="display: flex; gap: 12px; direction: ltr; justify-content: flex-end; margin-bottom: 18px">{otp}</div>'
              '<p style="margin: 0 0 26px; color: var(--fg3); font-size: 15px">لم يصلك الرمز؟ إعادة الإرسال بعد <span class="ltr" style="font-weight: 600; color: var(--acc)">00:45</span> · <button type="button" onClick="{{back}}" style="font-family: inherit; font-size: 15px; background: none; border: 0; padding: 0; color: var(--fg); text-decoration: underline; cursor: pointer">تغيير الرقم</button></p>'
-             '<button type="button" class="pbtn btn btn-y" onClick="{{verify}}">تأكيد الرمز والمتابعة للدفع' + svg(ARROW, 18, sw=2.2) + '</button>'
+             + APIERR + '<button type="button" class="pbtn btn btn-y" onClick="{{verify}}" style="margin-top: 8px">تأكيد الرمز والمتابعة للدفع' + svg(ARROW, 18, sw=2.2) + '</button>'
              '</div></sc-if>')
     step3 = ('<sc-if value="{{isStep3}}" hint-placeholder-val="{{ false }}"><div class="up">'
              '<h2 style="margin: 0 0 6px; font-size: 30px">الدفع</h2><p style="margin: 0 0 24px; color: var(--fg3)">ادفع رسوم الجلسة الأولى لتأكيد طلبك. تصلك الفاتورة فورًا على واتساب والبريد الإلكتروني.</p>'
              '<div style="background: var(--bg3); border: 1px solid rgba(var(--ln),.14); border-radius: 22px; padding: 22px 24px; margin-bottom: 24px">'
              '<div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px"><span style="color: var(--fg3)">الخدمة</span><b style="text-align: left">{{svcShown}}</b></div>'
              '<div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px"><span style="color: var(--fg3)">طريقة الجلسة</span><b>{{methodShown}}</b></div>'
-             '<div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px"><span style="color: var(--fg3)">رسوم الجلسة الأولى</span><b>[المبلغ] ر.س</b></div>'
-             '<div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px dashed rgba(var(--ln),.22)"><span style="color: var(--fg3)">ضريبة القيمة المضافة 15%</span><b>[الضريبة] ر.س</b></div>'
-             '<div style="display: flex; justify-content: space-between; gap: 12px; padding-top: 14px; font-size: 20px"><b>الإجمالي</b><b style="color: var(--acc)">[الإجمالي] ر.س</b></div></div>'
-             + chips('طريقة الدفع', 'pay')
+             '<div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px"><span style="color: var(--fg3)">رسوم الجلسة الأولى</span><b>{{fee}} ر.س</b></div>'
+             '<div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px dashed rgba(var(--ln),.22)"><span style="color: var(--fg3)">ضريبة القيمة المضافة 15%</span><b>{{tax}} ر.س</b></div>'
+             '<div style="display: flex; justify-content: space-between; gap: 12px; padding-top: 14px; font-size: 20px"><b>الإجمالي</b><b style="color: var(--acc)">{{total}} ر.س</b></div></div>'
+             + '<sc-if value="{{notLive}}" hint-placeholder-val="{{ true }}">' + chips('طريقة الدفع', 'pay') + '</sc-if>'
              + '<p style="margin: 18px 0 22px; display: flex; align-items: center; gap: 8px; color: var(--fg3); font-size: 14px">' + svg('<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>', 16) + 'تتم عملية الدفع عبر بوابة دفع آمنة ومعتمدة، ولا نحتفظ ببيانات بطاقتك.</p>'
-             '<div style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" class="sbtn" onClick="{{back}}" style="flex: 1 1 140px">رجوع</button><button type="button" class="pbtn btn btn-y" onClick="{{pay}}" style="flex: 2 1 260px; width: auto">ادفع [الإجمالي] ر.س' + svg(ARROW, 18, sw=2.2) + '</button></div>'
+             + APIERR + '<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px"><button type="button" class="sbtn" onClick="{{back}}" style="flex: 1 1 140px">رجوع</button><button type="button" class="pbtn btn btn-y" onClick="{{pay}}" style="flex: 2 1 260px; width: auto">ادفع {{total}} ر.س' + svg(ARROW, 18, sw=2.2) + '</button></div>'
              '</div></sc-if>')
     step4 = ('<sc-if value="{{isStep4}}" hint-placeholder-val="{{ false }}"><div style="text-align: center">'
              '<div class="pop" style="width: 88px; height: 88px; border-radius: 50%; background: #FFC800; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: var(--tglow2)">' + svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 42, '#1A2B28', 2.6) + '</div>'
              '<h2 style="margin: 0 0 10px; font-size: 32px">تم الدفع واستلام طلبك</h2>'
-             '<p style="margin: 0 0 4px; color: var(--fg2); font-size: 17px">رقم الطلب <span class="ltr" style="unicode-bidi: isolate; font-weight: 600; color: var(--acc)">#ARMC-[____]</span></p>'
+             '<p style="margin: 0 0 4px; color: var(--fg2); font-size: 17px">رقم الطلب <span class="ltr" style="unicode-bidi: isolate; font-weight: 600; color: var(--acc)">{{ref}}</span></p>'
              '<p style="margin: 0 0 28px; color: var(--fg3); font-size: 16px">أرسلنا الفاتورة إلى بريدك الإلكتروني وواتساب، وسيتواصل معك أحد مستشارينا لتأكيد الموعد.</p>'
              '<div style="max-width: 480px; margin: 0 auto 28px; background: var(--soft); border-radius: 22px; padding: 18px; text-align: right">'
              '<div style="display: flex; align-items: center; gap: 8px; color: var(--wa); font-weight: 700; font-size: 14px; margin-bottom: 10px">' + svg(WAI, 18) + 'واتساب — أفكار الريادة</div>'
-             '<p style="margin: 0; background: rgba(37,165,95,.16); border-radius: 18px 18px 4px 18px; padding: 14px 16px; line-height: 1.8; font-size: 15px">مرحبًا {{firstName}}، استلمنا طلبك رقم [#] وتم دفع رسوم الجلسة الأولى بنجاح. سيتواصل معك أحد مستشارينا خلال [يوم عمل] لتأكيد الموعد. لمتابعة طلبك: [رابط تابع طلبك]</p>'
+             '<p style="margin: 0; background: rgba(37,165,95,.16); border-radius: 18px 18px 4px 18px; padding: 14px 16px; line-height: 1.8; font-size: 15px">مرحبًا {{firstName}}، استلمنا طلبك رقم {{ref}} وتم دفع رسوم الجلسة الأولى بنجاح. سيتواصل معك أحد مستشارينا خلال [يوم عمل] لتأكيد الموعد. لمتابعة طلبك: [رابط تابع طلبك]</p>'
              '<p style="margin: 8px 0 0; display: inline-flex; align-items: center; gap: 8px; background: var(--bg3); border-radius: 12px; padding: 8px 12px; font-size: 13px">' + svg('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>', 16) + 'فاتورة-ARMC-[____].pdf</p></div>'
              '<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">'
              '<a class="btn btn-y" href="Track.dc.html" style="min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 30px; border-radius: 999px; background: #FFC800; color: #1A2B28; text-decoration: none; font-weight: 700">تابع طلبك</a>'
@@ -192,7 +197,7 @@ def booking():
              '<div style="display: flex; justify-content: space-between; gap: 12px"><dt>الصفة</dt><dd>{{asShown}}</dd></div>'
              '<div style="display: flex; justify-content: space-between; gap: 12px"><dt>الخدمة</dt><dd>{{svcShown}}</dd></div>'
              '<div style="display: flex; justify-content: space-between; gap: 12px"><dt>طريقة الجلسة</dt><dd>{{methodShown}}</dd></div>'
-             '<div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 16px"><dt>رسوم الجلسة الأولى</dt><dd style="color: #FFC800">[المبلغ] ر.س</dd></div></dl>'
+             '<div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 16px"><dt>رسوم الجلسة الأولى</dt><dd style="color: #FFC800">{{fee}} ر.س</dd></div></dl>'
              '<div style="margin-top: 26px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #D3E0DC; position: relative">'
              + bullet('تدفع عند الطلب، وتصلك الفاتورة فورًا') + bullet('رمز تحقق برسالة نصية على جوالك') + bullet('تحديثات طلبك تصلك على واتساب') + bullet('تابع طلبك في أي وقت من «تابع طلبك»')
              + '</div></aside>')
@@ -239,12 +244,19 @@ def booking():
       asShown: st.as ? (st.as === 'منشأة' && st.orgName.trim() ? 'منشأة — ' + st.orgName.trim() : st.as) : '—',
       svcShown: st.svc.length ? st.svc.join('، ') : '—', methodShown: st.method || '—',
       maskedPhone: p.length >= 4 ? p.slice(0, 2) + '•• ••• •' + p.slice(-2) : '05•• ••• •••',
-      next: () => { if (Object.keys(errs).length) this.setState({ tried: true }); else this.setState({ step: 2, tried: false }); },
-      back: () => this.setState({ step: Math.max(1, st.step - 1) }),
-      verify: () => this.setState({ step: 3 }),
-      pay: () => { if (!st.pay) this.setState({ payTried: true }); else this.setState({ step: 4 }); },'''
-    state = "step: 1, tried: false, payTried: false, first: '', last: '', phone: '', email: '', as: '', orgName: '', size: '', svc: [], subM: [], subL: [], subA: [], method: '', note: '', pay: ''"
-    return page('أفكار الريادة — اطلب استشارة', 'Booking.dc.html', body, extra_css=FORM_CSS, state=state, pre=js, vals=vals, height=2400)
+      notLive: !LIVE, apiErr: st.apiErr, fee: st.fee, tax: st.tax, total: st.total, ref: st.ref,
+      nextLabel: st.busy ? 'جارٍ الإرسال…' : 'التالي: التحقق من رقم الجوال',
+      next: () => { if (Object.keys(errs).length) { this.setState({ tried: true }); return; } if (!LIVE) { this.setState({ step: 2, tried: false }); return; } if (st.busy) return; this.setState({ busy: true, apiErr: '' }); api('/armc/otp/send', { phone: st.phone.trim(), purpose: 'booking' }).then((r) => this.setState(r.ok ? { step: 2, tried: false, busy: false } : { busy: false, apiErr: r.error })).catch(() => this.setState({ busy: false, apiErr: NETERR })); },
+      back: () => this.setState({ step: Math.max(1, st.step - 1), apiErr: '' }),
+      verify: () => { if (!LIVE) { this.setState({ step: 3 }); return; } if (st.busy) return; const code = otpCode(); if (!/^[0-9]{4}$/.test(code)) { this.setState({ apiErr: 'أدخل الرمز المكوّن من 4 أرقام.' }); return; } this.setState({ busy: true, apiErr: '' });
+        api('/armc/booking/submit', { code, first: st.first, last: st.last, phone: st.phone, email: st.email, as: st.as, orgName: st.orgName, size: st.size, svc: st.svc, subM: st.subM, subL: st.subL, subA: st.subA, method: st.method, note: st.note })
+          .then((r) => this.setState(r.ok ? { step: 3, busy: false, fee: r.fee, tax: r.tax, total: r.total, ref: r.ref, payUrl: r.pay_url } : { busy: false, apiErr: r.error })).catch(() => this.setState({ busy: false, apiErr: NETERR })); },
+      pay: () => { if (LIVE) { if (st.payUrl) window.location.href = st.payUrl; return; } if (!st.pay) this.setState({ payTried: true }); else this.setState({ step: 4 }); },'''
+    state = "step: 1, tried: false, payTried: false, busy: false, apiErr: '', fee: '[المبلغ]', tax: '[الضريبة]', total: '[الإجمالي]', ref: '#ARMC-[____]', payUrl: '', first: '', last: '', phone: '', email: '', as: '', orgName: '', size: '', svc: [], subM: [], subL: [], subA: [], method: '', note: '', pay: ''"
+    mount = r"""if (!window.ARMC_API) return;
+    const q = new URLSearchParams(window.location.search); const ref = q.get('done');
+    if (ref) fetch('/armc/booking/status', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', method: 'call', params: { ref } }) }).then((r) => r.json()).then((d) => { const r = d.result || {}; if (r.ok) this.setState({ step: 4, ref: r.ref, first: r.first || this.state.first }); });"""
+    return page('أفكار الريادة — اطلب استشارة', 'Booking.dc.html', body, extra_css=FORM_CSS, state=state, pre=js, vals=vals, height=2400, mount=mount)
 
 # ================================================================ CAREERS
 def careers():
@@ -272,7 +284,7 @@ def careers():
             '<div><h2 style="margin: 0; font-size: 30px">{{formTitle}}</h2></div>'
             '<div class="tabs" role="tablist" aria-label="نوع الطلب"><button type="button" role="tab" class="tab" aria-selected="{{jobSel}}" onClick="{{toJob}}">التوظيف</button><button type="button" role="tab" class="tab" aria-selected="{{trainSel}}" onClick="{{toTrain}}">التدريب</button></div></div>'
             + job + train +
-            '<sc-if value="{{showErrNote}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 22px 0 0; color: #E07B1F; font-weight: 600">يرجى استكمال الحقول المطلوبة المعلّمة أعلاه.</p></sc-if>'
+            '<sc-if value="{{showErrNote}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 22px 0 0; color: #E07B1F; font-weight: 600">يرجى استكمال الحقول المطلوبة المعلّمة أعلاه.</p></sc-if>' + APIERR +
             '<button type="button" class="pbtn btn btn-y" onClick="{{submit}}" style="margin-top: 26px">إرسال الطلب' + svg(ARROW, 18, sw=2.2) + '</button>'
             '</div></sc-if>')
     done = ('<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div style="text-align: center; padding: 30px 0">'
@@ -315,8 +327,11 @@ def careers():
       toJob: () => this.setState({ kind: 'job', tried: false }), toTrain: () => this.setState({ kind: 'train', tried: false }),
       L_ttype: one('ttype', ['تدريب تعاوني (متطلب جامعي)', 'تدريب بعد التخرج']), L_birk: one('birk', ['نعم', 'لا']),
       sent: st.sent, notSent: !st.sent, showErrNote: st.tried && Object.keys(errs).length > 0,
-      submit: () => { if (Object.keys(errs).length) this.setState({ tried: true }); else this.setState({ sent: true }); },'''
-    state = "kind: 'job', tried: false, sent: false, first: '', last: '', phone: '', email: '', city: '', qual: '', major: '', exp: '', start: '', uni: '', ttype: '', period: '', cv: '', cvBad: '', linkedin: '', bio: '', birk: ''"
+      apiErr: st.apiErr,
+      submit: () => { if (Object.keys(errs).length) { this.setState({ tried: true }); return; } if (!LIVE) { this.setState({ sent: true }); return; } if (st.busy) return; this.setState({ busy: true, apiErr: '' });
+        post('/armc/careers/submit', { kind: st.kind, first: st.first, last: st.last, phone: st.phone, email: st.email, city: st.city, qual: st.qual, major: st.major, exp: st.exp, start: st.start, uni: st.uni, ttype: st.ttype, period: st.period, linkedin: st.linkedin, bio: st.bio, birk: st.birk }, ['cv'])
+          .then((r) => this.setState(r.ok ? { sent: true, busy: false } : { busy: false, apiErr: r.error })).catch(() => this.setState({ busy: false, apiErr: NETERR })); },'''
+    state = "kind: 'job', tried: false, sent: false, busy: false, apiErr: '', first: '', last: '', phone: '', email: '', city: '', qual: '', major: '', exp: '', start: '', uni: '', ttype: '', period: '', cv: '', cvBad: '', linkedin: '', bio: '', birk: ''"
     return page('أفكار الريادة — انضم إلينا', 'Careers.dc.html', body, extra_css=FORM_CSS, state=state, pre=js, vals=vals, height=2500)
 
 # ================================================================ CONTACT
@@ -330,7 +345,7 @@ def contact():
             + area('نص الرسالة', 'msg', 1000, req=True, ph='اكتب رسالتك هنا')
             + filebox('مرفق', 'att', '.pdf,image/*', 'ملف PDF أو صورة حتى 5 ميجابايت', req=False)
             + '</div>'
-            '<sc-if value="{{showErrNote}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 22px 0 0; color: #E07B1F; font-weight: 600">يرجى استكمال الحقول المطلوبة المعلّمة أعلاه.</p></sc-if>'
+            '<sc-if value="{{showErrNote}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 22px 0 0; color: #E07B1F; font-weight: 600">يرجى استكمال الحقول المطلوبة المعلّمة أعلاه.</p></sc-if>' + APIERR +
             '<button type="button" class="pbtn btn btn-y" onClick="{{submit}}" style="margin-top: 26px">إرسال' + svg(ARROW, 18, sw=2.2) + '</button>'
             '</div></sc-if>')
     done = ('<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div style="text-align: center; padding: 30px 0">'
@@ -346,7 +361,7 @@ def contact():
     aside = ('<aside class="side keepdark" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 22px">' + SIDE_RINGS +
              '<h2 style="margin: 0; font-size: 20px; color: #FFC800; position: relative">بيانات التواصل</h2>' + items +
              '<div style="position: relative; display: flex; flex-wrap: wrap; gap: 8px">' + social_links('#FFFFFF', 'rgba(255,255,255,0.3)') + '</div>'
-             '<a class="btn" href="#" style="position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #25A55F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 15px; border-radius: 999px">' + svg(WAI, 20) + 'راسلنا على واتساب</a>'
+             '<a class="btn" href="https://wa.me/__ARMC_WA__" target="_blank" rel="noopener" style="position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #25A55F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 15px; border-radius: 999px">' + svg(WAI, 20) + 'راسلنا على واتساب</a>'
              '<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=7039+King+Abdulaziz+Road+Al+Basatin+Jeddah+Saudi+Arabia" target="_blank" rel="noopener" style="position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); color: #FFFFFF; text-decoration: none; font-weight: 600">' + svg('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 18) + 'عرض الموقع على الخريطة</a>'
              '</aside>')
     body = small_hero('تواصل معنا', 'نسعد <span style="color: var(--acc); text-shadow: var(--tglow)">بالحديث معك.</span>',
@@ -371,7 +386,10 @@ def contact():
     F.fn_att = st.att || 'اضغط لإرفاق ملف';'''
     vals = '''...F, L_type: one('type', ['استفسار', 'شكوى', 'أخرى']),
       sent: st.sent, notSent: !st.sent, showErrNote: st.tried && Object.keys(errs).length > 0,
-      submit: () => { if (Object.keys(errs).length) this.setState({ tried: true }); else this.setState({ sent: true }); },
+      apiErr: st.apiErr,
+      submit: () => { if (Object.keys(errs).length) { this.setState({ tried: true }); return; } if (!LIVE) { this.setState({ sent: true }); return; } if (st.busy) return; this.setState({ busy: true, apiErr: '' });
+        post('/armc/contact/submit', { first: st.first, last: st.last, phone: st.phone, email: st.email, type: st.type, msg: st.msg }, ['att'])
+          .then((r) => this.setState(r.ok ? { sent: true, busy: false } : { busy: false, apiErr: r.error })).catch(() => this.setState({ busy: false, apiErr: NETERR })); },
       reset: () => this.setState({ sent: false, tried: false, msg: '', att: '', attBad: '', type: '' }),'''
-    state = "tried: false, sent: false, first: '', last: '', phone: '', email: '', type: '', msg: '', att: '', attBad: ''"
+    state = "tried: false, sent: false, busy: false, apiErr: '', first: '', last: '', phone: '', email: '', type: '', msg: '', att: '', attBad: ''"
     return page('أفكار الريادة — تواصل معنا', 'Contact.dc.html', body, extra_css=FORM_CSS, state=state, pre=js, vals=vals, height=1900)

@@ -13,8 +13,10 @@ for f in sorted(src.glob("*.dc.html")):
     script = re.search(r"<script type=\"text/x-dc\"[^>]*>(.*?)</script>", s, re.S).group(1)
     body = re.sub(r'href="([A-Za-z0-9_-]+)\.dc\.html"', r'href="\1.html"', body)
     title = re.search(r"<title>(.*?)</title>", s, re.S)
+    ht = re.search(r"<html[^>]*>", s)
+    html_tag = ht.group(0) if ht else '<html lang="ar" dir="rtl">'
     html = f"""<!doctype html>
-<html lang="ar" dir="rtl">
+{html_tag}
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

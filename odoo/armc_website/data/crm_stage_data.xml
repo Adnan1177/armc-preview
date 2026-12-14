@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="stage_armc_new" model="crm.stage">
+            <field name="name">طلب جديد — بانتظار الدفع</field>
+            <field name="sequence">0</field>
+            <field name="armc_index">-1</field>
+        </record>
+        <record id="stage_armc_paid" model="crm.stage">
+            <field name="name">تم استلام طلبك والدفع</field>
+            <field name="sequence">1</field>
+            <field name="armc_index">0</field>
+            <field name="armc_wa_template">armc_paid</field>
+            <field name="armc_message">مرحبًا [الاسم]، استلمنا طلبك رقم [#] وتم دفع رسوم الجلسة الأولى بنجاح. سيتواصل معك أحد مستشارينا خلال [يوم عمل] لتأكيد الموعد. لمتابعة طلبك: [رابط تابع طلبك]</field>
+        </record>
+        <record id="stage_armc_review" model="crm.stage">
+            <field name="name">قيد المراجعة</field>
+            <field name="sequence">2</field>
+            <field name="armc_index">1</field>
+            <field name="armc_wa_template">armc_review</field>
+            <field name="armc_message">مرحبًا [الاسم]، طلبك رقم [#] الآن لدى المختص، وسنتواصل معك لتحديد موعد الجلسة.</field>
+        </record>
+        <record id="stage_armc_booked" model="crm.stage">
+            <field name="name">تم تأكيد الموعد</field>
+            <field name="sequence">3</field>
+            <field name="armc_index">2</field>
+            <field name="armc_wa_template">armc_booked</field>
+            <field name="armc_message">اتصال هاتفي: مرحبًا [الاسم]، تم تأكيد جلستك يوم [التاريخ] الساعة [الوقت]، وسيتصل بك المستشار على رقمك المسجل.
+اتصال مرئي: مرحبًا [الاسم]، تم تأكيد جلستك يوم [التاريخ] الساعة [الوقت]، عبر الرابط: [رابط الاجتماع]
+حضوري: مرحبًا [الاسم]، تم تأكيد جلستك يوم [التاريخ] الساعة [الوقت]، في مكتبنا: [العنوان] [رابط الخريطة]</field>
+        </record>
+        <record id="stage_armc_done_session" model="crm.stage">
+            <field name="name">تمت الجلسة</field>
+            <field name="sequence">4</field>
+            <field name="armc_index">3</field>
+            <field name="armc_wa_template">armc_done_session</field>
+            <field name="armc_message">شكرًا لوقتك [الاسم]. نعمل الآن على تشخيص احتياجك، وسنرسل لك خطة العمل والعرض خلال [المدة].</field>
+        </record>
+        <record id="stage_armc_offer" model="crm.stage">
+            <field name="name">بانتظار موافقتك على العرض</field>
+            <field name="sequence">5</field>
+            <field name="armc_index">4</field>
+            <field name="armc_wa_template">armc_offer</field>
+            <field name="armc_message">مرحبًا [الاسم]، أرسلنا لك خطة العمل والعرض المكتوب على بريدك. يمكنك مراجعته والموافقة عليه من هنا: [رابط العرض]</field>
+        </record>
+        <record id="stage_armc_pay1" model="crm.stage">
+            <field name="name">بانتظار الدفعة الأولى</field>
+            <field name="sequence">6</field>
+            <field name="armc_index">5</field>
+            <field name="armc_wa_template">armc_pay1</field>
+            <field name="armc_message">مرحبًا [الاسم]، شكرًا لموافقتك على العرض. لبدء العمل يرجى سداد الدفعة الأولى بقيمة [المبلغ] عبر الرابط: [رابط الدفع]</field>
+        </record>
+        <record id="stage_armc_exec" model="crm.stage">
+            <field name="name">قيد التنفيذ</field>
+            <field name="sequence">7</field>
+            <field name="armc_index">6</field>
+            <field name="armc_wa_template">armc_exec</field>
+            <field name="armc_message">مرحبًا [الاسم]، تم سداد الدفعة الأولى وبدأنا العمل على [الخدمة]. يمكنك متابعة التقدم من هنا: [رابط تابع طلبك]</field>
+        </record>
+        <record id="stage_armc_payn" model="crm.stage">
+            <field name="name">بانتظار الدفعة [رقم]</field>
+            <field name="sequence">8</field>
+            <field name="armc_index">7</field>
+            <field name="armc_wa_template">armc_payn</field>
+            <field name="armc_message">مرحبًا [الاسم]، اكتملت مرحلة [اسم المرحلة]. لمتابعة العمل يرجى سداد الدفعة [رقم] بقيمة [المبلغ] عبر الرابط: [رابط الدفع]</field>
+        </record>
+        <record id="stage_armc_delivered" model="crm.stage">
+            <field name="name">تم التسليم</field>
+            <field name="sequence">9</field>
+            <field name="armc_index">8</field>
+            <field name="armc_wa_template">armc_delivered</field>
+            <field name="armc_message">مرحبًا [الاسم]، سلّمنا لك [المخرجات] على بريدك. يسعدنا استقبال ملاحظاتك خلال [المدة].</field>
+        </record>
+        <record id="stage_armc_complete" model="crm.stage">
+            <field name="name">مكتمل</field>
+            <field name="sequence">10</field>
+            <field name="armc_index">9</field>
+            <field name="armc_wa_template">armc_complete</field>
+            <field name="armc_message">مرحبًا [الاسم]، اكتملت خدمتك بنجاح. شكرًا لثقتك بأفكار الريادة، وسنتواصل معك للمتابعة الدورية.</field>
+            <field name="is_won">True</field>
+        </record>
+    </data>
+</odoo>

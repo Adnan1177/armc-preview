@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_armc" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.armc</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="ARMC" string="موقع ARMC" name="armc_website" groups="base.group_system">
+                    <block title="طلب الاستشارة والدفع">
+                        <setting help="سعر المنتج وضريبته هما رسوم الجلسة الأولى">
+                            <field name="armc_fee_product_id"/>
+                        </setting>
+                        <setting help="رقم زر «راسلنا على واتساب» في الموقع">
+                            <field name="armc_whatsapp_number"/>
+                        </setting>
+                    </block>
+                    <block title="رمز التحقق وواتساب">
+                        <setting help="القناة الأساسية لإرسال رمز التحقق">
+                            <field name="armc_otp_channel"/>
+                        </setting>
+                        <setting help="أسماء قوالب واتساب المعتمدة في تطبيق واتساب">
+                            <div class="row"><label class="col-lg-5" for="armc_wa_otp_template"/><field name="armc_wa_otp_template" class="col-lg-7"/></div>
+                            <div class="row"><label class="col-lg-5" for="armc_wa_invoice_template"/><field name="armc_wa_invoice_template" class="col-lg-7"/></div>
+                            <div class="row"><label class="col-lg-5" for="armc_wa_tpl_exc_info"/><field name="armc_wa_tpl_exc_info" class="col-lg-7"/></div>
+                            <div class="row"><label class="col-lg-5" for="armc_wa_tpl_exc_resched"/><field name="armc_wa_tpl_exc_resched" class="col-lg-7"/></div>
+                            <div class="row"><label class="col-lg-5" for="armc_wa_tpl_exc_cancel"/><field name="armc_wa_tpl_exc_cancel" class="col-lg-7"/></div>
+                        </setting>
+                        <setting help="للنسخة التجريبية فقط: يُكتب الرمز في سجل الخادم بدل إرساله">
+                            <field name="armc_otp_debug"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="armc_settings_action" model="ir.actions.act_window">
+        <field name="name">إعدادات الموقع</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'armc_website', 'bin_size': False}</field>
+    </record>
+</odoo>

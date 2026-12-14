@@ -166,12 +166,15 @@ class Component extends DCLogic {
     super(props);
     this.state = { light: false, mega: false, menu: false, faq: 0 };
   }
+  componentDidMount() {
+    
+  }
   renderVals() {
     const FAQ = [{"q": "كم تستغرق الخدمة عادة؟", "a": "تختلف حسب حجم المنشأة ونطاق العمل، ونحدّد المدة بدقة في الخطة بعد الجلسة الأولى."}, {"q": "هل تعملون مع المنشآت الناشئة أم القائمة فقط؟", "a": "مع الاثنتين: نساعد الناشئة على التأسيس السليم، والقائمة على تطوير أدائها وتحسين عملياتها."}, {"q": "هل تساعدوننا في التطبيق أم تكتفون بإعداد الخطط؟", "a": "نرافقك في التطبيق، ونتابع النتائج بعد التسليم."}, {"q": "هل تشمل الخدمة أتمتة الإجراءات؟", "a": "نعم، ضمن تحسين العمليات نحدّد ما يمكن أتمتته وربطه بالأنظمة الرقمية."}];
     const fo = this.state.faq;
     const faqs = FAQ.map((f, i) => { const o = i === fo; return { q: f.q, a: f.a, open: o, exp: o ? 'true' : 'false', rot: o ? 45 : 0, border: o ? 'rgba(255,200,0,0.55)' : 'rgba(var(--ln),0.12)', ibg: o ? '#FFC800' : 'rgba(var(--ln),0.08)', ifg: o ? '#1A2B28' : 'var(--fg)', toggle: () => this.setState({ faq: o ? -1 : i }) }; });
     return {
-      notice: this.props.notice ?? true,
+      notice: !window.ARMC_API && (this.props.notice ?? true),
       isLight: this.state.light, isDark: !this.state.light, themeCls: this.state.light ? 'light' : '',
       lightPressed: this.state.light ? 'true' : 'false',
       themeLabel: this.state.light ? 'التبديل إلى الوضع الداكن' : 'التبديل إلى الوضع الساطع',
@@ -340,7 +343,7 @@ window.Component = Component;
 </div>
 </div>
 </section>
-<section id="reviews" style="position: relative; padding: 0 24px 120px">
+<!--armc-rsec--><section id="reviews" style="position: relative; padding: 0 24px 120px">
 <div style="max-width: 1240px; margin: 0 auto">
 <div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-end; margin-bottom: 44px">
 <div><h2 style="margin: 0; font-size: 46px; line-height: 1.3">ماذا قال عملاؤنا عن<br><span style="color: var(--acc)">الاستشارات الإدارية؟</span></h2></div>
@@ -349,7 +352,7 @@ window.Component = Component;
 <span style="display: flex; flex-direction: column; gap: 6px"><span style="display: inline-flex; gap: 2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFC800" stroke="#FFC800" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFC800" stroke="#FFC800" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFC800" stroke="#FFC800" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFC800" stroke="#FFC800" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFC800" stroke="#FFC800" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span style="font-size: 14px; color: var(--fg3)">من [عدد] تقييم</span></span>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px"><figure class="glass rv" style="margin: 0; background: var(--card); border: 1px solid rgba(var(--ln),0.12); border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px"><!--armc-rcards--><figure class="glass rv" style="margin: 0; background: var(--card); border: 1px solid rgba(var(--ln),0.12); border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="display: inline-flex; gap: 2px" role="img" aria-label="5 من 5"><svg width="17" height="17" viewBox="0 0 24 24" fill="#FFC800" stroke="#FFC800" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#FFC800" stroke="#FFC800" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#FFC800" stroke="#FFC800" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#FFC800" stroke="#FFC800" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="#FFC800" stroke="#FFC800" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span style="font-size: 13px; color: var(--fg3)">[التاريخ]</span></div>
 <blockquote style="margin: 0; font-size: 17px; line-height: 1.9; color: var(--fg2)">«[نص التقييم كما يكتبه العميل عبر رابط التقييم]»</blockquote>
 <figcaption style="margin-top: auto; display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid rgba(var(--ln),0.12)">
@@ -370,11 +373,11 @@ window.Component = Component;
 <span style="width: 42px; height: 42px; flex: none; border-radius: 50%; background: rgba(255,200,0,0.15); color: var(--acc); display: inline-flex; align-items: center; justify-content: center; font-weight: 700">[ا]</span>
 <span style="display: flex; flex-direction: column"><b style="font-size: 15px">[اسم العميل]</b><span style="font-size: 13px; color: var(--fg3)">[الخدمة الفرعية]</span></span>
 <span style="margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--wa); font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>تقييم موثّق</span>
-</figcaption></figure></div>
+</figcaption></figure><!--/armc-rcards--></div>
 <p class="rv" style="margin: 24px 0 0; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--fg3)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>تصل دعوة التقييم للعميل على واتساب بعد اكتمال طلبه، ولا يظهر التقييم إلا بعد مراجعته واعتماده.</p>
 </div>
-</section>
-<section style="position: relative; padding: 40px 24px 130px; overflow: hidden; text-align: center">
+</section><!--/armc-rsec-->
+<section class="armc-cta" style="position: relative; padding: 40px 24px 130px; overflow: hidden; text-align: center">
 <div class="glow" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 900px; height: 500px; margin: -250px 0 0 -450px; border-radius: 50%; opacity: var(--glow); background: radial-gradient(ellipse, rgba(255,200,0,0.2), transparent 65%)"></div>
 <div class="rv" style="position: relative; max-width: 900px; margin: 0 auto">
 <h2 style="margin: 0; font-size: 64px; line-height: 1.2; font-weight: 700">جاهز تبدأ<br><span style="color: var(--acc); text-shadow: var(--tglow)">مع الاستشارات الإدارية؟</span></h2>

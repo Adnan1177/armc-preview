@@ -3,6 +3,7 @@ Views: overview, orders (CRM pipeline), reviews, homepage control, careers, mess
 import json, math, random
 from gensite import svg, logo, ARROW, WAI, CLOSE, MARK, SUN, MOON, ROOT, TRACKS
 from workflow_data import P1, P2, EXC
+from api_js import API_JS
 
 def H(n):
     return '{{' + n + '}}'
@@ -156,14 +157,14 @@ def admin():
                + '<p class="grp">الوارد</p>' + nav_btn('careers', 'التوظيف والتدريب', 'appNew') + nav_btn('messages', 'الرسائل', 'msgNew')
                + '<p class="grp">النظام</p>' + nav_btn('settings', 'الإعدادات', disabled=True) +
                '<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 14px 10px 4px; border-top: 1px solid rgba(255,255,255,.08)">'
-               '<span class="av" style="background: #FFC800; color: #14231F">م</span><span style="display: flex; flex-direction: column; font-size: 13px"><b>[اسم المدير]</b><span style="color: #7E928D">مدير الموقع</span></span></div>'
+               '<span class="av" style="background: #FFC800; color: #14231F">{{adminIni}}</span><span style="display: flex; flex-direction: column; font-size: 13px"><b>{{adminName}}</b><span style="color: #7E928D">مدير الموقع</span></span></div>'
                '</aside>')
 
     top = ('<header class="top">'
            '<button type="button" class="ib2 mb" onClick="{{toggleNav}}" aria-label="القائمة">' + svg(I['menu'], 18) + '</button>'
            '<div style="display: flex; flex-direction: column"><h1 style="margin: 0; font-size: 22px">{{title}}</h1><span class="muted">{{subtitle}}</span></div>'
            '<div style="margin-inline-start: auto; display: flex; align-items: center; gap: 10px">'
-           '<span class="demo hidem">' + svg(I['eye'], 14) + 'بيانات توضيحية للعرض</span>'
+           '<sc-if value="{{notLive}}" hint-placeholder-val="{{ true }}">' + '<span class="demo hidem">' + svg(I['eye'], 14) + 'بيانات توضيحية للعرض</span>' + '</sc-if>'
            '<div class="srch" role="search">' + svg(I['search'], 16) + 'بحث برقم الطلب أو اسم العميل</div>'
            '<button type="button" class="ib2" aria-label="الإشعارات">' + svg(I['bell'], 18) + '<span class="dot"></span></button>'
            '<a class="btn2 hidem" href="Main.dc.html">' + svg(I['ext'], 16) + 'عرض الموقع</a>'
@@ -196,7 +197,7 @@ def admin():
                 '</div>'
                 '<div class="pn"><div class="ph"><h3>مصادر الزيارات</h3></div>'
                 '<sc-for list="{{sources}}" as="s" hint-placeholder-count="5"><div style="margin-bottom: 14px"><div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px"><span>{{s.name}}</span><b class="num">{{s.pct}}%</b></div><div class="bar"><span style="width: {{s.pct}}%; background: {{s.color}}"></span></div></div></sc-for>'
-                '<div class="row" style="border-top: 1px solid var(--ln); margin-top: 6px"><span class="muted">الجوال / الكمبيوتر</span><b class="num">68% / 32%</b></div>'
+                '<sc-if value="{{notLive}}" hint-placeholder-val="{{ true }}">' + '<div class="row" style="border-top: 1px solid var(--ln); margin-top: 6px"><span class="muted">الجوال / الكمبيوتر</span><b class="num">68% / 32%</b></div>' + '</sc-if>'
                 '</div></div>'
                 '<div class="g3">'
                 '<div class="pn"><div class="ph"><h3>الطلبات حسب المرحلة</h3><button type="button" class="btn2 sm" onClick="{{go.orders}}">عرض الكل</button></div>'
@@ -288,8 +289,6 @@ def admin():
             '<label><span class="lbl">النص التعريفي</span><textarea class="in2" rows="3" onChange="{{onHeroText}}" style="resize: vertical; line-height: 1.8">{{heroText}}</textarea></label>'
             '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px"><label><span class="lbl">الزر الأساسي</span><input class="in2" value="{{btn1}}" onChange="{{onBtn1}}"></label><label><span class="lbl">الزر الثانوي</span><input class="in2" value="{{btn2}}" onChange="{{onBtn2}}"></label></div>'
             '</div></div>'
-            '<div class="pn"><div class="ph"><div><h3>شريط الأرقام</h3><span class="muted">يظهر عندما يكون القسم مفعّلًا</span></div></div>'
-            '<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px"><sc-for list="{{statsEd}}" as="s" hint-placeholder-count="4"><label><span class="lbl">{{s.label}}</span><input class="in2 num" value="{{s.v}}" onChange="{{s.on}}" style="text-align: center"></label></sc-for></div></div>'
             '</div>'
             '<div style="display: flex; flex-direction: column; gap: 16px; position: sticky; top: 90px">'
             '<div class="pn"><div class="ph"><h3>معاينة مباشرة</h3><span class="chip" style="background: {{saveBg}}; color: {{saveFg}}">{{saveLabel}}</span></div>'
@@ -344,7 +343,8 @@ def admin():
             '<button type="button" class="gbtn" onClick="{{verifyA}}">تحقق ودخول' + svg(ARROW, 18, '#14231F', 2.2) + '</button>'
             '<button type="button" class="glink" onClick="{{backA}}">تغيير الرقم</button>'
             '</sc-if>'
-            '<p class="gnote">' + svg('<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>', 15) + 'الدخول مقصور على المدراء المسجّلين. في هذه المعاينة يُقبل أي رقم صحيح وأي رمز من 4 أرقام.</p>'
+            '<sc-if value="{{gErr}}" hint-placeholder-val="{{ false }}"><p class="gerr" role="alert" style="text-align: center; margin-top: 14px">{{gErr}}</p></sc-if>'
+            '<p class="gnote">' + svg('<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>', 15) + 'الدخول مقصور على المدراء المسجّلين.<sc-if value="{{notLive}}" hint-placeholder-val="{{ true }}"> في هذه المعاينة يُقبل أي رقم صحيح وأي رمز من 4 أرقام.</sc-if></p>'
             '</div></div>')
     body = ('<sc-if value="{{locked}}" hint-placeholder-val="{{ true }}">' + gate + '</sc-if>'
             '<sc-if value="{{unlocked}}" hint-placeholder-val="{{ false }}">' + body + '</sc-if>')
@@ -377,12 +377,10 @@ def admin():
         ],
         SECS=[
             dict(k='hero', name='الواجهة', desc='العنوان والنص والأزرار', on=True),
-            dict(k='stats', name='شريط الأرقام', desc='سنوات الخبرة، العملاء، المشاريع، المستشارون', on=False),
             dict(k='services', name='خدماتنا', desc='المسارات الثلاثة', on=True),
-            dict(k='loop', name='خطوات طلبك في الموقع', desc='الدائرة التفاعلية — 7 محطات', on=True),
-            dict(k='why', name='لماذا يختارنا عملاؤنا؟', desc='4 أسباب', on=True),
-            dict(k='reviews', name='آراء عملائنا', desc='التقييمات المبرزة في الرئيسية', on=True),
+            dict(k='why', name='لماذا تختار ARMC؟', desc='الدائرة التفاعلية — 4 أسباب', on=True),
             dict(k='journey', name='كيف تبدو تجربتك معنا؟', desc='4 خطوات', on=True),
+            dict(k='reviews', name='آراء عملائنا', desc='التقييمات المبرزة في الرئيسية', on=True),
             dict(k='cta', name='دعوة للتواصل', desc='تبحث عن شريك يفهم احتياجك؟', on=True),
         ],
         APPS=[
@@ -400,7 +398,7 @@ def admin():
         ],
     )
     allst = [s['title'] for s in P1] + [s['title'] for s in P2]
-    js = ('const st = this.state;\n    const D = ' + json.dumps(data, ensure_ascii=False) + ';\n'
+    js = ('const st = this.state;\n    ' + API_JS + '\n    const D = ' + json.dumps(data, ensure_ascii=False) + ';\n'
           '    const ST = ' + json.dumps(allst, ensure_ascii=False) + ';\n'
           '    const MSG = ' + json.dumps([s['msg'] for s in P1] + [s['msg'] for s in P2], ensure_ascii=False) + ';\n'
           '    const EXC = ' + json.dumps([e['title'] for e in EXC], ensure_ascii=False) + ';\n' + r'''
@@ -411,11 +409,12 @@ def admin():
     views.forEach((v) => { nvc[v] = st.view === v ? 'on' : ''; nva[v] = st.view === v ? 'page' : 'false'; go[v] = () => set({ view: v, sel: null, navOpen: false }); });
     const ini = (n) => n.replace(/^(منشأة|شركة)\s+/, '').trim().charAt(0);
     // chart
-    const ser = D.S[st.range]; const mx = Math.max(...ser) * 1.1, mn = 0; const W = 640, Hh = 190;
+    const ser = (st.S || D.S)[st.range]; const mx = Math.max(...ser) * 1.1, mn = 0; const W = 640, Hh = 190;
     const pts = ser.map((v, i) => [Math.round(i * W / (ser.length - 1)), Math.round(Hh - (v - mn) / (mx - mn) * (Hh - 20))]);
     const linePath = 'M' + pts.map((p) => p.join(' ')).join(' L');
     const areaPath = linePath + ' L' + W + ' ' + Hh + ' L0 ' + Hh + ' Z';
     const tot = ser.reduce((a, b) => a + b, 0); const fmt = (n) => n.toLocaleString('en-US');
+    const K = st.kpi || null;
     const ranges = [['7', '7 أيام'], ['30', '30 يومًا'], ['90', '90 يومًا']].map((r) => ({ label: r[1], pressed: st.range === r[0] ? 'true' : 'false', pick: () => set({ range: r[0] }) }));
     // orders
     const orders = st.orders;
@@ -425,12 +424,12 @@ def admin():
     const sel = orders.find((o) => o.id === st.sel) || null;
     const selSteps = sel ? ST.slice(sel.stage < 5 ? 0 : 5, sel.stage < 5 ? 5 : 10).map((t, j) => { const s = (sel.stage < 5 ? 0 : 5) + j, done = s < sel.stage, on = s === sel.stage; return { title: t, mark: done ? '✓' : String(j + 1), bg: on ? '#FFC800' : (done ? '#2B4944' : '#EFEBE3'), fg: on ? '#14231F' : (done ? '#FFC800' : '#71807D'), tc: on || done ? 'var(--fg)' : 'var(--fg3)', fw: on ? '700' : '500' }; }) : [];
     const nextS = sel ? Math.min(9, sel.stage + 1) : 0;
-    const upd = (id, patch) => set({ orders: orders.map((o) => (o.id === id ? { ...o, ...patch } : o)) });
+    const upd = (id, patch) => { set({ orders: orders.map((o) => (o.id === id ? { ...o, ...patch } : o)) }); if (LIVE) { const o = orders.find((x) => x.id === id); api('/armc/admin/order', { lead_id: o.lid, stage: patch.stage, exc: patch.exc }).then((r) => { if (!r.ok) set({ toast: r.error }); }).catch(() => set({ toast: NETERR })); } };
     const excBtns = sel ? [''].concat(EXC).map((e) => ({ label: e || 'بدون', pressed: sel.exc === e ? 'true' : 'false', bd: sel.exc === e ? '#FFC800' : 'var(--ln)', bg: sel.exc === e ? 'rgba(255,200,0,.15)' : 'var(--panel)', pick: () => upd(sel.id, { exc: e }) })) : [];
     // reviews
     const rv = st.reviews;
     const revSt = { pending: ['بانتظار المراجعة', 'rgba(217,108,0,.12)', '#B25800', '#F2C9A0'], shown: ['معروض', 'rgba(30,122,71,.1)', '#1E7A47', 'var(--ln)'], hidden: ['مخفي', 'rgba(113,128,125,.12)', '#71807D', 'var(--ln)'] };
-    const updR = (i, patch) => set({ reviews: rv.map((r, j) => (j === i ? { ...r, ...patch } : r)) });
+    const updR = (i, patch) => { set({ reviews: rv.map((r, j) => (j === i ? { ...r, ...patch } : r)) }); if (LIVE) api('/armc/admin/review', { review_id: rv[i].rid, status: patch.status, home: patch.home }).catch(() => set({ toast: NETERR })); };
     const starsTxt = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
     const mkR = (r, i) => ({ ...r, ini: ini(r.name), starsTxt: starsTxt(r.stars), short: r.text.length > 70 ? r.text.slice(0, 68) + '…' : r.text,
       stLabel: revSt[r.status][0], stBg: revSt[r.status][1], stFg: revSt[r.status][2], bd: revSt[r.status][3], isPending: r.status === 'pending', notPending: r.status !== 'pending',
@@ -456,23 +455,24 @@ def admin():
     const previewSecs = secs.filter((s) => s.on).map((s) => ({ name: s.name, text: s.k === 'hero' ? st.heroTitle : (s.k === 'stats' ? st.stats.map((v) => v + '+').join(' · ') : (s.k === 'reviews' ? all.filter((r) => r.home).length + ' تقييمات مبرزة' : s.desc)), style: s.k === 'hero' ? 'background: rgba(255,200,0,.12); border-color: rgba(255,200,0,.45); padding: 14px 10px' : '' }));
     const statsEd = ['سنوات خبرة', 'عميل', 'مشروع', 'مستشار متخصص'].map((l, i) => ({ label: l, v: st.stats[i], on: (e) => set({ stats: st.stats.map((x, j) => (j === i ? e.target.value : x)), saved: false }) }));
     // careers / messages
-    const appTabs = [['all', 'الكل'], ['توظيف', 'التوظيف'], ['تدريب', 'التدريب']].map((t) => ({ label: t[1], count: String(D.APPS.filter((a) => t[0] === 'all' || a.type === t[0]).length), pressed: st.appTab === t[0] ? 'true' : 'false', pick: () => set({ appTab: t[0] }) }));
-    const stC = { 'جديد': ['rgba(255,200,0,.2)', '#8A6A00'], 'قيد المراجعة': ['rgba(43,73,68,.1)', '#2B4944'], 'مقابلة': ['rgba(30,122,71,.1)', '#1E7A47'] };
-    const apps = D.APPS.filter((a) => st.appTab === 'all' || a.type === st.appTab).map((a) => ({ ...a, ini: ini(a.name), tBg: a.type === 'توظيف' ? 'rgba(43,73,68,.1)' : 'rgba(217,108,0,.12)', tFg: a.type === 'توظيف' ? '#2B4944' : '#B25800', sBg: stC[a.status][0], sFg: stC[a.status][1] }));
+    const APPS = st.apps || D.APPS;
+    const appTabs = [['all', 'الكل'], ['توظيف', 'التوظيف'], ['تدريب', 'التدريب']].map((t) => ({ label: t[1], count: String(APPS.filter((a) => t[0] === 'all' || a.type === t[0]).length), pressed: st.appTab === t[0] ? 'true' : 'false', pick: () => set({ appTab: t[0] }) }));
+    const stC = { 'جديد': ['rgba(255,200,0,.2)', '#8A6A00'], 'قيد المراجعة': ['rgba(43,73,68,.1)', '#2B4944'], 'مقابلة': ['rgba(30,122,71,.1)', '#1E7A47'], 'مقبول': ['rgba(30,122,71,.1)', '#1E7A47'], 'مرفوض': ['rgba(113,128,125,.12)', '#71807D'] };
+    const apps = APPS.filter((a) => st.appTab === 'all' || a.type === st.appTab).map((a) => ({ ...a, ini: ini(a.name), tBg: a.type === 'توظيف' ? 'rgba(43,73,68,.1)' : 'rgba(217,108,0,.12)', tFg: a.type === 'توظيف' ? '#2B4944' : '#B25800', sBg: stC[a.status][0], sFg: stC[a.status][1] }));
     const msgsAll = st.msgs;
     const mT = { 'استفسار': ['rgba(43,73,68,.1)', '#2B4944'], 'شكوى': ['rgba(194,65,45,.1)', '#C2412D'], 'أخرى': ['rgba(113,128,125,.12)', '#71807D'] };
     const msgTabs = [['all', 'الكل'], ['new', 'جديدة'], ['شكوى', 'الشكاوى'], ['done', 'تم الرد']].map((t) => ({ label: t[1], count: String(msgsAll.filter((m) => t[0] === 'all' || (t[0] === 'new' ? m.new : (t[0] === 'done' ? !m.new : m.type === t[0]))).length), pressed: st.msgTab === t[0] ? 'true' : 'false', pick: () => set({ msgTab: t[0] }) }));
-    const msgs = msgsAll.map((m, i) => ({ ...m, i })).filter((m) => st.msgTab === 'all' || (st.msgTab === 'new' ? m.new : (st.msgTab === 'done' ? !m.new : m.type === st.msgTab))).map((m) => ({ ...m, ini: ini(m.name), tBg: mT[m.type][0], tFg: mT[m.type][1], isNew: m.new, notNew: !m.new, done: () => set({ msgs: msgsAll.map((x, j) => (j === m.i ? { ...x, new: false } : x)) }) }));'''
+    const msgs = msgsAll.map((m, i) => ({ ...m, i })).filter((m) => st.msgTab === 'all' || (st.msgTab === 'new' ? m.new : (st.msgTab === 'done' ? !m.new : m.type === st.msgTab))).map((m) => ({ ...m, ini: ini(m.name), tBg: mT[m.type][0], tFg: mT[m.type][1], isNew: m.new, notNew: !m.new, done: () => { set({ msgs: msgsAll.map((x, j) => (j === m.i ? { ...x, new: false } : x)) }); if (LIVE) api('/armc/admin/message_done', { message_id: m.mid }).catch(() => set({ toast: NETERR })); } }));'''
           )
     vals = r'''nvc, nva, go, title: titles[st.view][0], subtitle: titles[st.view][1],
       isOverview: st.view === 'overview', isOrders: st.view === 'orders', isReviews: st.view === 'reviews', isHome: st.view === 'home', isCareers: st.view === 'careers', isMessages: st.view === 'messages',
       navOpen: st.navOpen, toggleNav: () => set({ navOpen: !st.navOpen }),
-      ordCount: String(orders.filter((o) => o.stage < 9).length), pendCount: String(pending.length), appNew: String(D.APPS.filter((a) => a.status === 'جديد').length), msgNew: String(msgsAll.filter((m) => m.new).length),
-      kVisits: fmt(tot), kVisitsD: st.range === '7' ? '+12%' : (st.range === '30' ? '+18%' : '+31%'), kOrders: st.range === '7' ? '9' : (st.range === '30' ? '37' : '104'), kOrdersD: '+8%', kConv: st.range === '7' ? '2.6%' : '2.9%', kConvD: '−0.3%', kRating: avgRating, kRatingD: '+0.2',
+      ordCount: String(orders.filter((o) => o.stage < 9).length), pendCount: String(pending.length), appNew: String(APPS.filter((a) => a.status === 'جديد').length), msgNew: String(msgsAll.filter((m) => m.new).length),
+      kVisits: fmt(tot), kVisitsD: K ? K.visitsD[st.range] : (st.range === '7' ? '+12%' : (st.range === '30' ? '+18%' : '+31%')), kOrders: K ? K.orders[st.range] : (st.range === '7' ? '9' : (st.range === '30' ? '37' : '104')), kOrdersD: K ? K.ordersD[st.range] : '+8%', kConv: K ? K.conv[st.range] : (st.range === '7' ? '2.6%' : '2.9%'), kConvD: K ? '' : '−0.3%', kRating: avgRating, kRatingD: K ? '' : '+0.2',
       ranges, linePath, areaPath, lastX: pts[pts.length - 1][0], lastY: pts[pts.length - 1][1], peak: fmt(Math.max(...ser)), avg: fmt(Math.round(tot / ser.length)), axisStart: st.range === '7' ? 'قبل 7 أيام' : (st.range === '30' ? 'قبل 30 يومًا' : 'قبل 90 يومًا'), axisEnd: 'اليوم',
-      sources: [['بحث قوقل', 46, '#2B4944'], ['زيارة مباشرة', 21, '#FFC800'], ['إنستقرام', 15, '#D96C00'], ['لينكدإن', 11, '#1E7A47'], ['تيك توك', 7, '#71807D']].map((s) => ({ name: s[0], pct: s[1], color: s[2] })),
+      sources: (K ? K.sources : [['بحث قوقل', 46], ['زيارة مباشرة', 21], ['إنستقرام', 15], ['لينكدإن', 11], ['تيك توك', 7]]).map((s, i) => ({ name: s[0], pct: s[1], color: ['#2B4944', '#FFC800', '#D96C00', '#1E7A47', '#71807D'][i % 5] })),
       stageSummary: ST.slice(0, 5).map((t, i) => ({ title: t, color: stageColor(i), count: String(orders.filter((o) => o.stage === i).length) })),
-      pages: [['الرئيسية', '5,812'], ['الخدمات القانونية', '2,140'], ['اطلب استشارة', '1,966'], ['الاستشارات الإدارية', '1,503'], ['الخدمات المالية والضريبية', '1,227']].map((p) => ({ name: p[0], v: p[1] })),
+      pages: (K ? K.pages : [['الرئيسية', '5,812'], ['الخدمات القانونية', '2,140'], ['اطلب استشارة', '1,966'], ['الاستشارات الإدارية', '1,503'], ['الخدمات المالية والضريبية', '1,227']]).map((p) => ({ name: p[0], v: p[1] })),
       pendingTop: pending.slice(0, 3), noPending: pending.length === 0,
       p1On: st.part === 1 ? 'true' : 'false', p2On: st.part === 2 ? 'true' : 'false', toP1: () => set({ part: 1, sel: null }), toP2: () => set({ part: 2, sel: null }), cols,
       hasSel: !!sel, sel: sel || {}, selSteps, closeSel: () => set({ sel: null }), excBtns,
@@ -484,20 +484,24 @@ def admin():
       secs: secsV, previewSecs, statsEd,
       heroTitle: st.heroTitle, heroText: st.heroText, btn1: st.btn1, btn2: st.btn2,
       onHeroTitle: (e) => set({ heroTitle: e.target.value, saved: false }), onHeroText: (e) => set({ heroText: e.target.value, saved: false }), onBtn1: (e) => set({ btn1: e.target.value, saved: false }), onBtn2: (e) => set({ btn2: e.target.value, saved: false }),
-      save: () => set({ saved: true }), saveLabel: st.saved ? 'منشور' : 'تعديلات غير محفوظة', saveBg: st.saved ? 'rgba(30,122,71,.1)' : 'rgba(217,108,0,.12)', saveFg: st.saved ? '#1E7A47' : '#B25800',
-      appTabs, apps, msgTabs, msgs,
+      save: () => { set({ saved: true }); if (LIVE) api('/armc/admin/home', { secs: st.secs, heroTitle: st.heroTitle, heroText: st.heroText, btn1: st.btn1, btn2: st.btn2, stats: st.stats }).catch(() => set({ toast: NETERR, saved: false })); }, saveLabel: st.saved ? 'منشور' : 'تعديلات غير محفوظة', saveBg: st.saved ? 'rgba(30,122,71,.1)' : 'rgba(217,108,0,.12)', saveFg: st.saved ? '#1E7A47' : '#B25800',
+      appTabs, apps, msgTabs, msgs, adminName: st.adminName || '[اسم المدير]', adminIni: (st.adminName || 'م').trim().charAt(0),
       locked: st.auth !== 'in', unlocked: st.auth === 'in', gPhone: st.auth === 'phone', gCode: st.auth === 'code',
       v_aphone: st.aphone, on_aphone: (e) => set({ aphone: e.target.value.replace(/[^0-9]/g, '') }),
       e_aphone: st.atried && !/^05[0-9]{8}$/.test(st.aphone) ? 'أدخل رقم جوال صحيح يبدأ بـ 05 ومكوّن من 10 أرقام.' : '',
       b_aphone: st.atried && !/^05[0-9]{8}$/.test(st.aphone) ? '#E07B1F' : 'rgba(255,255,255,.18)',
-      sendA: () => { if (/^05[0-9]{8}$/.test(st.aphone)) set({ auth: 'code', atried: false, acode: '' }); else set({ atried: true }); },
+      notLive: !LIVE, gErr: st.gErr,
+      sendA: () => { if (!/^05[0-9]{8}$/.test(st.aphone)) { set({ atried: true }); return; } if (!LIVE) { set({ auth: 'code', atried: false, acode: '' }); return; }
+        set({ gErr: '' }); api('/armc/otp/send', { phone: st.aphone, purpose: 'admin' }).then((r) => set(r.ok ? { auth: 'code', atried: false, acode: '', gErr: '' } : { gErr: r.error })).catch(() => set({ gErr: NETERR })); },
       maskedA: st.aphone.length === 10 ? st.aphone.slice(0, 3) + ' ••• ••' + st.aphone.slice(-2) : '',
       v_acode: st.acode, on_acode: (e) => set({ acode: e.target.value.replace(/[^0-9]/g, '') }),
       e_acode: st.atried && !/^[0-9]{4}$/.test(st.acode) ? 'أدخل الرمز المكوّن من 4 أرقام.' : '',
       b_acode: st.atried && !/^[0-9]{4}$/.test(st.acode) ? '#E07B1F' : 'rgba(255,255,255,.18)',
-      verifyA: () => { if (/^[0-9]{4}$/.test(st.acode)) set({ auth: 'in', atried: false }); else set({ atried: true }); },
-      backA: () => set({ auth: 'phone', atried: false }), logout: () => set({ auth: 'phone', aphone: '', acode: '', atried: false, navOpen: false, sel: null }),'''
-    state = ("auth: 'phone', aphone: '', acode: '', atried: false, view: 'overview', navOpen: false, range: '30', part: 1, sel: null, revTab: 'all', revSvc: 'الكل', appTab: 'all', msgTab: 'all', saved: true, "
+      verifyA: () => { if (!/^[0-9]{4}$/.test(st.acode)) { set({ atried: true }); return; } if (!LIVE) { set({ auth: 'in', atried: false }); return; }
+        api('/armc/admin/login', { phone: st.aphone, code: st.acode }).then((r) => { if (!r.ok) { set({ gErr: r.error }); return; } this.loadAdmin(); }).catch(() => set({ gErr: NETERR })); },
+      backA: () => set({ auth: 'phone', atried: false, gErr: '' }),
+      logout: () => { if (LIVE) api('/armc/admin/logout', {}).catch(() => {}); set({ auth: 'phone', aphone: '', acode: '', atried: false, navOpen: false, sel: null }); },'''
+    state = ("auth: 'phone', aphone: '', acode: '', atried: false, gErr: '', toast: '', view: 'overview', navOpen: false, range: '30', part: 1, sel: null, revTab: 'all', revSvc: 'الكل', appTab: 'all', msgTab: 'all', saved: true, "
              "orders: " + json.dumps(data['ORDERS'], ensure_ascii=False) + ", reviews: " + json.dumps(data['REVIEWS'], ensure_ascii=False) + ", secs: " + json.dumps(data['SECS'], ensure_ascii=False) +
              ", msgs: " + json.dumps(data['MSGS'], ensure_ascii=False) +
              ", heroTitle: 'قرارات أوضح، حقوق محفوظة، حسابات منضبطة.', heroText: 'نساعد المنشآت على تنظيم أعمالها وضبط حساباتها والتزاماتها الضريبية، ونحمي حقوق الأفراد والمنشآت قانونيًا، مع فريق واحد يرى الصورة كاملة.', btn1: 'اطلب استشارة', btn2: 'تعرّف على خدماتنا', stats: ['[1]', '[1]', '[1]', '[1]']")
@@ -523,6 +527,13 @@ class Component extends DCLogic {{
   constructor(props) {{
     super(props);
     this.state = {{ {state} }};
+  }}
+  loadAdmin() {{
+    const api = (path, params) => fetch(path, {{ method: 'POST', credentials: 'same-origin', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify({{ jsonrpc: '2.0', method: 'call', params: params || {{}} }}) }}).then((r) => r.json()).then((d) => d.result || {{}});
+    return api('/armc/admin/data', {{}}).then((r) => {{ if (!r.ok) {{ this.setState({{ auth: 'phone' }}); return; }} this.setState({{ auth: 'in', atried: false, gErr: '', orders: r.orders, reviews: r.reviews, msgs: r.msgs, apps: r.apps, S: r.S, kpi: r.kpi, secs: r.home.secs || this.state.secs, heroTitle: r.home.heroTitle || this.state.heroTitle, heroText: r.home.heroText || this.state.heroText, btn1: r.home.btn1 || this.state.btn1, btn2: r.home.btn2 || this.state.btn2, stats: r.home.stats || this.state.stats, adminName: r.user || '' }}); }});
+  }}
+  componentDidMount() {{
+    if (window.ARMC_API) this.loadAdmin().catch(() => {{}});
   }}
   renderVals() {{
     {js}

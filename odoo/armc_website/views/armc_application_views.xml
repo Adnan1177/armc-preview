@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="armc_application_view_list" model="ir.ui.view">
+        <field name="name">armc.application.list</field>
+        <field name="model">armc.application</field>
+        <field name="arch" type="xml">
+            <list decoration-bf="state == 'new'">
+                <field name="create_date" string="التاريخ" widget="date"/>
+                <field name="full_name"/>
+                <field name="kind" widget="badge"/>
+                <field name="major"/>
+                <field name="qual"/>
+                <field name="city"/>
+                <field name="birkman"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="armc_application_view_form" model="ir.ui.view">
+        <field name="name">armc.application.form</field>
+        <field name="model">armc.application</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="full_name" readonly="1"/></h1></div>
+                    <group>
+                        <group string="البيانات">
+                            <field name="kind"/>
+                            <field name="first"/>
+                            <field name="last"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="city"/>
+                            <field name="linkedin" widget="url"/>
+                        </group>
+                        <group string="المؤهل">
+                            <field name="qual"/>
+                            <field name="major"/>
+                            <field name="experience" invisible="kind != 'job'"/>
+                            <field name="start" invisible="kind != 'job'"/>
+                            <field name="university" invisible="kind != 'train'"/>
+                            <field name="period" invisible="kind != 'train'"/>
+                            <field name="training_type" invisible="kind != 'train'"/>
+                            <field name="birkman"/>
+                            <field name="cv" filename="cv_name"/>
+                            <field name="cv_name" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="bio" placeholder="نبذة"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="armc_application_action" model="ir.actions.act_window">
+        <field name="name">التوظيف والتدريب</field>
+        <field name="res_model">armc.application</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

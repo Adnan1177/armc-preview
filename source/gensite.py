@@ -328,7 +328,7 @@ WA = f'''<a class="wa" href="Contact.dc.html" aria-label="تواصل عبر وا
 </a>'''
 
 BASE_STATE = "light: false, mega: false, menu: false"
-BASE_VALS = '''notice: this.props.notice ?? true,
+BASE_VALS = '''notice: !window.ARMC_API && (this.props.notice ?? true),
       isLight: this.state.light, isDark: !this.state.light, themeCls: this.state.light ? 'light' : '',
       lightPressed: this.state.light ? 'true' : 'false',
       themeLabel: this.state.light ? 'التبديل إلى الوضع الداكن' : 'التبديل إلى الوضع الساطع',
@@ -338,7 +338,7 @@ BASE_VALS = '''notice: this.props.notice ?? true,
       menu: this.state.menu, noMenu: !this.state.menu, menuExp: this.state.menu ? 'true' : 'false',
       toggleMenu: () => this.setState({ menu: !this.state.menu, mega: false }),'''
 
-def page(title, active, body, extra_css='', state='', vals='', height=3600, pre=''):
+def page(title, active, body, extra_css='', state='', vals='', height=3600, pre='', mount=''):
     st = BASE_STATE + (', ' + state if state else '')
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
@@ -364,6 +364,9 @@ class Component extends DCLogic {{
   constructor(props) {{
     super(props);
     this.state = {{ {st} }};
+  }}
+  componentDidMount() {{
+    {mount}
   }}
   renderVals() {{
     {pre}
@@ -413,7 +416,7 @@ def mark_visual(chips):
 
 def cta(h2a, h2b, lead, primary=('Booking.dc.html', 'اطلب استشارة'), secondary=None):
     sec = btn_o(*secondary) if secondary else ''
-    return f'''<section style="position: relative; padding: 40px 24px 130px; overflow: hidden; text-align: center">
+    return f'''<section class="armc-cta" style="position: relative; padding: 40px 24px 130px; overflow: hidden; text-align: center">
 <div class="glow" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 900px; height: 500px; margin: -250px 0 0 -450px; border-radius: 50%; opacity: var(--glow); background: radial-gradient(ellipse, rgba(255,200,0,0.2), transparent 65%)"></div>
 <div class="rv" style="position: relative; max-width: 900px; margin: 0 auto">
 <h2 style="margin: 0; font-size: 64px; line-height: 1.2; font-weight: 700">{h2a}<br><span style="color: var(--acc); text-shadow: var(--tglow)">{h2b}</span></h2>

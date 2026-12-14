@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_armc" model="ir.ui.view">
+        <field name="name">crm.lead.form.armc</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="armc" string="طلب الموقع" invisible="not armc_from_site">
+                    <group>
+                        <group string="الطلب">
+                            <field name="armc_from_site" invisible="1"/>
+                            <field name="armc_ref"/>
+                            <field name="armc_requester"/>
+                            <field name="armc_org_size" invisible="armc_requester != 'org'"/>
+                            <field name="armc_services"/>
+                            <field name="armc_sub_services"/>
+                        </group>
+                        <group string="الجلسة والدفع">
+                            <field name="armc_method"/>
+                            <field name="armc_appointment"/>
+                            <field name="armc_meet_url" widget="url" invisible="armc_method != 'video'"/>
+                            <field name="armc_invoice_id"/>
+                            <field name="armc_paid"/>
+                            <field name="armc_exception"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="crm_stage_form_armc" model="ir.ui.view">
+        <field name="name">crm.stage.form.armc</field>
+        <field name="model">crm.stage</field>
+        <field name="inherit_id" ref="crm.crm_stage_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='requirements']" position="after">
+                <separator string="الموقع — تابع طلبك والرسائل"/>
+                <group>
+                    <field name="armc_index"/>
+                    <field name="armc_wa_template"/>
+                    <field name="armc_message"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="armc_lead_action" model="ir.actions.act_window">
+        <field name="name">طلبات الموقع</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('armc_from_site', '=', True)]</field>
+        <field name="context">{'default_type': 'opportunity'}</field>
+    </record>
+</odoo>

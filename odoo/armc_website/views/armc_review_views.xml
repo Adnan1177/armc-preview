@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="armc_review_view_list" model="ir.ui.view">
+        <field name="name">armc.review.list</field>
+        <field name="model">armc.review</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="state == 'pending'" decoration-muted="state == 'hidden'">
+                <field name="create_date" string="التاريخ" widget="date"/>
+                <field name="name"/>
+                <field name="service"/>
+                <field name="stars"/>
+                <field name="text"/>
+                <field name="on_home" widget="boolean_toggle"/>
+                <field name="state" widget="badge" decoration-warning="state == 'pending'" decoration-success="state == 'shown'"/>
+            </list>
+        </field>
+    </record>
+    <record id="armc_review_view_form" model="ir.ui.view">
+        <field name="name">armc.review.form</field>
+        <field name="model">armc.review</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_show" type="object" string="اعتماد وعرض" class="btn-primary" invisible="state == 'shown'"/>
+                    <button name="action_hide" type="object" string="إخفاء" invisible="state == 'hidden'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="service"/>
+                            <field name="sub_service"/>
+                            <field name="stars"/>
+                        </group>
+                        <group>
+                            <field name="lead_id"/>
+                            <field name="partner_id"/>
+                            <field name="on_home"/>
+                        </group>
+                    </group>
+                    <field name="text"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="armc_review_view_search" model="ir.ui.view">
+        <field name="name">armc.review.search</field>
+        <field name="model">armc.review</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="text"/>
+                <filter name="pending" string="بانتظار المراجعة" domain="[('state', '=', 'pending')]"/>
+                <filter name="shown" string="معروض" domain="[('state', '=', 'shown')]"/>
+                <filter name="home" string="في الرئيسية" domain="[('on_home', '=', True)]"/>
+                <group>
+                    <filter name="by_service" string="الخدمة" context="{'group_by': 'service'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="armc_review_action" model="ir.actions.act_window">
+        <field name="name">التقييمات</field>
+        <field name="res_model">armc.review</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_pending': 1}</field>
+    </record>
+</odoo>

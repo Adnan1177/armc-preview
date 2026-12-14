@@ -97,7 +97,7 @@
     root.replaceChildren(...holder.childNodes);
     root.querySelectorAll('input,select,textarea').forEach((el, i) => {
       const k = fieldKey(el, i);
-      if (k in saved) { if (el.type === 'checkbox') el.checked = saved[k]; else el.value = saved[k]; }
+      if (k in saved && el.type !== 'file') { if (el.type === 'checkbox') el.checked = saved[k]; else el.value = saved[k]; }
     });
   }
 

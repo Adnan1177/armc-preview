@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_armc_manager" model="res.groups">
+        <field name="name">مدير الموقع (ARMC)</field>
+        <field name="comment">يدخل لوحة إدارة الموقع برقم جواله، ويدير التقييمات وطلبات الانضمام والرسائل.</field>
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman_all_leads'))]"/>
+    </record>
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('armc_website.group_armc_manager'))]"/>
+    </record>
+</odoo>

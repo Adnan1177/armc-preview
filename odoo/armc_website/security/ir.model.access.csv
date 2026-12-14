@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_armc_review_manager,armc.review manager,model_armc_review,armc_website.group_armc_manager,1,1,1,1
+access_armc_application_manager,armc.application manager,model_armc_application,armc_website.group_armc_manager,1,1,1,1
+access_armc_message_manager,armc.message manager,model_armc_message,armc_website.group_armc_manager,1,1,1,1
+access_armc_visit_manager,armc.visit manager,model_armc_visit,armc_website.group_armc_manager,1,0,0,0
+access_armc_otp_system,armc.otp system,model_armc_otp,base.group_system,1,0,0,1

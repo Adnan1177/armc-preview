@@ -24,6 +24,7 @@ def out_name(p):
 for p in ALL:
     s = (tmp / f'{p}.html').read_text(encoding='utf-8')
     s = re.sub(r'(?<![\w-])Main\.html', 'index.html', s)
+    s = s.replace('https://wa.me/__ARMC_WA__', 'https://wa.me/966126557000')
     if 'name="robots"' not in s:
         s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
     (REPO / out_name(p)).write_text(s, encoding='utf-8')

@@ -443,10 +443,13 @@ class Component extends DCLogic {
     super(props);
     this.state = { light: false, mega: false, menu: false };
   }
+  componentDidMount() {
+    
+  }
   renderVals() {
     
     return {
-      notice: this.props.notice ?? true,
+      notice: !window.ARMC_API && (this.props.notice ?? true),
       isLight: this.state.light, isDark: !this.state.light, themeCls: this.state.light ? 'light' : '',
       lightPressed: this.state.light ? 'true' : 'false',
       themeLabel: this.state.light ? 'التبديل إلى الوضع الداكن' : 'التبديل إلى الوضع الساطع',

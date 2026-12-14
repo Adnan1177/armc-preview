@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_armc_lead" model="ir.sequence">
+            <field name="name">ARMC — رقم طلب الموقع</field>
+            <field name="code">armc.lead</field>
+            <field name="prefix">ARMC-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1001</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

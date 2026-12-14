@@ -1,6 +1,7 @@
 """Track page (login by phone + SMS code, two-part order timeline, deliverables, exceptions, demo switcher)
 and the Workflow reference page, both in the approved theme."""
 import json
+from api_js import API_JS
 from gensite import *  # noqa
 from formpages import FORM_CSS, H, inp, err, small_hero, bullet, SIDE_RINGS
 from workflow_data import P1, P2, EXC, DEV_NOTES
@@ -53,14 +54,14 @@ def track():
              '<div style="width: 64px; height: 64px; border-radius: 20px; background: rgba(255,200,0,.14); color: var(--acc); display: flex; align-items: center; justify-content: center; margin-bottom: 18px">' + svg('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/>', 30, 'currentColor', 1.9) + '</div>'
              '<h2 style="margin: 0 0 6px; font-size: 30px">الدخول برقم الجوال</h2><p style="margin: 0 0 24px; color: var(--fg3); line-height: 1.8">أدخل رقم الجوال الذي سجّلت به طلبك، وسنرسل لك رمز تحقق برسالة نصية.</p>'
              '<div class="fgrid" style="grid-template-columns: 1fr">' + inp('رقم الجوال', 'phone', 'tel', ph='05XXXXXXXX', ltr=True, maxlen=10, mode='numeric') + '</div>'
-             '<button type="button" class="pbtn btn btn-y" onClick="{{sendCode}}" style="margin-top: 22px">أرسل رمز التحقق' + svg(ARROW, 18, sw=2.2) + '</button>'
+             '<sc-if value="{{apiErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 16px 0 0; color: #E07B1F; font-weight: 600">{{apiErr}}</p></sc-if>''<button type="button" class="pbtn btn btn-y" onClick="{{sendCode}}" style="margin-top: 22px">أرسل رمز التحقق' + svg(ARROW, 18, sw=2.2) + '</button>'
              '<p style="margin: 18px 0 0; font-size: 14px; color: var(--fg3)">ليس لديك طلب؟ <a href="Booking.dc.html" style="font-weight: 700">اطلب استشارة</a></p>'
              '</div></sc-if>')
     code = ('<sc-if value="{{isOtp}}" hint-placeholder-val="{{ false }}"><div class="fcard up" style="max-width: 560px; margin: 0 auto">'
             '<h2 style="margin: 0 0 6px; font-size: 30px">أدخل رمز التحقق</h2>'
             '<p style="margin: 0 0 24px; color: var(--fg3)">أرسلنا رمزًا من 4 أرقام برسالة نصية إلى <span class="ltr" style="unicode-bidi: isolate; font-weight: 600; color: var(--fg)">{{maskedPhone}}</span> — صالح لمدة 5 دقائق.</p>'
             f'<div role="group" aria-label="رمز التحقق" style="display: flex; gap: 12px; direction: ltr; justify-content: flex-end; margin-bottom: 22px">{otp}</div>'
-            '<button type="button" class="pbtn btn btn-y" onClick="{{verify}}">تحقق ودخول' + svg(ARROW, 18, sw=2.2) + '</button>'
+            '<sc-if value="{{apiErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 16px 0 0; color: #E07B1F; font-weight: 600">{{apiErr}}</p></sc-if>''<button type="button" class="pbtn btn btn-y" onClick="{{verify}}" style="margin-top: 8px">تحقق ودخول' + svg(ARROW, 18, sw=2.2) + '</button>'
             '<p style="margin: 18px 0 0; color: var(--fg3); font-size: 15px">لم يصلك الرمز؟ إعادة الإرسال بعد <span class="ltr" style="font-weight: 600; color: var(--acc)">00:45</span> · <button type="button" onClick="{{changeNumber}}" style="font-family: inherit; font-size: 15px; background: none; border: 0; padding: 0; color: var(--fg); text-decoration: underline; cursor: pointer">تغيير الرقم</button></p>'
             '</div></sc-if>')
 
@@ -77,13 +78,13 @@ def track():
            '</div></div></sc-if>')
 
     actions = ('<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px">'
-               '<sc-if value="{{aVideo}}" hint-placeholder-val="{{ false }}"><a class="abtn btn btn-y" href="#">' + svg(VIDEO, 18) + 'الانضمام للجلسة</a></sc-if>'
-               '<sc-if value="{{aOffice}}" hint-placeholder-val="{{ false }}"><a class="abtn btn btn-y" href="#">' + svg(PIN, 18) + 'موقع المكتب على الخريطة</a></sc-if>'
+               '<sc-if value="{{aVideo}}" hint-placeholder-val="{{ false }}"><a class="abtn btn btn-y" href="{{meetUrl}}" target="_blank" rel="noopener">' + svg(VIDEO, 18) + 'الانضمام للجلسة</a></sc-if>'
+               '<sc-if value="{{aOffice}}" hint-placeholder-val="{{ false }}"><a class="abtn btn btn-y" href="https://www.google.com/maps/search/?api=1&amp;query=7039+King+Abdulaziz+Road+Al+Basatin+Jeddah+Saudi+Arabia" target="_blank" rel="noopener">' + svg(PIN, 18) + 'موقع المكتب على الخريطة</a></sc-if>'
                '<sc-if value="{{aPhone}}" hint-placeholder-val="{{ false }}"><span class="abtn o" style="cursor: default">' + svg(CALL, 18) + 'سيتصل بك المستشار على رقمك المسجل</span></sc-if>'
                '<sc-if value="{{aOffer}}" hint-placeholder-val="{{ false }}"><a class="abtn btn btn-y" href="#">مراجعة العرض والموافقة عليه' + svg(ARROW, 18) + '</a><a class="abtn o" href="#">' + svg(DOC, 18) + 'تحميل خطة العمل</a></sc-if>'
-               '<sc-if value="{{aPay}}" hint-placeholder-val="{{ false }}"><a class="abtn btn btn-y" href="#">{{payLabel}}' + svg(ARROW, 18) + '</a></sc-if>'
+               '<sc-if value="{{aPay}}" hint-placeholder-val="{{ false }}"><a class="abtn btn btn-y" href="{{payUrl}}">{{payLabel}}' + svg(ARROW, 18) + '</a></sc-if>'
                '<sc-if value="{{aFeedback}}" hint-placeholder-val="{{ false }}"><a class="abtn btn btn-y" href="#">إرسال ملاحظاتك' + svg(ARROW, 18) + '</a></sc-if>'
-               '<sc-if value="{{aRate}}" hint-placeholder-val="{{ false }}"><a class="abtn btn btn-y" href="#">قيّم تجربتك' + svg(ARROW, 18) + '</a></sc-if>'
+               '<sc-if value="{{aRate}}" hint-placeholder-val="{{ false }}"><button type="button" class="abtn btn btn-y" onClick="{{openRate}}" style="border: 0; cursor: pointer; font-family: inherit">قيّم تجربتك' + svg(ARROW, 18) + '</button></sc-if>'
                '</div>')
 
     deliv = ('<sc-if value="{{showDeliv}}" hint-placeholder-val="{{ false }}"><div class="drop" style="margin-top: 22px; background: var(--bg3); border: 1px solid rgba(var(--ln),.14); border-radius: 22px; padding: 20px 22px">'
@@ -116,27 +117,35 @@ def track():
     aside = ('<aside class="side keepdark" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 18px">' + SIDE_RINGS +
              '<h2 style="margin: 0; font-size: 20px; color: #FFC800; position: relative">تفاصيل الطلب</h2>'
              '<dl style="margin: 0; display: flex; flex-direction: column; gap: 14px; font-size: 15px; position: relative">'
-             '<div style="display: flex; justify-content: space-between; gap: 12px"><dt>رقم الطلب</dt><dd class="ltr">#ARMC-[____]</dd></div>'
-             '<div style="display: flex; justify-content: space-between; gap: 12px"><dt>الخدمة</dt><dd>[الخدمة المطلوبة]</dd></div>'
+             '<div style="display: flex; justify-content: space-between; gap: 12px"><dt>رقم الطلب</dt><dd class="ltr">{{oRef}}</dd></div>'
+             '<div style="display: flex; justify-content: space-between; gap: 12px"><dt>الخدمة</dt><dd>{{oSvc}}</dd></div>'
              '<div style="display: flex; justify-content: space-between; gap: 12px"><dt>طريقة الجلسة</dt><dd>{{method}}</dd></div>'
-             '<div style="display: flex; justify-content: space-between; gap: 12px"><dt>المستشار</dt><dd>[اسم المستشار]</dd></div>'
-             '<div style="display: flex; justify-content: space-between; gap: 12px"><dt>تاريخ الطلب</dt><dd>[التاريخ]</dd></div></dl>'
+             '<div style="display: flex; justify-content: space-between; gap: 12px"><dt>المستشار</dt><dd>{{oAdvisor}}</dd></div>'
+             '<div style="display: flex; justify-content: space-between; gap: 12px"><dt>تاريخ الطلب</dt><dd>{{oDate}}</dd></div></dl>'
              '<div style="position: relative; border-top: 1px solid rgba(255,255,255,.18); padding-top: 18px; display: flex; flex-direction: column; gap: 10px">'
              '<b style="color: #FFC800; font-size: 15px">المستندات</b>'
-             '<a href="#" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; background: rgba(255,255,255,.06); border-radius: 14px; padding: 12px 14px; font-size: 14px">' + svg(DOC, 18) + 'فاتورة الجلسة الأولى</a>'
+             '<a href="{{invUrl}}" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; background: rgba(255,255,255,.06); border-radius: 14px; padding: 12px 14px; font-size: 14px">' + svg(DOC, 18) + 'فاتورة الجلسة الأولى</a>'
              '<sc-if value="{{hasOffer}}" hint-placeholder-val="{{ false }}"><a href="#" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; background: rgba(255,255,255,.06); border-radius: 14px; padding: 12px 14px; font-size: 14px">' + svg(DOC, 18) + 'خطة العمل والعرض المكتوب</a></sc-if>'
              '<sc-if value="{{part2}}" hint-placeholder-val="{{ false }}"><a href="#" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; background: rgba(255,255,255,.06); border-radius: 14px; padding: 12px 14px; font-size: 14px">' + svg(DOC, 18) + 'فواتير الدفعات</a></sc-if>'
              '</div>'
-             '<a class="btn" href="#" style="position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #25A55F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 999px">' + svg(WAI, 20) + 'تواصل مع فريقك</a>'
+             '<a class="btn" href="https://wa.me/__ARMC_WA__" target="_blank" rel="noopener" style="position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #25A55F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 999px">' + svg(WAI, 20) + 'تواصل مع فريقك</a>'
              '</aside>')
 
+    rate = ('<sc-if value="{{rateOpen}}" hint-placeholder-val="{{ false }}"><div class="fcard drop" style="padding: 26px">'
+            '<sc-if value="{{rateNotSent}}" hint-placeholder-val="{{ true }}"><h3 style="margin: 0 0 6px; font-size: 22px">قيّم تجربتك معنا</h3><p style="margin: 0 0 16px; color: var(--fg3)">يظهر تقييمك في الموقع بعد مراجعته واعتماده.</p>'
+            '<div role="group" aria-label="التقييم" style="display: flex; gap: 8px; direction: ltr; justify-content: flex-end; margin-bottom: 14px"><sc-for list="{{starBtns}}" as="s" hint-placeholder-count="5"><button type="button" onClick="{{s.pick}}" aria-label="{{s.label}}" aria-pressed="{{s.pressed}}" style="width: 46px; height: 46px; border-radius: 14px; border: 1px solid rgba(var(--ln),.22); background: {{s.bg}}; color: {{s.fg}}; font-size: 22px; cursor: pointer">★</button></sc-for></div>'
+            '<textarea class="in" rows="4" maxlength="600" placeholder="اكتب رأيك في تجربتك" onChange="{{onRateText}}" style="width: 100%; box-sizing: border-box; padding: 14px; resize: vertical">{{rateText}}</textarea>'
+            '<sc-if value="{{rateErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 10px 0 0; color: #E07B1F; font-weight: 600">{{rateErr}}</p></sc-if>'
+            '<button type="button" class="pbtn btn btn-y" onClick="{{sendRate}}" style="margin-top: 16px">إرسال التقييم</button></sc-if>'
+            '<sc-if value="{{rateSent}}" hint-placeholder-val="{{ false }}"><h3 style="margin: 0 0 6px; font-size: 22px">شكرًا لتقييمك</h3><p style="margin: 0; color: var(--fg3)">وصل تقييمك، وسيظهر بعد مراجعته.</p></sc-if>'
+            '</div></sc-if>')
     dash = ('<sc-if value="{{isDash}}" hint-placeholder-val="{{ false }}"><div class="up">'
             '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px">'
-            '<div><h2 style="margin: 0; font-size: 34px">مرحبًا [الاسم]</h2><p style="margin: 6px 0 0; color: var(--fg3)">طلبك رقم <span class="ltr" style="unicode-bidi: isolate; font-weight: 600; color: var(--fg)">#ARMC-[____]</span></p></div>'
+            '<div><h2 style="margin: 0; font-size: 34px">مرحبًا {{oName}}</h2><p style="margin: 6px 0 0; color: var(--fg3)">طلبك رقم <span class="ltr" style="unicode-bidi: isolate; font-weight: 600; color: var(--fg)">{{oRef}}</span></p></div>'
             '<button type="button" class="sbtn" onClick="{{logout}}" style="min-height: 46px">تسجيل الخروج</button></div>'
-            + demo +
+            + '<sc-if value="{{notLive}}" hint-placeholder-val="{{ true }}">' + demo + '</sc-if>' +
             '<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">'
-            '<div style="flex: 2 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 22px">' + status + timelines + '</div>'
+            '<div style="flex: 2 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 22px">' + status + rate + timelines + '</div>'
             + aside + '</div></div></sc-if>')
 
     body = small_hero('تابع طلبك', 'طلبك <span style="color: var(--acc); text-shadow: var(--tglow)">خطوة بخطوة.</span>',
@@ -146,6 +155,7 @@ def track():
 </section>'''
 
     js = '''const st = this.state;
+    ''' + API_JS + '''
     const P1 = ''' + json.dumps(P1, ensure_ascii=False) + ''';
     const P2 = ''' + json.dumps(P2, ensure_ascii=False) + ''';
     const EXC = ''' + json.dumps(EXC, ensure_ascii=False) + ''';
@@ -168,12 +178,14 @@ def track():
     if (k === 2) { reminder = P1[2].reminder; reminderLabel = 'تذكير قبل الموعد بيوم:'; }
     if (k === 6) { reminder = P2[1].reminder; reminderLabel = 'عند اكتمال كل مخرج:'; }
     if (ex) { waMsg = ex.msg; reminder = ''; }
-    const D = [['تحليل الوضع الحالي', 'مكتمل'], ['الهيكل التنظيمي', 'جارٍ'], ['دليل السياسات والإجراءات', 'لم يبدأ'], ['مؤشرات الأداء', 'لم يبدأ']];
+    const D = st.deliv || [['تحليل الوضع الحالي', 'مكتمل'], ['الهيكل التنظيمي', 'جارٍ'], ['دليل السياسات والإجراءات', 'لم يبدأ'], ['مؤشرات الأداء', 'لم يبدأ']];
     const deliv = D.map((d) => ({ name: d[0], status: d[1], dot: d[1] === 'مكتمل' ? '#25A55F' : (d[1] === 'جارٍ' ? '#FFC800' : 'rgba(var(--ln),0.3)'),
       bbg: d[1] === 'مكتمل' ? 'rgba(37,165,95,0.16)' : (d[1] === 'جارٍ' ? 'rgba(255,200,0,0.16)' : 'rgba(var(--ln),0.08)'),
       bfg: d[1] === 'مكتمل' ? 'var(--wa)' : (d[1] === 'جارٍ' ? 'var(--acc)' : 'var(--fg3)') }));
     const nDone = D.filter((d) => d[1] === 'مكتمل').length + D.filter((d) => d[1] === 'جارٍ').length * 0.5;
-    const pct = Math.round(nDone / D.length * 100);
+    const pct = D.length ? Math.round(nDone / D.length * 100) : 0;
+    const O = st.order || {};
+    const loadOrder = (r) => { const o = (r.orders || [])[0]; if (!o) { this.setState({ screen: 'login', busy: false, apiErr: 'لا يوجد طلب مسجّل بهذا الرقم.' }); return; } this.setState({ screen: 'dash', busy: false, apiErr: '', order: o, stage: o.stage, exc: o.exc || '', method: o.method || 'اتصال هاتفي', deliv: o.deliv && o.deliv.length ? o.deliv : null }); };
     const exStyle = { unpaid: ['rgba(255,200,0,0.1)', '#D96C00'], info: ['rgba(255,200,0,0.1)', '#B98A00'], resched: ['rgba(60,140,200,0.12)', '#3C8CC8'], cancel: ['rgba(217,80,60,0.12)', '#D9503C'] };
     const chip = (key, val, label) => ({ label, pressed: st[key] === val ? 'true' : 'false', pick: () => this.setState({ [key]: val }) });
     const p = st.phone.trim();
@@ -181,8 +193,20 @@ def track():
     vals = '''isLogin: st.screen === 'login', isOtp: st.screen === 'otp', isDash: st.screen === 'dash',
       v_phone: st.phone, on_phone: (e) => this.setState({ phone: e.target.value }), e_phone: pErr, b_phone: pErr ? '#E07B1F' : 'rgba(var(--ln),0.22)',
       maskedPhone: p.length >= 4 ? p.slice(0, 2) + '•• ••• •' + p.slice(-2) : '05•• ••• •••',
-      sendCode: () => { if (!PH.test(st.phone.trim())) this.setState({ tried: true }); else this.setState({ screen: 'otp', tried: false }); },
-      verify: () => this.setState({ screen: 'dash' }), changeNumber: () => this.setState({ screen: 'login' }), logout: () => this.setState({ screen: 'login' }),
+      notLive: !LIVE, apiErr: st.apiErr,
+      oRef: O.ref || '#ARMC-[____]', oName: O.name || '[الاسم]', oSvc: O.svc || '[الخدمة المطلوبة]', oAdvisor: O.advisor || '[اسم المستشار]', oDate: O.date || '[التاريخ]',
+      invUrl: O.invoice_url || '#', payUrl: O.pay_url || '#', meetUrl: O.meet_url || '#',
+      sendCode: () => { if (!PH.test(st.phone.trim())) { this.setState({ tried: true }); return; } if (!LIVE) { this.setState({ screen: 'otp', tried: false }); return; } if (st.busy) return; this.setState({ busy: true, apiErr: '' });
+        api('/armc/otp/send', { phone: st.phone.trim(), purpose: 'track' }).then((r) => this.setState(r.ok ? { screen: 'otp', tried: false, busy: false } : { busy: false, apiErr: r.error })).catch(() => this.setState({ busy: false, apiErr: NETERR })); },
+      verify: () => { if (!LIVE) { this.setState({ screen: 'dash' }); return; } const code = otpCode(); if (!/^\\d{4}$/.test(code)) { this.setState({ apiErr: 'أدخل الرمز المكوّن من 4 أرقام.' }); return; } if (st.busy) return; this.setState({ busy: true, apiErr: '' });
+        api('/armc/track/login', { phone: st.phone.trim(), code }).then((r) => { if (!r.ok) { this.setState({ busy: false, apiErr: r.error }); return; } loadOrder(r); }).catch(() => this.setState({ busy: false, apiErr: NETERR })); },
+      changeNumber: () => this.setState({ screen: 'login', apiErr: '' }),
+      logout: () => { if (LIVE) api('/armc/track/logout', {}).catch(() => {}); this.setState({ screen: 'login', order: null, apiErr: '', rateOpen: false }); },
+      rateOpen: st.rateOpen, rateSent: st.rateSent, rateNotSent: !st.rateSent, rateErr: st.rateErr, rateText: st.rateText,
+      openRate: () => this.setState({ rateOpen: true }), onRateText: (e) => this.setState({ rateText: e.target.value }),
+      starBtns: [1, 2, 3, 4, 5].map((n) => ({ label: n + ' من 5', pressed: st.rateStars >= n ? 'true' : 'false', bg: st.rateStars >= n ? '#FFC800' : 'transparent', fg: st.rateStars >= n ? '#1A2B28' : 'var(--fg3)', pick: () => this.setState({ rateStars: n }) })),
+      sendRate: () => { if (!st.rateStars) { this.setState({ rateErr: 'اختر عدد النجوم.' }); return; } if (!LIVE) { this.setState({ rateSent: true, rateErr: '' }); return; }
+        api('/armc/review/submit', { ref: O.ref, stars: st.rateStars, text: st.rateText }).then((r) => this.setState(r.ok ? { rateSent: true, rateErr: '' } : { rateErr: r.error })).catch(() => this.setState({ rateErr: NETERR })); },
       D_p1: P1.map((s, i) => chip('stage', i, (i + 1) + '. ' + s.short)), D_p2: P2.map((s, i) => chip('stage', i + 5, (i + 1) + '. ' + s.short)),
       D_exc: [chip('exc', '', 'بدون')].concat(EXC.map((e) => chip('exc', e.key, e.title))),
       D_method: ['اتصال هاتفي', 'اتصال مرئي', 'حضوري'].map((m) => chip('method', m, m)),
@@ -196,8 +220,10 @@ def track():
       aOffer: !noAct && k === 4, aPay: !noAct && (k === 5 || k === 7), payLabel: k === 5 ? 'سداد الدفعة الأولى [المبلغ]' : 'سداد الدفعة [رقم] [المبلغ]',
       aFeedback: !noAct && k === 8, aRate: !noAct && k === 9,
       showDeliv: k === 6 && st.exc !== 'cancel', deliv, progPct: pct, progTxt: pct + '%', hasOffer: k >= 4,'''
-    state = "screen: 'login', phone: '', tried: false, stage: 2, exc: '', method: 'اتصال مرئي'"
-    return page('أفكار الريادة — تابع طلبك', 'Track.dc.html', body, extra_css=TRACK_CSS, state=state, pre=js, vals=vals, height=2400)
+    state = "screen: 'login', phone: '', tried: false, busy: false, apiErr: '', order: null, deliv: null, rateOpen: false, rateSent: false, rateStars: 0, rateText: '', rateErr: '', stage: 2, exc: '', method: 'اتصال مرئي'"
+    mount = r"""if (!window.ARMC_API) return;
+    fetch('/armc/track/session', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', method: 'call', params: {} }) }).then((r) => r.json()).then((d) => { const r = d.result || {}; const o = (r.orders || [])[0]; if (r.ok && o) this.setState({ screen: 'dash', order: o, stage: o.stage, exc: o.exc || '', method: o.method || 'اتصال هاتفي', deliv: o.deliv && o.deliv.length ? o.deliv : null }); }).catch(() => {});"""
+    return page('أفكار الريادة — تابع طلبك', 'Track.dc.html', body, extra_css=TRACK_CSS, state=state, pre=js, vals=vals, height=2400, mount=mount)
 
 
 # ================================================================ WORKFLOW REFERENCE

@@ -355,7 +355,7 @@ section p{font-size:16px !important;line-height:1.9 !important}
 </div>
 </div>
 </section>
-<section style="position: relative; padding: 40px 24px 130px; overflow: hidden; text-align: center">
+<section class="armc-cta" style="position: relative; padding: 40px 24px 130px; overflow: hidden; text-align: center">
 <div class="glow" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 900px; height: 500px; margin: -250px 0 0 -450px; border-radius: 50%; opacity: var(--glow); background: radial-gradient(ellipse, rgba(255,200,0,0.2), transparent 65%)"></div>
 <div class="rv" style="position: relative; max-width: 900px; margin: 0 auto">
 <h2 style="margin: 0; font-size: 64px; line-height: 1.2; font-weight: 700">Your first step<br><span style="color: var(--acc); text-shadow: var(--tglow)">starts with a conversation.</span></h2>
@@ -388,10 +388,13 @@ class Component extends DCLogic {
     super(props);
     this.state = { light: false, mega: false, menu: false };
   }
+  componentDidMount() {
+    
+  }
   renderVals() {
     
     return {
-      notice: this.props.notice ?? true,
+      notice: !window.ARMC_API && (this.props.notice ?? true),
       isLight: this.state.light, isDark: !this.state.light, themeCls: this.state.light ? 'light' : '',
       lightPressed: this.state.light ? 'true' : 'false',
       themeLabel: this.state.light ? 'Switch to dark mode' : 'Switch to light mode',

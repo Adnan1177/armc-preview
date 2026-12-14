@@ -20,7 +20,7 @@ def reviews_section(name, n):
 <span style="display: flex; flex-direction: column"><b style="font-size: 15px">[اسم العميل]</b><span style="font-size: 13px; color: var(--fg3)">[الخدمة الفرعية]</span></span>
 <span style="margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--wa); font-weight: 600">{svg(WAI, 14)}تقييم موثّق</span>
 </figcaption></figure>"""
-    return f"""<section id="reviews" style="position: relative; padding: 0 24px 120px">
+    return f"""<!--armc-rsec--><section id="reviews" style="position: relative; padding: 0 24px 120px">
 <div style="max-width: 1240px; margin: 0 auto">
 <div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-end; margin-bottom: 44px">
 <div><h2 style="margin: 0; font-size: 46px; line-height: 1.3">ماذا قال عملاؤنا عن<br><span style="color: var(--acc)">{name}؟</span></h2></div>
@@ -29,10 +29,10 @@ def reviews_section(name, n):
 <span style="display: flex; flex-direction: column; gap: 6px"><span style="display: inline-flex; gap: 2px">{stars(5, 16)}</span><span style="font-size: 14px; color: var(--fg3)">من [عدد] تقييم</span></span>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">{card * 3}</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px"><!--armc-rcards-->{card * 3}<!--/armc-rcards--></div>
 <p class="rv" style="margin: 24px 0 0; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--fg3)">{svg(WAI, 16)}تصل دعوة التقييم للعميل على واتساب بعد اكتمال طلبه، ولا يظهر التقييم إلا بعد مراجعته واعتماده.</p>
 </div>
-</section>"""
+</section><!--/armc-rsec-->"""
 
 
 def faq_section(n):
