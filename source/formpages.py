@@ -1,4 +1,4 @@
-"""Form pages for the approved theme: Booking (consultation request + SMS code + payment),
+"""Form pages for the approved theme: Booking (consultation request + WhatsApp code + payment),
 Careers (jobs / training) and Contact. Field specs follow the client's form spec (2026-11-30)."""
 from api_js import API_JS
 from gensite import *  # noqa
@@ -155,7 +155,7 @@ def booking():
     step2 = ('<sc-if value="{{isStep2}}" hint-placeholder-val="{{ false }}"><div class="up" style="max-width: 560px">'
              '<div class="pop" style="width: 72px; height: 72px; border-radius: 22px; background: rgba(255,200,0,.14); color: var(--acc); display: flex; align-items: center; justify-content: center; margin-bottom: 18px">' + svg('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/><path d="M9.5 9.5l1.8 1.8 3.2-3.3"/>', 34, 'currentColor', 1.9) + '</div>'
              '<h2 style="margin: 0 0 6px; font-size: 30px">تحقق من رقم جوالك</h2>'
-             '<p style="margin: 0 0 6px; color: var(--fg3)">أرسلنا رمزًا من 4 أرقام برسالة نصية إلى <span class="ltr" style="unicode-bidi: isolate; font-weight: 600; color: var(--fg)">{{maskedPhone}}</span></p>'
+             '<p style="margin: 0 0 6px; color: var(--fg3)">أرسلنا رمزًا من 4 أرقام على واتساب إلى <span class="ltr" style="unicode-bidi: isolate; font-weight: 600; color: var(--fg)">{{maskedPhone}}</span></p>'
              '<p style="margin: 0 0 26px; font-size: 14px; color: var(--fg3)">الرمز صالح لمدة 5 دقائق</p>'
              f'<div role="group" aria-label="رمز التحقق" style="display: flex; gap: 12px; direction: ltr; justify-content: flex-end; margin-bottom: 18px">{otp}</div>'
              '<p style="margin: 0 0 26px; color: var(--fg3); font-size: 15px">لم يصلك الرمز؟ إعادة الإرسال بعد <span class="ltr" style="font-weight: 600; color: var(--acc)">00:45</span> · <button type="button" onClick="{{back}}" style="font-family: inherit; font-size: 15px; background: none; border: 0; padding: 0; color: var(--fg); text-decoration: underline; cursor: pointer">تغيير الرقم</button></p>'
@@ -199,10 +199,10 @@ def booking():
              '<div style="display: flex; justify-content: space-between; gap: 12px"><dt>طريقة الجلسة</dt><dd>{{methodShown}}</dd></div>'
              '<div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 16px"><dt>رسوم الجلسة الأولى</dt><dd style="color: #FFC800">{{fee}} ر.س</dd></div></dl>'
              '<div style="margin-top: 26px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #D3E0DC; position: relative">'
-             + bullet('تدفع عند الطلب، وتصلك الفاتورة فورًا') + bullet('رمز تحقق برسالة نصية على جوالك') + bullet('تحديثات طلبك تصلك على واتساب') + bullet('تابع طلبك في أي وقت من «تابع طلبك»')
+             + bullet('تدفع عند الطلب، وتصلك الفاتورة فورًا') + bullet('رمز تحقق يصلك على واتساب') + bullet('تحديثات طلبك تصلك على واتساب') + bullet('تابع طلبك في أي وقت من «تابع طلبك»')
              + '</div></aside>')
     body = small_hero('اطلب استشارة', 'اطلب استشارتك <span style="color: var(--acc); text-shadow: var(--tglow)">في دقائق.</span>',
-                      'اختر الخدمة، وأكّد رقم جوالك برمز يصلك برسالة نصية، ثم ادفع — وتصلك فاتورتك على واتساب والبريد الإلكتروني.') + f'''
+                      'اختر الخدمة، وأكّد رقم جوالك برمز يصلك على واتساب، ثم ادفع — وتصلك فاتورتك على واتساب والبريد الإلكتروني.') + f'''
 <section style="position: relative; padding: 0 24px 110px">
 <div style="max-width: 1240px; margin: 0 auto">
 {steps}
@@ -254,6 +254,7 @@ def booking():
       pay: () => { if (LIVE) { if (st.payUrl) window.location.href = st.payUrl; return; } if (!st.pay) this.setState({ payTried: true }); else this.setState({ step: 4 }); },'''
     state = "step: 1, tried: false, payTried: false, busy: false, apiErr: '', fee: '[المبلغ]', tax: '[الضريبة]', total: '[الإجمالي]', ref: '#ARMC-[____]', payUrl: '', first: '', last: '', phone: '', email: '', as: '', orgName: '', size: '', svc: [], subM: [], subL: [], subA: [], method: '', note: '', pay: ''"
     mount = r"""if (!window.ARMC_API) return;
+    if (window.ARMC_API.fee) this.setState({ fee: window.ARMC_API.fee, tax: window.ARMC_API.tax, total: window.ARMC_API.total });
     const q = new URLSearchParams(window.location.search); const ref = q.get('done');
     if (ref) fetch('/armc/booking/status', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', method: 'call', params: { ref } }) }).then((r) => r.json()).then((d) => { const r = d.result || {}; if (r.ok) this.setState({ step: 4, ref: r.ref, first: r.first || this.state.first }); });"""
     return page('أفكار الريادة — اطلب استشارة', 'Booking.dc.html', body, extra_css=FORM_CSS, state=state, pre=js, vals=vals, height=2400, mount=mount)

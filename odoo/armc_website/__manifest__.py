@@ -18,7 +18,13 @@
         'views/crm_views.xml',
         'views/res_config_settings_views.xml',
         'views/armc_menus.xml',
+        'views/payment_templates.xml',
     ],
+    'assets': {
+        'web.assets_frontend': [
+            'armc_website/static/src/scss/armc_payment.scss',
+        ],
+    },
     'installable': True,
     'application': True,
 }

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Payment page in the ARMC design, used for the first-session invoice of a website request.
+         The Odoo payment form (payment.form) is kept as is, so every installed payment provider
+         (HyperPay, Alinma Pay, ...) works without changes; only the page around it is ours. -->
+    <template id="payment_page" name="ARMC payment page">
+        <t t-call="portal.frontend_layout">
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="en" t-value="(request.env.lang or '').startswith('en')"/>
+            <t t-set="page_title" t-value="'Payment' if en else 'الدفع'"/>
+            <t t-set="additional_title" t-value="page_title"/>
+            <t t-set="armc_home" t-value="'/en' if en else '/'"/>
+            <link rel="preconnect" href="https://fonts.googleapis.com"/>
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap"/>
+            <div class="armc-pay" data-bs-theme="dark" t-att-dir="'ltr' if en else 'rtl'">
+                <header class="ap-head">
+                    <a t-att-href="armc_home" class="ap-logo" aria-label="ARMC">
+                        <svg width="120" height="42" viewBox="0 0 545 192" role="img" aria-label="ARMC"><path d="M107 0H131Q135 0 135 4V30Q135 61 172 64.5L232 72H103V4Q103 0 107 0Z" fill="#FFC800"/><path d="M107 0H131Q135 0 135 4V30Q135 61 172 64.5L232 72H103V4Q103 0 107 0Z" fill="#FFC800" transform="rotate(180 116 72)"/><text x="146" y="188" direction="ltr" unicode-bidi="bidi-override" textLength="392" lengthAdjust="spacingAndGlyphs" font-family="IBM Plex Sans, sans-serif" font-size="172" font-weight="500" letter-spacing="-3" fill="#FFFFFF">armc</text></svg>
+                    </a>
+                    <span class="ap-secure"><i class="fa fa-lock"/> <t t-if="en">Secure payment</t><t t-else="">دفع آمن</t></span>
+                </header>
+
+                <main class="ap-main">
+                    <p class="ap-kick"><i/> <t t-if="en">Request a consultation</t><t t-else="">اطلب استشارة</t></p>
+                    <h1><t t-if="en">Pay your <span>initial session fee.</span></t><t t-else="">ادفع رسوم <span>الجلسة الأولى.</span></t></h1>
+                    <p class="ap-lead"><t t-if="en">Your request is confirmed as soon as the payment goes through. Your invoice is sent by WhatsApp and email.</t><t t-else="">يتأكد طلبك فور إتمام الدفع، وتصلك الفاتورة على واتساب والبريد الإلكتروني.</t></p>
+
+                    <ol class="ap-steps">
+                        <li class="done"><b><i class="fa fa-check"/></b><span><small><t t-if="en">Step 1</t><t t-else="">الخطوة 1</t></small><t t-if="en">Details &amp; service</t><t t-else="">البيانات والخدمة</t></span></li>
+                        <li class="done"><b><i class="fa fa-check"/></b><span><small><t t-if="en">Step 2</t><t t-else="">الخطوة 2</t></small><t t-if="en">Verification</t><t t-else="">التحقق</t></span></li>
+                        <li class="on"><b>3</b><span><small><t t-if="en">Step 3</t><t t-else="">الخطوة 3</t></small><t t-if="en">Payment</t><t t-else="">الدفع</t></span></li>
+                        <li><b>4</b><span><small><t t-if="en">Step 4</t><t t-else="">الخطوة 4</t></small><t t-if="en">Confirmation</t><t t-else="">التأكيد</t></span></li>
+                    </ol>
+
+                    <div class="ap-grid">
+                        <section class="ap-card">
+                            <h2><t t-if="en">Payment method</t><t t-else="">طريقة الدفع</t></h2>
+                            <div t-if="not amount" class="alert alert-info"><t t-if="en">There is nothing to pay.</t><t t-else="">لا يوجد مبلغ مستحق.</t></div>
+                            <div t-elif="company_mismatch"><t t-call="payment.company_mismatch_warning"/></div>
+                            <t t-else="">
+                                <t t-call="payment.form"/>
+                            </t>
+                            <p class="ap-note"><i class="fa fa-shield"/> <t t-if="en">Payments are processed by a certified payment gateway. We never store your card details.</t><t t-else="">تتم عملية الدفع عبر بوابة دفع آمنة ومعتمدة، ولا نحتفظ ببيانات بطاقتك.</t></p>
+                        </section>
+
+                        <aside class="ap-sum">
+                            <h2><t t-if="en">Your request summary</t><t t-else="">ملخص طلبك</t></h2>
+                            <dl>
+                                <div t-if="armc_lead"><dt><t t-if="en">Request no.</t><t t-else="">رقم الطلب</t></dt><dd dir="ltr"><span t-out="armc_lead.armc_ref"/></dd></div>
+                                <div t-if="armc_lead and armc_lead.armc_services"><dt><t t-if="en">Service</t><t t-else="">الخدمة</t></dt><dd><span t-out="armc_lead.armc_services"/></dd></div>
+                                <div t-if="armc_lead and armc_lead.armc_method"><dt><t t-if="en">Session format</t><t t-else="">طريقة الجلسة</t></dt><dd><span t-field="armc_lead.armc_method"/></dd></div>
+                            </dl>
+                            <dl class="ap-amounts" t-if="armc_invoice">
+                                <div><dt><t t-if="en">Initial session fee</t><t t-else="">رسوم الجلسة الأولى</t></dt><dd><span t-out="armc_invoice.amount_untaxed" t-options="{'widget': 'monetary', 'display_currency': currency}"/></dd></div>
+                                <div><dt><t t-if="en">VAT 15%</t><t t-else="">ضريبة القيمة المضافة 15%</t></dt><dd><span t-out="armc_invoice.amount_tax" t-options="{'widget': 'monetary', 'display_currency': currency}"/></dd></div>
+                                <div class="ap-total"><dt><t t-if="en">Total</t><t t-else="">الإجمالي</t></dt><dd><span t-out="amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/></dd></div>
+                            </dl>
+                            <dl class="ap-amounts" t-else="">
+                                <div class="ap-total"><dt><t t-if="en">Total</t><t t-else="">الإجمالي</t></dt><dd><span t-out="amount" t-options="{'widget': 'monetary', 'display_currency': currency}"/></dd></div>
+                            </dl>
+                        </aside>
+                    </div>
+                </main>
+
+                <footer class="ap-foot">
+                    <span>© <t t-out="datetime.date.today().year"/> <t t-if="en">Afkar Al-Riyada Consulting. All rights reserved.</t><t t-else="">أفكار الريادة للاستشارات. جميع الحقوق محفوظة.</t></span>
+                    <a t-att-href="armc_home"><t t-if="en">Back to website</t><t t-else="">العودة إلى الموقع</t></a>
+                </footer>
+            </div>
+        </t>
+    </template>
+</odoo>

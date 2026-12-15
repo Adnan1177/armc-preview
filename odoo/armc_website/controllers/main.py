@@ -10,6 +10,7 @@ from odoo import fields, http
 from odoo.http import request
 from odoo.tools.misc import file_path
 
+from odoo.addons.account_payment.controllers.payment import PaymentPortal
 from odoo.addons.website.controllers.main import Website
 
 from ..models.armc_tools import EXCEPTIONS, METHODS, SERVICES
@@ -78,6 +79,20 @@ class ArmcPages(Website):
             return path
         return f'/{url_code}' + ('' if path == '/' else path)
 
+    def _armc_fee_preview(self):
+        """Fee / VAT / total of the first session, shown in the booking summary before payment."""
+        try:
+            product = request.env['crm.lead'].sudo()._armc_fee_product()
+            company = request.website.company_id
+            taxes = product.taxes_id.filtered(lambda t: t.company_id == company or not t.company_id)
+            res = taxes.compute_all(product.list_price, company.currency_id, 1, product=product)
+            fmt = lambda v: f'{v:,.2f}'  # noqa: E731
+            return {'fee': fmt(res['total_excluded']), 'tax': fmt(res['total_included'] - res['total_excluded']),
+                    'total': fmt(res['total_included'])}
+        except Exception:  # noqa: BLE001
+            _logger.exception('ARMC: fee preview failed')
+            return {}
+
     # ------------------------------------------------------------------ rendering
     def _armc_render(self, key, admin=False):
         ar, en, is_en = self._armc_langs()
@@ -85,6 +100,8 @@ class ArmcPages(Website):
         html = _read_page(name)
         html = TOKEN.sub(lambda m: self._armc_url(m.group(2), ar if m.group(1) == 'A' else en), html)
         cfg = {'csrf': request.csrf_token(), 'lang': 'en' if is_en else 'ar'}
+        if key == 'booking' and not admin:
+            cfg.update(self._armc_fee_preview())
         html = html.replace('<!--ARMC_API-->', f'<script>window.ARMC_API = {json.dumps(cfg)};</script>', 1)
         tools = request.env['armc.tools']
         html = html.replace('__ARMC_WA__', re.sub(r'\D', '', tools.get_param('whatsapp_number', '')) or '')
@@ -514,3 +531,29 @@ class ArmcApi(http.Controller):
         keep = {k: data[k] for k in ('secs', 'heroTitle', 'heroText', 'btn1', 'btn2') if k in data}
         request.env['armc.tools'].set_param('home', json.dumps(keep, ensure_ascii=False))
         return _ok()
+
+
+class ArmcPaymentPortal(PaymentPortal):
+    """Use the ARMC payment page for first-session invoices of website requests."""
+
+    def _armc_invoice(self, invoice_id):
+        try:
+            invoice = request.env['account.move'].sudo().browse(int(invoice_id)).exists()
+        except (TypeError, ValueError):
+            return None
+        return invoice if invoice and invoice.armc_lead_id else None
+
+    def _get_payment_page_template_xmlid(self, **kwargs):
+        if self._armc_invoice(kwargs.get('invoice_id')):
+            return 'armc_website.payment_page'
+        return super()._get_payment_page_template_xmlid(**kwargs)
+
+    def _get_extra_payment_form_values(self, invoice_id=None, access_token=None, **kwargs):
+        values = super()._get_extra_payment_form_values(invoice_id=invoice_id, access_token=access_token, **kwargs)
+        invoice = self._armc_invoice(invoice_id)
+        if invoice:
+            values.update(
+                armc_lead=invoice.armc_lead_id, armc_invoice=invoice,
+                submit_button_label='Pay now' if (getattr(request, 'lang', None) and request.lang.code or '').startswith('en') else 'ادفع الآن',
+            )
+        return values

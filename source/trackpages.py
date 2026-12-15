@@ -52,14 +52,14 @@ def track():
     otp = ''.join(f'<input class="otp" aria-label="الرقم {i+1}" inputmode="numeric" maxlength="1">' for i in range(4))
     login = ('<sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}"><div class="fcard up" style="max-width: 560px; margin: 0 auto">'
              '<div style="width: 64px; height: 64px; border-radius: 20px; background: rgba(255,200,0,.14); color: var(--acc); display: flex; align-items: center; justify-content: center; margin-bottom: 18px">' + svg('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/>', 30, 'currentColor', 1.9) + '</div>'
-             '<h2 style="margin: 0 0 6px; font-size: 30px">الدخول برقم الجوال</h2><p style="margin: 0 0 24px; color: var(--fg3); line-height: 1.8">أدخل رقم الجوال الذي سجّلت به طلبك، وسنرسل لك رمز تحقق برسالة نصية.</p>'
+             '<h2 style="margin: 0 0 6px; font-size: 30px">الدخول برقم الجوال</h2><p style="margin: 0 0 24px; color: var(--fg3); line-height: 1.8">أدخل رقم الجوال الذي سجّلت به طلبك، وسنرسل لك رمز تحقق على واتساب.</p>'
              '<div class="fgrid" style="grid-template-columns: 1fr">' + inp('رقم الجوال', 'phone', 'tel', ph='05XXXXXXXX', ltr=True, maxlen=10, mode='numeric') + '</div>'
              '<sc-if value="{{apiErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 16px 0 0; color: #E07B1F; font-weight: 600">{{apiErr}}</p></sc-if>''<button type="button" class="pbtn btn btn-y" onClick="{{sendCode}}" style="margin-top: 22px">أرسل رمز التحقق' + svg(ARROW, 18, sw=2.2) + '</button>'
              '<p style="margin: 18px 0 0; font-size: 14px; color: var(--fg3)">ليس لديك طلب؟ <a href="Booking.dc.html" style="font-weight: 700">اطلب استشارة</a></p>'
              '</div></sc-if>')
     code = ('<sc-if value="{{isOtp}}" hint-placeholder-val="{{ false }}"><div class="fcard up" style="max-width: 560px; margin: 0 auto">'
             '<h2 style="margin: 0 0 6px; font-size: 30px">أدخل رمز التحقق</h2>'
-            '<p style="margin: 0 0 24px; color: var(--fg3)">أرسلنا رمزًا من 4 أرقام برسالة نصية إلى <span class="ltr" style="unicode-bidi: isolate; font-weight: 600; color: var(--fg)">{{maskedPhone}}</span> — صالح لمدة 5 دقائق.</p>'
+            '<p style="margin: 0 0 24px; color: var(--fg3)">أرسلنا رمزًا من 4 أرقام على واتساب إلى <span class="ltr" style="unicode-bidi: isolate; font-weight: 600; color: var(--fg)">{{maskedPhone}}</span> — صالح لمدة 5 دقائق.</p>'
             f'<div role="group" aria-label="رمز التحقق" style="display: flex; gap: 12px; direction: ltr; justify-content: flex-end; margin-bottom: 22px">{otp}</div>'
             '<sc-if value="{{apiErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 16px 0 0; color: #E07B1F; font-weight: 600">{{apiErr}}</p></sc-if>''<button type="button" class="pbtn btn btn-y" onClick="{{verify}}" style="margin-top: 8px">تحقق ودخول' + svg(ARROW, 18, sw=2.2) + '</button>'
             '<p style="margin: 18px 0 0; color: var(--fg3); font-size: 15px">لم يصلك الرمز؟ إعادة الإرسال بعد <span class="ltr" style="font-weight: 600; color: var(--acc)">00:45</span> · <button type="button" onClick="{{changeNumber}}" style="font-family: inherit; font-size: 15px; background: none; border: 0; padding: 0; color: var(--fg); text-decoration: underline; cursor: pointer">تغيير الرقم</button></p>'
@@ -258,7 +258,7 @@ def workflow():
         return '<div style="display: flex; flex-direction: column; gap: 14px">' + ''.join(rows) + '</div>'
 
     notes = ''.join(f'<li style="display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(var(--ln),.12); line-height: 1.9; color: var(--fg2)"><span style="color: var(--acc); font-family: \'IBM Plex Sans\', sans-serif; font-weight: 600">0{i + 1}</span>{n}</li>' for i, n in enumerate(DEV_NOTES))
-    login_flow = chain([{'title': t} for t in ['اختيار الخدمة والبيانات', 'رمز التحقق (رسالة نصية)', 'الدفع', 'الفاتورة على واتساب والبريد']], 1, 'var(--card)')
+    login_flow = chain([{'title': t} for t in ['اختيار الخدمة والبيانات', 'رمز التحقق (واتساب)', 'الدفع', 'الفاتورة على واتساب والبريد']], 1, 'var(--card)')
     body = small_hero('سير العمل', 'من الطلب <span style="color: var(--acc); text-shadow: var(--tglow)">حتى اكتمال الخدمة.</span>',
                       'مراحل الطلب كما تظهر للعميل في صفحة «تابع طلبك»، ومتى تتغير كل مرحلة في أودو، والرسالة التي تصل العميل تلقائيًا.') + f'''
 <section style="position: relative; padding: 10px 24px 90px">

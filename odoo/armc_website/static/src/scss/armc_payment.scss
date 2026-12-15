@@ -1,0 +1,150 @@
+// ARMC payment page (armc_website.payment_page). Everything is scoped under .armc-pay so the
+// rest of the Odoo website is not affected.
+#wrapwrap:has(.armc-pay), body:has(.armc-pay) { background: #1A2B28 !important; }
+
+.armc-pay {
+    --ap-bg: #1A2B28;
+    --ap-card: rgba(255, 255, 255, .05);
+    --ap-line: rgba(255, 255, 255, .14);
+    --ap-fg: #FFFFFF;
+    --ap-fg2: #D3E0DC;
+    --ap-fg3: #B9CCC7;
+    --ap-acc: #FFC800;
+    --bs-body-bg: transparent;
+    --bs-body-color: var(--ap-fg2);
+    --bs-emphasis-color: var(--ap-fg);
+    --bs-border-color: var(--ap-line);
+    --bs-secondary-color: var(--ap-fg3);
+    --bs-link-color: var(--ap-acc);
+    --bs-link-color-rgb: 255, 200, 0;
+    --bs-link-hover-color: #FFD94D;
+    --bs-list-group-bg: rgba(255, 255, 255, .03);
+    --bs-list-group-color: var(--ap-fg);
+    --bs-list-group-border-color: var(--ap-line);
+    --bs-list-group-active-bg: rgba(255, 200, 0, .12);
+    --bs-list-group-active-border-color: var(--ap-acc);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(circle at 12% 8%, rgba(255, 200, 0, .12), transparent 38%),
+        var(--ap-bg);
+    color: var(--ap-fg2);
+    font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+    &[dir="ltr"] { font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif; }
+
+    .ap-head, .ap-main, .ap-foot { width: 100%; max-width: 1180px; margin: 0 auto; padding-inline: 24px; box-sizing: border-box; }
+
+    .ap-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        margin-top: 18px; padding: 12px 22px; max-width: 1132px;
+        border-radius: 999px; border: 1px solid var(--ap-line);
+        background: rgba(20, 35, 31, .78); backdrop-filter: blur(14px);
+    }
+    .ap-logo { display: inline-flex; }
+    .ap-secure { color: var(--ap-fg3); font-size: 14px; display: inline-flex; gap: 8px; align-items: center; }
+    .ap-secure .fa { color: var(--ap-acc); }
+
+    .ap-main { flex: 1; padding-top: 56px; padding-bottom: 72px; }
+    .ap-kick { color: var(--ap-acc); font-weight: 600; font-size: 15px; margin: 0; display: flex; align-items: center; gap: 10px; }
+    .ap-kick i { width: 8px; height: 8px; border-radius: 50%; background: var(--ap-acc); box-shadow: 0 0 12px var(--ap-acc); }
+    h1 { color: var(--ap-fg); font-weight: 700; font-size: 48px; line-height: 1.25; margin: 14px 0 0; }
+    h1 span { color: var(--ap-acc); text-shadow: 0 0 40px rgba(255, 200, 0, .45); }
+    .ap-lead { font-size: 17px; line-height: 1.9; max-width: 640px; margin: 14px 0 0; color: var(--ap-fg3); }
+
+    .ap-steps {
+        list-style: none; padding: 0; margin: 40px 0 26px;
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+        li {
+            display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+            border-radius: 18px; border: 1px solid var(--ap-line); background: var(--ap-card);
+        }
+        b {
+            width: 36px; height: 36px; flex: none; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-family: 'IBM Plex Sans', sans-serif;
+            background: rgba(255, 255, 255, .08); color: var(--ap-fg3);
+        }
+        span { display: flex; flex-direction: column; color: var(--ap-fg); font-weight: 600; font-size: 15px; }
+        small { color: var(--ap-fg3); font-weight: 400; font-size: 12px; }
+        li.done b { background: rgba(255, 200, 0, .14); color: var(--ap-acc); }
+        li.on { border-color: var(--ap-acc); }
+        li.on b { background: var(--ap-acc); color: #14231F; }
+    }
+
+    .ap-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+    .ap-card, .ap-sum { border-radius: 30px; border: 1px solid var(--ap-line); padding: 32px; }
+    .ap-card { background: var(--ap-card); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6); }
+    .ap-sum { background: #233936; }
+    h2 { color: var(--ap-fg); font-size: 22px; font-weight: 700; margin: 0 0 20px; }
+    .ap-sum h2 { color: var(--ap-acc); }
+
+    dl { margin: 0; }
+    dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; }
+    dt { font-weight: 400; color: var(--ap-fg3); }
+    dd { margin: 0; color: var(--ap-fg); font-weight: 600; text-align: end; }
+    .ap-amounts { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--ap-line); }
+    .ap-total dt { color: var(--ap-fg); font-weight: 600; }
+    .ap-total dd { color: var(--ap-acc); font-size: 20px; }
+
+    .ap-note { margin: 22px 0 0; font-size: 13px; color: var(--ap-fg3); display: flex; gap: 8px; align-items: flex-start; }
+    .ap-note .fa { color: var(--ap-acc); margin-top: 3px; }
+
+    // ---- Odoo payment form inside the card
+    .ap-card p.h4.mb-3 { display: none; }
+    .ap-card .o_payment_form .form-check.d-flex { padding: 0 !important; align-items: center; }
+    .ap-card .o_payment_form .form-check.d-flex .form-check-input.position-absolute {
+        position: static !important; flex: 0 0 auto; margin: 0 !important; margin-inline-end: .6em !important;
+    }
+    .ap-card .o_payment_form .list-group { padding: 0 !important; margin-inline: 0 !important; width: 100%; }
+    .ap-card .o_payment_form .list-group-item { margin-inline: 0 !important; width: 100%; }
+    .o_payment_form {
+        h4, .h4, h5, .h5 { color: var(--ap-fg); font-weight: 600; }
+        .list-group { border-radius: 20px; overflow: hidden; }
+        .list-group-item { padding: 16px 18px; color: var(--ap-fg); }
+        .o_outline:has(input:checked), .list-group-item:has(> .form-check input:checked) {
+            background: rgba(255, 200, 0, .08); box-shadow: inset 0 0 0 1px var(--ap-acc);
+        }
+        .form-check-input { background-color: transparent; border-color: rgba(255, 255, 255, .4); }
+        .form-check-input:checked { background-color: var(--ap-acc); border-color: var(--ap-acc); }
+        .form-control, .form-select {
+            background-color: rgba(0, 0, 0, .22); color: var(--ap-fg); border-color: rgba(255, 255, 255, .18);
+            border-radius: 14px; min-height: 48px;
+            &:focus { border-color: var(--ap-acc); box-shadow: 0 0 0 4px rgba(255, 200, 0, .15); }
+        }
+        label, .form-label { color: var(--ap-fg2); }
+        .text-muted, .text-600 { color: var(--ap-fg3) !important; }
+        .alert-warning { border-radius: 14px; }
+    }
+    .btn-primary, button[name="o_payment_submit_button"] {
+        --bs-btn-bg: var(--ap-acc); --bs-btn-border-color: var(--ap-acc); --bs-btn-color: #14231F;
+        --bs-btn-hover-bg: #FFD94D; --bs-btn-hover-border-color: #FFD94D; --bs-btn-hover-color: #14231F;
+        --bs-btn-active-bg: #E6B400; --bs-btn-active-color: #14231F;
+        --bs-btn-disabled-bg: rgba(255, 200, 0, .5); --bs-btn-disabled-border-color: transparent; --bs-btn-disabled-color: #14231F;
+        border-radius: 999px; font-weight: 700; padding: 14px 28px; min-height: 54px;
+        box-shadow: 0 0 34px rgba(255, 200, 0, .28);
+        background-color: var(--ap-acc) !important; border-color: var(--ap-acc) !important; color: #14231F !important;
+        &:hover { background-color: #FFD94D !important; }
+    }
+
+    .ap-foot {
+        display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+        padding-top: 22px; padding-bottom: 28px; border-top: 1px solid var(--ap-line); font-size: 14px; color: var(--ap-fg3);
+        a { color: var(--ap-acc); text-decoration: none; font-weight: 600; }
+    }
+
+    @media (max-width: 900px) {
+        .ap-grid { grid-template-columns: 1fr; }
+        .ap-sum { order: -1; }
+        .ap-steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+        .ap-head { margin-inline: 16px; width: auto; padding: 10px 16px; }
+        .ap-head, .ap-main, .ap-foot { padding-inline: 16px; }
+        .ap-main { padding-top: 34px; }
+        h1 { font-size: 32px; }
+        .ap-lead { font-size: 16px; }
+        .ap-card, .ap-sum { padding: 22px 18px; border-radius: 24px; }
+        .ap-steps span { font-size: 13px; }
+        .ap-steps li { padding: 10px 12px; }
+    }
+}
