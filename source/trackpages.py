@@ -20,7 +20,7 @@ TRACK_CSS = FORM_CSS + r'''
 .prog{height:10px;border-radius:999px;background:rgba(var(--ln),.12);overflow:hidden}
 .prog span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#FFC800,#D96C00)}
 .dl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid rgba(var(--ln),.12)}
-.abtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-family:inherit;font-weight:700;font-size:16px;border:0;cursor:pointer;text-decoration:none;background:#FFC800;color:#1A2B28}
+.abtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-family:inherit;font-weight:700;font-size:16px;border:0;cursor:pointer;text-decoration:none;background:#FFC800;color:#2B4944}
 .abtn.o{background:transparent;color:var(--fg);border:1.5px solid rgba(var(--ln),.3);font-weight:600}
 .abtn.g{background:#25A55F;color:#FFFFFF}
 '''
@@ -106,7 +106,7 @@ def track():
               '</div></div>')
 
     timelines = ('<div class="fcard" style="padding: 30px">'
-                 '<h3 style="margin: 0 0 20px; font-size: 20px; display: flex; align-items: center; gap: 10px"><span class="badge" style="background: #FFC800; color: #1A2B28">الجزء الأول</span>الاستشارة الأولى</h3>'
+                 '<h3 style="margin: 0 0 20px; font-size: 20px; display: flex; align-items: center; gap: 10px"><span class="badge" style="background: #FFC800; color: #2B4944">الجزء الأول</span>الاستشارة الأولى</h3>'
                  + tl('tl1') +
                  '<div style="height: 1px; background: rgba(var(--ln),.12); margin: 28px 0"></div>'
                  '<h3 style="margin: 0 0 20px; font-size: 20px; display: flex; align-items: center; gap: 10px"><span class="badge" style="background: {{p2bg}}; color: {{p2fg}}">الجزء الثاني</span>تنفيذ الخدمة</h3>'
@@ -166,12 +166,12 @@ def track():
     const mk = (list, base) => list.map((s, i) => {
       const idx = base + i, done = idx < k, on = idx === k, cancelled = st.exc === 'cancel';
       return { num: done ? '✓' : String(i + 1), title: s.title, means: s.means, cls: on && !cancelled ? 'node-on' : '',
-        bg: on ? '#FFC800' : (done ? 'rgba(255,200,0,0.16)' : 'transparent'), fg: on ? '#1A2B28' : (done ? 'var(--acc)' : 'var(--fg3)'),
+        bg: on ? '#FFC800' : (done ? 'rgba(255,200,0,0.16)' : 'transparent'), fg: on ? '#2B4944' : (done ? 'var(--acc)' : 'var(--fg3)'),
         bd: on || done ? '#FFC800' : 'rgba(var(--ln),0.25)', tc: on || done ? 'var(--fg)' : 'var(--fg3)',
         line: i === list.length - 1 ? 'transparent' : (done ? '#FFC800' : 'rgba(var(--ln),0.18)'),
         badge: on ? (cancelled ? 'ملغى' : 'الحالية') : (done ? 'تمت' : (s.optional ? 'عند الدفعات' : '')),
         bbg: on ? (cancelled ? 'rgba(217,80,60,0.18)' : '#FFC800') : (done ? 'rgba(255,200,0,0.14)' : (s.optional ? 'rgba(var(--ln),0.08)' : 'transparent')),
-        bfg: on ? (cancelled ? '#E0705C' : '#1A2B28') : (done ? 'var(--acc)' : 'var(--fg3)') };
+        bfg: on ? (cancelled ? '#E0705C' : '#2B4944') : (done ? 'var(--acc)' : 'var(--fg3)') };
     });
     const V = P1[2].variants.find((v) => v[0] === st.method);
     let waMsg = k === 2 ? V[1] : cur.msg, reminder = '', reminderLabel = '';
@@ -204,7 +204,7 @@ def track():
       logout: () => { if (LIVE) api('/armc/track/logout', {}).catch(() => {}); this.setState({ screen: 'login', order: null, apiErr: '', rateOpen: false }); },
       rateOpen: st.rateOpen, rateSent: st.rateSent, rateNotSent: !st.rateSent, rateErr: st.rateErr, rateText: st.rateText,
       openRate: () => this.setState({ rateOpen: true }), onRateText: (e) => this.setState({ rateText: e.target.value }),
-      starBtns: [1, 2, 3, 4, 5].map((n) => ({ label: n + ' من 5', pressed: st.rateStars >= n ? 'true' : 'false', bg: st.rateStars >= n ? '#FFC800' : 'transparent', fg: st.rateStars >= n ? '#1A2B28' : 'var(--fg3)', pick: () => this.setState({ rateStars: n }) })),
+      starBtns: [1, 2, 3, 4, 5].map((n) => ({ label: n + ' من 5', pressed: st.rateStars >= n ? 'true' : 'false', bg: st.rateStars >= n ? '#FFC800' : 'transparent', fg: st.rateStars >= n ? '#2B4944' : 'var(--fg3)', pick: () => this.setState({ rateStars: n }) })),
       sendRate: () => { if (!st.rateStars) { this.setState({ rateErr: 'اختر عدد النجوم.' }); return; } if (!LIVE) { this.setState({ rateSent: true, rateErr: '' }); return; }
         api('/armc/review/submit', { ref: O.ref, stars: st.rateStars, text: st.rateText }).then((r) => this.setState(r.ok ? { rateSent: true, rateErr: '' } : { rateErr: r.error })).catch(() => this.setState({ rateErr: NETERR })); },
       D_p1: P1.map((s, i) => chip('stage', i, (i + 1) + '. ' + s.short)), D_p2: P2.map((s, i) => chip('stage', i + 5, (i + 1) + '. ' + s.short)),
@@ -212,7 +212,7 @@ def track():
       D_method: ['اتصال هاتفي', 'اتصال مرئي', 'حضوري'].map((m) => chip('method', m, m)),
       cur, partLabel: part2 ? 'الجزء الثاني: تنفيذ الخدمة' : 'الجزء الأول: الاستشارة الأولى',
       tl1: mk(P1, 0), tl2: mk(P2, 5), part2, notPart2: !part2,
-      p2bg: part2 ? '#FFC800' : 'rgba(var(--ln),0.1)', p2fg: part2 ? '#1A2B28' : 'var(--fg3)',
+      p2bg: part2 ? '#FFC800' : 'rgba(var(--ln),0.1)', p2fg: part2 ? '#2B4944' : 'var(--fg3)',
       waMsg, reminder, reminderLabel, method: st.method,
       excOn: !!ex, excTitle: ex ? ex.title : '', excMeans: ex ? ex.means : '', excBg: ex ? exStyle[ex.key][0] : '', excBd: ex ? exStyle[ex.key][1] : '',
       excUnpaid: st.exc === 'unpaid', excInfo: st.exc === 'info', cardOp: st.exc === 'cancel' ? 0.85 : 1,
@@ -249,7 +249,7 @@ def workflow():
                 rem = f'<p style="margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed rgba(37,165,95,.4); font-size: 14px"><b style="color: var(--wa)">{lab}:</b> {s["reminder"]}</p>'
             num = f'{i + 1}' if label else '!'
             rows.append(f'''<article class="rv" style="background: var(--card); border: 1px solid rgba(var(--ln),.12); border-radius: 26px; padding: 26px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 22px">
-<div style="display: flex; gap: 14px; align-items: flex-start"><span style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: {'#FFC800' if label else '#D9503C'}; color: {'#1A2B28' if label else '#FFFFFF'}; display: inline-flex; align-items: center; justify-content: center; font-family: 'IBM Plex Sans', sans-serif; font-weight: 700">{num}</span>
+<div style="display: flex; gap: 14px; align-items: flex-start"><span style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: {'#FFC800' if label else '#D9503C'}; color: {'#2B4944' if label else '#FFFFFF'}; display: inline-flex; align-items: center; justify-content: center; font-family: 'IBM Plex Sans', sans-serif; font-weight: 700">{num}</span>
 <div><h3 style="margin: 6px 0 10px; font-size: 21px">{s['title']}</h3>
 <p style="margin: 0 0 8px; font-size: 15px; line-height: 1.8"><b style="color: var(--acc)">تعني للعميل:</b> <span style="color: var(--fg2)">{s['means']}</span></p>
 <p style="margin: 0; font-size: 15px; line-height: 1.8"><b style="color: var(--acc)">متى تتغير:</b> <span style="color: var(--fg2)">{s['when']}</span></p></div></div>

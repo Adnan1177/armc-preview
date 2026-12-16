@@ -1,12 +1,12 @@
 // ARMC payment page (armc_website.payment_page). Everything is scoped under .armc-pay so the
 // rest of the Odoo website is not affected.
-#wrapwrap:has(.armc-pay), body:has(.armc-pay) { background: #1A2B28 !important; }
+#wrapwrap:has(.armc-pay), body:has(.armc-pay) { background: #2B4944 !important; }
 
 .armc-pay {
-    --ap-bg: #1A2B28;
+    --ap-bg: #2B4944;
     --ap-card: rgba(255, 255, 255, .05);
     --ap-line: rgba(255, 255, 255, .14);
-    --ap-fg: #FFFFFF;
+    --ap-fg: #F7F2EB;
     --ap-fg2: #D3E0DC;
     --ap-fg3: #B9CCC7;
     --ap-acc: #FFC800;
@@ -68,7 +68,7 @@
         small { color: var(--ap-fg3); font-weight: 400; font-size: 12px; }
         li.done b { background: rgba(255, 200, 0, .14); color: var(--ap-acc); }
         li.on { border-color: var(--ap-acc); }
-        li.on b { background: var(--ap-acc); color: #14231F; }
+        li.on b { background: var(--ap-acc); color: #2B4944; }
     }
 
     .ap-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 22px; align-items: start; }
@@ -116,13 +116,13 @@
         .alert-warning { border-radius: 14px; }
     }
     .btn-primary, button[name="o_payment_submit_button"] {
-        --bs-btn-bg: var(--ap-acc); --bs-btn-border-color: var(--ap-acc); --bs-btn-color: #14231F;
-        --bs-btn-hover-bg: #FFD94D; --bs-btn-hover-border-color: #FFD94D; --bs-btn-hover-color: #14231F;
-        --bs-btn-active-bg: #E6B400; --bs-btn-active-color: #14231F;
-        --bs-btn-disabled-bg: rgba(255, 200, 0, .5); --bs-btn-disabled-border-color: transparent; --bs-btn-disabled-color: #14231F;
+        --bs-btn-bg: var(--ap-acc); --bs-btn-border-color: var(--ap-acc); --bs-btn-color: #2B4944;
+        --bs-btn-hover-bg: #FFD94D; --bs-btn-hover-border-color: #FFD94D; --bs-btn-hover-color: #2B4944;
+        --bs-btn-active-bg: #E6B400; --bs-btn-active-color: #2B4944;
+        --bs-btn-disabled-bg: rgba(255, 200, 0, .5); --bs-btn-disabled-border-color: transparent; --bs-btn-disabled-color: #2B4944;
         border-radius: 999px; font-weight: 700; padding: 14px 28px; min-height: 54px;
         box-shadow: 0 0 34px rgba(255, 200, 0, .28);
-        background-color: var(--ap-acc) !important; border-color: var(--ap-acc) !important; color: #14231F !important;
+        background-color: var(--ap-acc) !important; border-color: var(--ap-acc) !important; color: #2B4944 !important;
         &:hover { background-color: #FFD94D !important; }
     }
 

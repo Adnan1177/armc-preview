@@ -88,7 +88,7 @@ def service_page(k):
 </div>
 </section>"""
 
-    gets = ''.join(f'<li style="display: flex; align-items: center; gap: 14px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.14)"><span style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #FFC800; color: #1A2B28; display: inline-flex; align-items: center; justify-content: center">{svg(CHECK, 18, "currentColor", 2.4)}</span><span style="font-size: 20px; font-weight: 600">{x}</span></li>' for x in d['gets'])
+    gets = ''.join(f'<li style="display: flex; align-items: center; gap: 14px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.14)"><span style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #FFC800; color: #2B4944; display: inline-flex; align-items: center; justify-content: center">{svg(CHECK, 18, "currentColor", 2.4)}</span><span style="font-size: 20px; font-weight: 600">{x}</span></li>' for x in d['gets'])
     cta_btn = btn_y("Booking.dc.html", "اطلب استشارة", False).replace('style="', 'style="margin-top: 28px; ', 1)
     get = f"""<section style="position: relative; padding: 0 24px 110px">
 <div class="rv keepdark getp" style="max-width: 1240px; margin: 0 auto; background: #2B4944; color: #FFFFFF; border-radius: 40px 40px 40px 120px; padding: 56px 52px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
@@ -120,7 +120,7 @@ def service_page(k):
     faqs = json.dumps([{'q': q, 'a': a} for q, a in d['faq']], ensure_ascii=False)
     pre = ("const FAQ = " + faqs + ";\n    const fo = this.state.faq;\n"
            "    const faqs = FAQ.map((f, i) => { const o = i === fo; return { q: f.q, a: f.a, open: o, exp: o ? 'true' : 'false', rot: o ? 45 : 0, "
-           "border: o ? 'rgba(255,200,0,0.55)' : 'rgba(var(--ln),0.12)', ibg: o ? '#FFC800' : 'rgba(var(--ln),0.08)', ifg: o ? '#1A2B28' : 'var(--fg)', "
+           "border: o ? 'rgba(255,200,0,0.55)' : 'rgba(var(--ln),0.12)', ibg: o ? '#FFC800' : 'rgba(var(--ln),0.08)', ifg: o ? '#2B4944' : 'var(--fg)', "
            "toggle: () => this.setState({ faq: o ? -1 : i }) }; });")
     return page(f'أفكار الريادة — {d["name"]}', d['file'], '\n'.join(parts), height=6200, state='faq: 0', pre=pre, vals='faqs,')
 

@@ -37,13 +37,13 @@ CSS = r'''
 body{margin:0;background:#EFEBE3}
 .adm{--bg:#F3EFE7;--panel:#FFFFFF;--soft:#F8F5EF;--fg:#1D2B28;--fg2:#3E524E;--fg3:#71807D;--ln:#E6E0D5;--acc:#2B4944;--y:#FFC800;--o:#D96C00;--ok:#1E7A47;--bad:#C2412D;font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif;color:var(--fg);background:var(--bg);min-height:100vh;display:flex}
 .num{font-family:'IBM Plex Sans',sans-serif;font-feature-settings:"tnum"}
-.sb{width:264px;flex:none;background:#14231F;color:#FFFFFF;display:flex;flex-direction:column;padding:22px 16px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sb{width:264px;flex:none;background:#2B4944;color:#FFFFFF;display:flex;flex-direction:column;padding:22px 16px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .sb .grp{font-size:11px;letter-spacing:.5px;color:#7E928D;margin:22px 12px 8px;font-weight:600}
 .nv{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:12px;background:transparent;color:#C7D5D1;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;text-align:right;transition:background .2s,color .2s}
 .nv:hover{background:rgba(255,255,255,.06);color:#FFFFFF}
-.nv.on{background:#FFC800;color:#14231F;font-weight:700}
+.nv.on{background:#FFC800;color:#2B4944;font-weight:700}
 .nv .bd{margin-inline-start:auto;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:700;background:rgba(255,200,0,.18);color:#FFC800;border-radius:999px;padding:1px 8px}
-.nv.on .bd{background:#14231F;color:#FFC800}
+.nv.on .bd{background:#2B4944;color:#FFC800}
 .nv.dis{opacity:.45;cursor:default}
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
 .top{display:flex;align-items:center;gap:14px;padding:18px 32px;border-bottom:1px solid var(--ln);background:rgba(243,239,231,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
@@ -71,7 +71,7 @@ body{margin:0;background:#EFEBE3}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .btn2{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:14px;font-weight:700;border-radius:12px;padding:10px 16px;border:1px solid var(--ln);background:var(--panel);color:var(--fg);cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn2.pri{background:var(--acc);border-color:var(--acc);color:#FFFFFF}
-.btn2.y{background:var(--y);border-color:var(--y);color:#14231F}
+.btn2.y{background:var(--y);border-color:var(--y);color:#2B4944}
 .btn2.sm{padding:6px 10px;font-size:13px;border-radius:10px}
 .btn2:hover{filter:brightness(.97)}
 .tg{width:44px;height:26px;border-radius:999px;border:0;padding:3px;cursor:pointer;display:inline-flex;transition:background .2s;flex:none}
@@ -96,11 +96,11 @@ body{margin:0;background:#EFEBE3}
 .lbl{font-size:12px;font-weight:700;color:var(--fg2);margin-bottom:6px;display:block}
 .sec{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--ln);border-radius:14px;background:var(--panel);transition:opacity .2s}
 .sec.off{opacity:.55;background:var(--soft)}
-.mini{background:#14231F;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.mini{background:#2B4944;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px}
 .mini .blk{border-radius:8px;padding:8px 10px;font-size:11px;color:#C7D5D1;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.12)}
 .drawer{position:fixed;top:0;bottom:0;left:0;width:min(440px,94vw);background:var(--panel);z-index:30;box-shadow:30px 0 60px -20px rgba(0,0,0,.3);display:flex;flex-direction:column;animation:dr .35s cubic-bezier(.2,.7,.2,1) both}
 @keyframes dr{from{transform:translateX(-100%)}to{transform:none}}
-.scr{position:fixed;inset:0;background:rgba(20,35,31,.35);z-index:29}
+.scr{position:fixed;inset:0;background:rgba(43,73,68,.35);z-index:29}
 .stp{display:flex;align-items:flex-start;gap:10px;font-size:13px;padding:6px 0}
 .stp i{width:22px;height:22px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;font-family:'IBM Plex Sans',sans-serif}
 .demo{display:flex;align-items:center;gap:8px;font-size:12px;color:#7A5A00;background:#FFF4CC;border:1px dashed #E5B800;border-radius:10px;padding:6px 12px}
@@ -121,7 +121,7 @@ def nav_btn(k, label, badge=None, disabled=False):
     return f'<button type="button" class="nv {H("nvc." + k)}" onClick="{H("go." + k)}" aria-current="{H("nva." + k)}">{svg(I[k], 19)}{label}{bd}</button>'
 
 GATE_CSS = r"""
-.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 16px;background:radial-gradient(circle at 70% 10%,rgba(255,200,0,.14),transparent 45%),#14231F;color:#FFFFFF;font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 16px;background:radial-gradient(circle at 70% 10%,rgba(255,200,0,.14),transparent 45%),#2B4944;color:#FFFFFF;font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif}
 .gbox{width:100%;max-width:440px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:32px;padding:40px 34px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);text-align:center}
 .gic{width:62px;height:62px;border-radius:20px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,200,0,.14);color:#FFC800;margin-bottom:18px}
 .gbox h1{margin:0 0 8px;font-size:28px}
@@ -131,7 +131,7 @@ GATE_CSS = r"""
 .gin:focus{border-color:#FFC800 !important;box-shadow:0 0 0 4px rgba(255,200,0,.15)}
 .gin.code{text-align:center;letter-spacing:.6em;font-size:24px}
 .gerr{margin:8px 0 0;color:#F0A35E;font-size:13px;text-align:start}
-.gbtn{margin-top:20px;width:100%;height:54px;border:0;border-radius:999px;background:#FFC800;color:#14231F;font-family:inherit;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 0 34px rgba(255,200,0,.28);transition:transform .2s}
+.gbtn{margin-top:20px;width:100%;height:54px;border:0;border-radius:999px;background:#FFC800;color:#2B4944;font-family:inherit;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 0 34px rgba(255,200,0,.28);transition:transform .2s}
 .gbtn:hover{transform:translateY(-2px)}
 .gbtn:focus-visible,.glink:focus-visible{outline:2px solid #FFC800;outline-offset:3px}
 .glink{margin-top:14px;background:none;border:0;color:#FFC800;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
@@ -157,7 +157,7 @@ def admin():
                + '<p class="grp">الوارد</p>' + nav_btn('careers', 'التوظيف والتدريب', 'appNew') + nav_btn('messages', 'الرسائل', 'msgNew')
                + '<p class="grp">النظام</p>' + nav_btn('settings', 'الإعدادات', disabled=True) +
                '<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 14px 10px 4px; border-top: 1px solid rgba(255,255,255,.08)">'
-               '<span class="av" style="background: #FFC800; color: #14231F">{{adminIni}}</span><span style="display: flex; flex-direction: column; font-size: 13px"><b>{{adminName}}</b><span style="color: #7E928D">مدير الموقع</span></span></div>'
+               '<span class="av" style="background: #FFC800; color: #2B4944">{{adminIni}}</span><span style="display: flex; flex-direction: column; font-size: 13px"><b>{{adminName}}</b><span style="color: #7E928D">مدير الموقع</span></span></div>'
                '</aside>')
 
     top = ('<header class="top">'
@@ -172,7 +172,7 @@ def admin():
            '</div></header>')
 
     mobnav = ('<sc-if value="{{navOpen}}" hint-placeholder-val="{{ false }}"><div class="scr" onClick="{{toggleNav}}"></div>'
-              '<div class="drawer" style="right: 0; left: auto; background: #14231F; padding: 18px 14px; gap: 4px; animation-name: drr">'
+              '<div class="drawer" style="right: 0; left: auto; background: #2B4944; padding: 18px 14px; gap: 4px; animation-name: drr">'
               + ''.join(nav_btn(k, l, b) for k, l, b in [('overview', 'نظرة عامة', None), ('orders', 'الطلبات', 'ordCount'), ('reviews', 'التقييمات', 'pendCount'), ('home', 'الصفحة الرئيسية', None), ('careers', 'التوظيف والتدريب', 'appNew'), ('messages', 'الرسائل', 'msgNew')]) +
               '</div></sc-if>')
 
@@ -294,7 +294,7 @@ def admin():
             '<div class="pn"><div class="ph"><h3>معاينة مباشرة</h3><span class="chip" style="background: {{saveBg}}; color: {{saveFg}}">{{saveLabel}}</span></div>'
             '<div class="mini"><div style="display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,.06); border-radius: 999px; padding: 6px 10px"><span style="color: #FFFFFF; font-size: 11px; font-weight: 700">armc</span><span style="width: 44px; height: 14px; border-radius: 999px; background: #FFC800"></span></div>'
             '<sc-for list="{{previewSecs}}" as="s" hint-placeholder-count="5"><div class="blk" style="{{s.style}}"><b style="color: #FFFFFF; display: block">{{s.name}}</b><span>{{s.text}}</span></div></sc-for>'
-            '<div class="blk" style="background: #0F1B19; border-style: solid">الفوتر</div></div></div>'
+            '<div class="blk" style="background: #223B37; border-style: solid">الفوتر</div></div></div>'
             '<div style="display: flex; gap: 10px"><button type="button" class="btn2 y" onClick="{{save}}" style="flex: 1; justify-content: center">' + svg(I['check'], 16) + 'حفظ ونشر</button><a class="btn2" href="Main.dc.html">' + svg(I['ext'], 16) + 'فتح الصفحة</a></div>'
             '</div></div></sc-if>')
 
@@ -333,14 +333,14 @@ def admin():
             '<label class="glbl" for="aphone">رقم الجوال</label>'
             '<input id="aphone" class="gin" type="tel" inputmode="numeric" maxlength="10" dir="ltr" placeholder="05XXXXXXXX" value="{{v_aphone}}" onChange="{{on_aphone}}" style="border-color: {{b_aphone}}">'
             '<sc-if value="{{e_aphone}}" hint-placeholder-val="{{ false }}"><p class="gerr" role="alert">{{e_aphone}}</p></sc-if>'
-            '<button type="button" class="gbtn" onClick="{{sendA}}">أرسل رمز التحقق' + svg(ARROW, 18, '#14231F', 2.2) + '</button>'
+            '<button type="button" class="gbtn" onClick="{{sendA}}">أرسل رمز التحقق' + svg(ARROW, 18, '#2B4944', 2.2) + '</button>'
             '</sc-if>'
             '<sc-if value="{{gCode}}" hint-placeholder-val="{{ false }}">'
             '<h1>رمز التحقق</h1><p class="gsub">أرسلنا رمزًا من 4 أرقام إلى <bdo dir="ltr" style="font-weight: 700; color: #FFFFFF">{{maskedA}}</bdo></p>'
             '<label class="glbl" for="acode">الرمز</label>'
             '<input id="acode" class="gin code" type="text" inputmode="numeric" maxlength="4" dir="ltr" placeholder="• • • •" value="{{v_acode}}" onChange="{{on_acode}}" style="border-color: {{b_acode}}">'
             '<sc-if value="{{e_acode}}" hint-placeholder-val="{{ false }}"><p class="gerr" role="alert">{{e_acode}}</p></sc-if>'
-            '<button type="button" class="gbtn" onClick="{{verifyA}}">تحقق ودخول' + svg(ARROW, 18, '#14231F', 2.2) + '</button>'
+            '<button type="button" class="gbtn" onClick="{{verifyA}}">تحقق ودخول' + svg(ARROW, 18, '#2B4944', 2.2) + '</button>'
             '<button type="button" class="glink" onClick="{{backA}}">تغيير الرقم</button>'
             '</sc-if>'
             '<sc-if value="{{gErr}}" hint-placeholder-val="{{ false }}"><p class="gerr" role="alert" style="text-align: center; margin-top: 14px">{{gErr}}</p></sc-if>'
@@ -420,9 +420,9 @@ def admin():
     const orders = st.orders;
     const stageColor = (i) => ['#FFC800', '#E0A800', '#D96C00', '#2B4944', '#1E7A47', '#FFC800', '#D96C00', '#C2412D', '#2B4944', '#1E7A47'][i];
     const base = st.part === 1 ? 0 : 5;
-    const cols = [0, 1, 2, 3, 4].map((j) => { const s = base + j; const cards = orders.filter((o) => o.stage === s).map((o) => ({ ...o, ini: ini(o.name), sel: st.sel === o.id ? 'sel' : '', avBg: stageColor(s), avFg: [0, 1, 5].includes(s) ? '#14231F' : '#FFFFFF', open: () => set({ sel: o.id }) })); return { title: ST[s], count: String(cards.length), cards, empty: cards.length === 0 }; });
+    const cols = [0, 1, 2, 3, 4].map((j) => { const s = base + j; const cards = orders.filter((o) => o.stage === s).map((o) => ({ ...o, ini: ini(o.name), sel: st.sel === o.id ? 'sel' : '', avBg: stageColor(s), avFg: [0, 1, 5].includes(s) ? '#2B4944' : '#FFFFFF', open: () => set({ sel: o.id }) })); return { title: ST[s], count: String(cards.length), cards, empty: cards.length === 0 }; });
     const sel = orders.find((o) => o.id === st.sel) || null;
-    const selSteps = sel ? ST.slice(sel.stage < 5 ? 0 : 5, sel.stage < 5 ? 5 : 10).map((t, j) => { const s = (sel.stage < 5 ? 0 : 5) + j, done = s < sel.stage, on = s === sel.stage; return { title: t, mark: done ? '✓' : String(j + 1), bg: on ? '#FFC800' : (done ? '#2B4944' : '#EFEBE3'), fg: on ? '#14231F' : (done ? '#FFC800' : '#71807D'), tc: on || done ? 'var(--fg)' : 'var(--fg3)', fw: on ? '700' : '500' }; }) : [];
+    const selSteps = sel ? ST.slice(sel.stage < 5 ? 0 : 5, sel.stage < 5 ? 5 : 10).map((t, j) => { const s = (sel.stage < 5 ? 0 : 5) + j, done = s < sel.stage, on = s === sel.stage; return { title: t, mark: done ? '✓' : String(j + 1), bg: on ? '#FFC800' : (done ? '#2B4944' : '#EFEBE3'), fg: on ? '#2B4944' : (done ? '#FFC800' : '#71807D'), tc: on || done ? 'var(--fg)' : 'var(--fg3)', fw: on ? '700' : '500' }; }) : [];
     const nextS = sel ? Math.min(9, sel.stage + 1) : 0;
     const upd = (id, patch) => { set({ orders: orders.map((o) => (o.id === id ? { ...o, ...patch } : o)) }); if (LIVE) { const o = orders.find((x) => x.id === id); api('/armc/admin/order', { lead_id: o.lid, stage: patch.stage, exc: patch.exc }).then((r) => { if (!r.ok) set({ toast: r.error }); }).catch(() => set({ toast: NETERR })); } };
     const excBtns = sel ? [''].concat(EXC).map((e) => ({ label: e || 'بدون', pressed: sel.exc === e ? 'true' : 'false', bd: sel.exc === e ? '#FFC800' : 'var(--ln)', bg: sel.exc === e ? 'rgba(255,200,0,.15)' : 'var(--panel)', pick: () => upd(sel.id, { exc: e }) })) : [];

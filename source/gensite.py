@@ -39,22 +39,27 @@ BURGER = '<path d="M4 8h16M4 16h10"/>'
 CLOSE = '<path d="M6 6l12 12M18 6L6 18"/>'
 MOON = '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'
 SUN = '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
-MARK = '<path d="M107 0H131Q135 0 135 4V30Q135 61 172 64.5L232 72H103V4Q103 0 107 0Z" fill="#FFC800"/><path d="M107 0H131Q135 0 135 4V30Q135 61 172 64.5L232 72H103V4Q103 0 107 0Z" fill="#FFC800" transform="rotate(180 116 72)"/>'
+from brand_logo import LOGO_VB, LOGO_MARK_D, LOGO_WORD_D, MARK_VB, MARK_D
+MARK = ''.join(f'<path d="{d}" fill="#FFC800"/>' for d in MARK_D)
+BRAND = {'green': '#2B4944', 'cream': '#F7F2EB', 'yellow': '#FFC800', 'orange': '#D96C00'}
 
-def logo(w=112, fill='#FFFFFF', var=False):
-    h = round(w * 44 / 124)
+def logo(w=112, fill='#F7F2EB', var=False):
+    """Official ARMC logo (yellow mark + wordmark). fill = wordmark colour."""
+    vw, vh = (float(v) for v in LOGO_VB.split()[2:])
+    h = round(w * vh / vw)
     f = 'style="fill: var(--logo)"' if var else f'fill="{fill}"'
-    return (f'<svg width="{w}" height="{h}" viewBox="0 0 545 192" role="img" aria-label="أفكار الريادة">{MARK}'
-            f'<text x="146" y="188" direction="ltr" unicode-bidi="bidi-override" textLength="392" lengthAdjust="spacingAndGlyphs" font-family="IBM Plex Sans, sans-serif" font-size="172" font-weight="500" letter-spacing="-3" {f}>armc</text></svg>')
+    mark = ''.join(f'<path d="{d}" fill="#FFC800"/>' for d in LOGO_MARK_D)
+    word = ''.join(f'<path d="{d}" {f}/>' for d in LOGO_WORD_D)
+    return f'<svg width="{w}" height="{h}" viewBox="{LOGO_VB}" role="img" aria-label="أفكار الريادة">{mark}{word}</svg>'
 
 HEAD_CSS = r'''
 body{margin:0;background:#F7F2EB}
-.th{--bg:#1A2B28;--bg3:#1E322F;--fg:#FFFFFF;--fg2:#D3E0DC;--fg3:#B9CCC7;--acc:#FFC800;--acc2:#FFC800;--ln:255,255,255;--logo:#FFFFFF;--wa:#7FD9A6;--tglow:0 0 40px rgba(255,200,0,0.45);--tglow2:0 0 30px rgba(255,200,0,0.4);--card:rgba(var(--ln),0.05);--soft:rgba(var(--ln),0.04);--shadow:0 30px 80px -30px rgba(0,0,0,0.6);--tex:.5;--glow:1}
+.th{--bg:#2B4944;--bg3:#33554F;--fg:#F7F2EB;--fg2:#D3E0DC;--fg3:#B9CCC7;--acc:#FFC800;--acc2:#FFC800;--ln:255,255,255;--logo:#F7F2EB;--wa:#7FD9A6;--tglow:0 0 40px rgba(255,200,0,0.45);--tglow2:0 0 30px rgba(255,200,0,0.4);--card:rgba(var(--ln),0.05);--soft:rgba(var(--ln),0.04);--shadow:0 30px 80px -30px rgba(0,0,0,0.6);--tex:.5;--glow:1}
 .th.light{--bg:#F7F2EB;--bg3:#FFFFFF;--fg:#1F2D2A;--fg2:#3E524E;--fg3:#4A5E5A;--acc:#A84F00;--acc2:#2B4944;--ln:43,73,68;--logo:#2B4944;--wa:#1E7A47;--tglow:none;--tglow2:none;--card:#FFFFFF;--soft:#EFE8DC;--shadow:0 30px 70px -36px rgba(43,73,68,0.45);--tex:0;--glow:.55}
-.th .keepdark,.th.light .keepdark{--bg:#1A2B28;--fg:#FFFFFF;--fg2:#D3E0DC;--fg3:#B9CCC7;--acc:#FFC800;--ln:255,255,255;--logo:#FFFFFF}
-.th.light .keepdark{background:#233B37 !important}
+.th .keepdark,.th.light .keepdark{--bg:#2B4944;--fg:#F7F2EB;--fg2:#D3E0DC;--fg3:#B9CCC7;--acc:#FFC800;--ln:255,255,255;--logo:#F7F2EB}
+.th.light .keepdark{background:#2B4944 !important}
 .th{transition:background .4s,color .4s}
-body:has(.th:not(.light)){background:#1A2B28}
+body:has(.th:not(.light)){background:#2B4944}
 a{color:var(--acc)}a:hover{color:var(--fg)}
 @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -87,11 +92,11 @@ button{text-align:center}
 .eyebrow b{font-family:'IBM Plex Sans',sans-serif;font-weight:500}
 .eyebrow i{width:48px;height:1px;background:var(--acc);display:inline-block}
 .step .dot{transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
-.step:hover .dot{transform:scale(1.1);background:#FFC800;color:#1A2B28}
+.step:hover .dot{transform:scale(1.1);background:#FFC800;color:#2B4944}
 .dline{height:2px;background:repeating-linear-gradient(90deg,rgba(var(--ln),.35) 0 8px,transparent 8px 16px);animation:dash 2.5s linear infinite}
 /* capsule header */
-.capsule{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(26,43,40,0.72);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 22px 8px 8px;box-shadow:0 24px 50px -24px rgba(0,0,0,0.6)}
-.th.light .capsule{background:rgba(31,58,53,0.92);border-color:rgba(255,255,255,0.1);box-shadow:0 24px 50px -22px rgba(26,43,40,0.55)}
+.capsule{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(34,59,55,0.78);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:8px 22px 8px 8px;box-shadow:0 24px 50px -24px rgba(0,0,0,0.6)}
+.th.light .capsule{background:rgba(43,73,68,0.96);border-color:rgba(255,255,255,0.1);box-shadow:0 24px 50px -22px rgba(43,73,68,0.55)}
 .pl{font-family:inherit;font-size:15px;color:#FFFFFF;text-decoration:none;padding:10px 18px;border-radius:999px;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .25s,color .25s;white-space:nowrap}
 .pl:hover{background:rgba(255,255,255,.1);color:#FFFFFF}
 .pl.on{background:#FFC800;color:#2B4944;font-weight:600}.pl.on:hover{color:#2B4944}
@@ -114,7 +119,7 @@ button{text-align:center}
 .sub i{width:6px;height:6px;border-radius:50%;background:#D96C00;flex:none;display:inline-block}
 .ml{display:flex;align-items:center;justify-content:space-between;padding:16px 4px;border-bottom:1px solid #E9E2D6;font-size:19px;font-weight:600;color:#2B4944;text-decoration:none}
 .scrim{position:fixed;inset:0;background:rgba(10,20,18,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:60;animation:fade .3s ease both}
-.drawer2{position:fixed;top:0;bottom:0;right:0;width:min(86vw,360px);background:#1A2B28;color:#FFFFFF;z-index:61;display:flex;flex-direction:column;padding:18px 20px 22px;box-sizing:border-box;box-shadow:-30px 0 60px -20px rgba(0,0,0,.5);border-radius:28px 0 0 28px;animation:slidein .38s cubic-bezier(.2,.7,.2,1) both}
+.drawer2{position:fixed;top:0;bottom:0;right:0;width:min(86vw,360px);background:#2B4944;color:#FFFFFF;z-index:61;display:flex;flex-direction:column;padding:18px 20px 22px;box-sizing:border-box;box-shadow:-30px 0 60px -20px rgba(0,0,0,.5);border-radius:28px 0 0 28px;animation:slidein .38s cubic-bezier(.2,.7,.2,1) both}
 @keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .dl2{display:flex;align-items:center;justify-content:space-between;padding:15px 6px;font-size:18px;font-weight:600;color:#FFFFFF;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -146,7 +151,7 @@ button{text-align:center}
 .ib.trk:hover{background:rgba(255,200,0,.12);border-color:rgba(255,200,0,.6);color:#FFC800;transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(255,200,0,.6)}
 .ib.trk .t{flex:1;text-align:center;font-size:15px;line-height:1}
 .ib.trk span.c{position:relative;width:34px;height:34px;background:rgba(255,200,0,.14);border-color:rgba(255,200,0,.45);color:#FFC800}
-.ib.trk span.c::after{content:"";position:absolute;top:1px;right:1px;width:8px;height:8px;border-radius:50%;background:#25A55F;border:1.5px solid #1A2B28;animation:ping 2s ease-out infinite}
+.ib.trk span.c::after{content:"";position:absolute;top:1px;right:1px;width:8px;height:8px;border-radius:50%;background:#25A55F;border:1.5px solid #2B4944;animation:ping 2s ease-out infinite}
 .ib.trk:hover span.c svg{animation:wig .5s ease}
 .cta1{transition:transform .3s,box-shadow .3s}
 .cta1:hover{transform:translateY(-1px);box-shadow:0 12px 28px -10px rgba(255,200,0,.75)}
@@ -205,7 +210,7 @@ HELMET = ('<helmet>\n<link rel="preconnect" href="https://fonts.googleapis.com">
           '<style>' + HEAD_CSS + '%%EXTRA%%</style>\n</helmet>')
 
 NOTICE = '''<sc-if value="{{notice}}" hint-placeholder-val="{{ true }}">
-<div role="note" style="position: relative; z-index: 41; background: #0F1B19; color: #FFC800; padding: 8px 24px; text-align: center; font-size: 13px; line-height: 1.7">تصميم أولي للعرض فقط — جميع الحقوق محفوظة © 2026 للمهندس عدنان البنا. يُمنع نسخ هذا التصميم أو استخدامه أو تنفيذه لدى أي جهة أخرى دون إذن كتابي مسبق.</div>
+<div role="note" style="position: relative; z-index: 41; background: #223B37; color: #FFC800; padding: 8px 24px; text-align: center; font-size: 13px; line-height: 1.7">تصميم أولي للعرض فقط — جميع الحقوق محفوظة © 2026 للمهندس عدنان البنا. يُمنع نسخ هذا التصميم أو استخدامه أو تنفيذه لدى أي جهة أخرى دون إذن كتابي مسبق.</div>
 </sc-if>'''
 
 def mega():
@@ -251,7 +256,7 @@ def sheet(active):
 </div>
 <div style="flex: 1; overflow-y: auto; padding: 8px 0">{items}</div>
 <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12)">
-<a class="btn btn-y" href="Booking.dc.html" style="display: flex; justify-content: center; align-items: center; gap: 10px; background: #FFC800; color: #1A2B28; text-decoration: none; font-weight: 700; padding: 15px; border-radius: 999px; font-size: 16px">اطلب استشارة{svg(ARROW, 18)}</a>
+<a class="btn btn-y" href="Booking.dc.html" style="display: flex; justify-content: center; align-items: center; gap: 10px; background: #FFC800; color: #2B4944; text-decoration: none; font-weight: 700; padding: 15px; border-radius: 999px; font-size: 16px">اطلب استشارة{svg(ARROW, 18)}</a>
 <a class="langsw2" href="{en_href(active)}" hreflang="en" lang="en" style="display: flex; justify-content: center; align-items: center; gap: 10px; color: #FFFFFF; border: 1px solid rgba(255,255,255,.25); font-weight: 600; padding: 13px; border-radius: 999px; font-size: 15px; text-decoration: none">English</a>
 <button type="button" onClick="{{{{toggleTheme}}}}" style="display: flex; justify-content: center; align-items: center; gap: 10px; background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,.25); font-family: inherit; font-weight: 600; padding: 13px; border-radius: 999px; font-size: 15px; cursor: pointer"><sc-if value="{{{{isLight}}}}" hint-placeholder-val="{{{{ true }}}}">{svg(MOON, 17)}الوضع الداكن</sc-if><sc-if value="{{{{isDark}}}}" hint-placeholder-val="{{{{ false }}}}">{svg(SUN, 17)}الوضع الساطع</sc-if></button>
 </div>
@@ -308,7 +313,7 @@ def social_links(color='var(--fg3)', border='rgba(var(--ln),0.22)'):
 
 def footer():
     svc = ''.join(f'<a class="navl" href="{t["href"]}" style="color: var(--fg3); text-decoration: none">{t["title"]}</a>' for t in TRACKS)
-    return f'''<footer class="keepdark" style="position: relative; background: #0F1B19; color: var(--fg3); padding: 72px 24px 32px; border-top: 1px solid rgba(var(--ln),0.08)">
+    return f'''<footer class="keepdark" style="position: relative; background: #223B37; color: var(--fg3); padding: 72px 24px 32px; border-top: 1px solid rgba(var(--ln),0.08)">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px">
 <div style="flex: 1 1 300px; min-width: 0">
 {logo(140, var=True)}
@@ -400,7 +405,7 @@ def hero_inner(kicker, h1, lead, buttons, visual, pad='190px 24px 110px'):
 </section>'''
 
 def btn_y(href, t, big=True):
-    return f'<a class="btn btn-y" href="{href}" style="background: #FFC800; color: #1A2B28; text-decoration: none; font-weight: 700; padding: {"18px 34px" if big else "13px 24px"}; border-radius: 999px; font-size: {17 if big else 15}px; box-shadow: 0 0 40px rgba(255,200,0,0.3); display: inline-flex; align-items: center; gap: 10px">{t}{svg(ARROW, 18, sw=2.2)}</a>'
+    return f'<a class="btn btn-y" href="{href}" style="background: #FFC800; color: #2B4944; text-decoration: none; font-weight: 700; padding: {"18px 34px" if big else "13px 24px"}; border-radius: 999px; font-size: {17 if big else 15}px; box-shadow: 0 0 40px rgba(255,200,0,0.3); display: inline-flex; align-items: center; gap: 10px">{t}{svg(ARROW, 18, sw=2.2)}</a>'
 def btn_o(href, t):
     return f'<a class="btn" href="{href}" style="color: var(--fg); text-decoration: none; font-weight: 500; padding: 17px 30px; border-radius: 999px; font-size: 17px; border: 1px solid rgba(var(--ln),0.3); background: rgba(var(--ln),0.04); display: inline-flex; align-items: center; justify-content: center; text-align: center">{t}</a>'
 
@@ -410,7 +415,7 @@ def mark_visual(chips):
     return f'''<div class="up d3 hv" style="flex: 1 1 380px; min-width: 0; display: flex; align-items: center; justify-content: center; min-height: 440px; position: relative">
 <div aria-hidden="true" style="position: absolute; width: 360px; height: 360px; border-radius: 50%; border: 1px solid rgba(255,200,0,0.25); box-shadow: inset 0 0 80px rgba(255,200,0,0.12), 0 0 120px rgba(255,200,0,0.12)"></div>
 <div aria-hidden="true" style="position: absolute; width: 250px; height: 250px; border-radius: 50%; border: 1px solid rgba(var(--ln),0.12); background: radial-gradient(circle, rgba(255,200,0,0.14), transparent 70%)"></div>
-<svg class="breathe" style="position: relative; width: 230px; height: 144px" viewBox="0 0 233 146" aria-hidden="true">{MARK}</svg>
+<svg class="breathe" style="position: relative; width: 230px; height: 144px" viewBox="{MARK_VB}" aria-hidden="true">{MARK}</svg>
 {cs}
 </div>'''
 
@@ -441,7 +446,7 @@ PRE_HOME = r'''const defs = %%DEFS%%;
         num: String(i + 1), i0: i === 0, i1: i === 1, i2: i === 2, i3: i === 3, title: d.title, aria: 'السبب ' + (i + 1) + ': ' + d.title, pressed: on ? 'true' : 'false',
         cls: on ? 'node-on' : '', left: l, top: t, labelLeft: l - 24, labelTop: t + 80,
         bg: on ? '#FFC800' : (done ? 'rgba(255,200,0,0.18)' : 'rgba(var(--ln),0.06)'),
-        fg: on ? '#1A2B28' : (done ? 'var(--acc)' : 'var(--fg)'),
+        fg: on ? '#2B4944' : (done ? 'var(--acc)' : 'var(--fg)'),
         border: on ? '#FFC800' : (done ? 'rgba(255,200,0,0.6)' : 'rgba(var(--ln),0.25)'),
         labelColor: on ? 'var(--acc)' : 'var(--fg3)',
         pick: () => this.setState({ stage: i })
@@ -510,7 +515,7 @@ def home():
              ('نبقى معك', 'متابعة دورية للنتائج حتى تطمئن أن كل شيء يسير كما يجب.', '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>')]
     st_html = ''.join(f'''<li class="step" style="position: relative; display: flex; flex-direction: column; gap: 14px; padding: 6px 4px">
 <div style="display: flex; align-items: center; gap: 12px">
-<span class="dot" style="width: 64px; height: 64px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: {'#2B4944' if i < 3 else '#FFC800'}; color: {'#FFC800' if i < 3 else '#1A2B28'}; border: 8px solid var(--soft); box-sizing: content-box; position: relative; z-index: 1">{svg(p, 24, 'currentColor', 1.9)}</span>
+<span class="dot" style="width: 64px; height: 64px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: {'#2B4944' if i < 3 else '#FFC800'}; color: {'#FFC800' if i < 3 else '#2B4944'}; border: 8px solid var(--soft); box-sizing: content-box; position: relative; z-index: 1">{svg(p, 24, 'currentColor', 1.9)}</span>
 {'<span class="dline" aria-hidden="true" style="flex: 1; min-width: 20px"></span>' if i < 3 else ''}
 </div>
 <p style="margin: 6px 0 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; color: var(--acc); font-weight: 600; letter-spacing: 1px">الخطوة 0{i+1}</p>
@@ -542,7 +547,7 @@ def home():
 <svg class="spin-r" aria-hidden="true" style="position: absolute; inset: 0; width: 560px; height: 560px" viewBox="0 0 560 560"><circle cx="280" cy="280" r="220" fill="none" stroke="rgba(255,200,0,0.4)" stroke-width="1.5" stroke-dasharray="4 10"/><circle cx="280" cy="280" r="150" fill="none" style="stroke: rgba(var(--ln),0.1)"/></svg>
 <div aria-hidden="true" style="position: absolute; left: 160px; top: 160px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255,200,0,0.22), transparent 70%)"></div>
 <div style="position: absolute; left: 180px; top: 196px; width: 200px; text-align: center">
-<svg style="width: 86px; height: 54px" viewBox="0 0 233 146" aria-hidden="true">{MARK}</svg>
+<svg style="width: 86px; height: 54px" viewBox="{MARK_VB}" aria-hidden="true">{MARK}</svg>
 <p style="margin: 14px 0 0; font-size: 24px; font-weight: 700; color: var(--acc)">{{{{cur.title}}}}</p>
 </div>
 <sc-for list="{{{{nodes}}}}" as="n" hint-placeholder-count="7">
@@ -555,7 +560,7 @@ def home():
 <p style="margin: 0; color: var(--fg2); line-height: 1.9; font-size: 18px">{{{{cur.desc}}}}</p>
 <div style="display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap">
 <button type="button" onClick="{{{{prev}}}}" style="min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(var(--ln),0.3); background: transparent; color: var(--fg); font-family: inherit; font-size: 15px; cursor: pointer">السابق</button>
-<button type="button" onClick="{{{{next}}}}" style="min-height: 46px; padding: 0 22px; border-radius: 999px; border: 0; background: #FFC800; color: #1A2B28; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer">التالي</button>
+<button type="button" onClick="{{{{next}}}}" style="min-height: 46px; padding: 0 22px; border-radius: 999px; border: 0; background: #FFC800; color: #2B4944; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer">التالي</button>
 </div>
 </div>
 </div>
@@ -597,7 +602,7 @@ def about():
     vm_html = ''.join(f'''<div class="glass rv" style="background: var(--card); border: 1px solid rgba(var(--ln),0.12); border-radius: 32px; padding: 40px 36px; position: relative; overflow: hidden">
 <svg class="spin" aria-hidden="true" style="position: absolute; left: -120px; bottom: -140px; width: 320px; height: 320px; opacity: .14" viewBox="0 0 200 200"><g fill="none" stroke="#FFC800"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="66"/></g></svg>
 <div style="position: relative">
-<span style="width: 56px; height: 56px; border-radius: 18px; background: #FFC800; color: #1A2B28; display: inline-flex; align-items: center; justify-content: center; box-shadow: var(--tglow2)">{svg(p, 26, 'currentColor', 1.9)}</span>
+<span style="width: 56px; height: 56px; border-radius: 18px; background: #FFC800; color: #2B4944; display: inline-flex; align-items: center; justify-content: center; box-shadow: var(--tglow2)">{svg(p, 26, 'currentColor', 1.9)}</span>
 <h3 style="margin: 22px 0 12px; font-size: 30px">{t}</h3>
 <p style="margin: 0; color: var(--fg2); line-height: 2; font-size: 18px">{d}</p>
 </div></div>''' for t, d, p in vm)
@@ -669,7 +674,7 @@ def about():
 </div>
 <div style="position: relative">
 <ol class="vgrid">{vals_html}</ol>
-<div class="vcore" aria-hidden="true"><svg style="width: 70px; height: 44px" viewBox="0 0 233 146">{MARK}</svg></div>
+<div class="vcore" aria-hidden="true"><svg style="width: 70px; height: 44px" viewBox="{MARK_VB}">{MARK}</svg></div>
 </div>
 </div>
 </section>'''

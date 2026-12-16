@@ -28,7 +28,7 @@ textarea.in{resize:vertical;min-height:120px;line-height:1.8}
 .opt.m::before{border-radius:6px}
 .opt[aria-pressed="true"]{background:rgba(255,200,0,.14);border-color:#FFC800}
 .opt[aria-pressed="true"]::before{background:#FFC800;border-color:#FFC800;box-shadow:inset 0 0 0 3px var(--bg3)}
-.opt.m[aria-pressed="true"]::before{box-shadow:none;background:#FFC800 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A2B28' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.opt.m[aria-pressed="true"]::before{box-shadow:none;background:#FFC800 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B4944' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
 .opt.g{border-style:dashed}
 .subbox{grid-column:1/-1;border:1px dashed rgba(255,200,0,.5);border-radius:22px;padding:20px 22px;background:rgba(255,200,0,.05);display:flex;flex-direction:column;gap:12px}
 .subbox h4{margin:0;font-size:16px;display:flex;align-items:center;gap:10px}
@@ -43,8 +43,8 @@ textarea.in{resize:vertical;min-height:120px;line-height:1.8}
 .otp:focus{border-color:#FFC800}
 .tabs{display:inline-flex;gap:4px;background:var(--card);border:1px solid rgba(var(--ln),.14);border-radius:999px;padding:5px}
 .tab{font-family:inherit;font-size:16px;font-weight:600;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;background:transparent;color:var(--fg)}
-.tab[aria-selected="true"]{background:#FFC800;color:#1A2B28}
-.pbtn{width:100%;min-height:58px;font-family:inherit;font-size:17px;font-weight:700;border:0;border-radius:999px;background:#FFC800;color:#1A2B28;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.tab[aria-selected="true"]{background:#FFC800;color:#2B4944}
+.pbtn{width:100%;min-height:58px;font-family:inherit;font-size:17px;font-weight:700;border:0;border-radius:999px;background:#FFC800;color:#2B4944;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
 .sbtn{min-height:56px;padding:0 26px;font-family:inherit;font-size:16px;font-weight:600;border:1.5px solid rgba(var(--ln),.3);border-radius:999px;background:transparent;color:var(--fg);cursor:pointer}
 .side{background:#2B4944;color:#FFFFFF;border-radius:32px 32px 32px 96px;padding:34px 30px;box-sizing:border-box;position:relative;overflow:hidden;min-width:0}
 .side dt{color:#B9CCC7}.side dd{margin:0;font-weight:600;text-align:left}
@@ -174,7 +174,7 @@ def booking():
              + APIERR + '<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px"><button type="button" class="sbtn" onClick="{{back}}" style="flex: 1 1 140px">رجوع</button><button type="button" class="pbtn btn btn-y" onClick="{{pay}}" style="flex: 2 1 260px; width: auto">ادفع {{total}} ر.س' + svg(ARROW, 18, sw=2.2) + '</button></div>'
              '</div></sc-if>')
     step4 = ('<sc-if value="{{isStep4}}" hint-placeholder-val="{{ false }}"><div style="text-align: center">'
-             '<div class="pop" style="width: 88px; height: 88px; border-radius: 50%; background: #FFC800; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: var(--tglow2)">' + svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 42, '#1A2B28', 2.6) + '</div>'
+             '<div class="pop" style="width: 88px; height: 88px; border-radius: 50%; background: #FFC800; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: var(--tglow2)">' + svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 42, '#2B4944', 2.6) + '</div>'
              '<h2 style="margin: 0 0 10px; font-size: 32px">تم الدفع واستلام طلبك</h2>'
              '<p style="margin: 0 0 4px; color: var(--fg2); font-size: 17px">رقم الطلب <span class="ltr" style="unicode-bidi: isolate; font-weight: 600; color: var(--acc)">{{ref}}</span></p>'
              '<p style="margin: 0 0 28px; color: var(--fg3); font-size: 16px">أرسلنا الفاتورة إلى بريدك الإلكتروني وواتساب، وسيتواصل معك أحد مستشارينا لتأكيد الموعد.</p>'
@@ -183,7 +183,7 @@ def booking():
              '<p style="margin: 0; background: rgba(37,165,95,.16); border-radius: 18px 18px 4px 18px; padding: 14px 16px; line-height: 1.8; font-size: 15px">مرحبًا {{firstName}}، استلمنا طلبك رقم {{ref}} وتم دفع رسوم الجلسة الأولى بنجاح. سيتواصل معك أحد مستشارينا خلال [يوم عمل] لتأكيد الموعد. لمتابعة طلبك: [رابط تابع طلبك]</p>'
              '<p style="margin: 8px 0 0; display: inline-flex; align-items: center; gap: 8px; background: var(--bg3); border-radius: 12px; padding: 8px 12px; font-size: 13px">' + svg('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>', 16) + 'فاتورة-ARMC-[____].pdf</p></div>'
              '<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">'
-             '<a class="btn btn-y" href="Track.dc.html" style="min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 30px; border-radius: 999px; background: #FFC800; color: #1A2B28; text-decoration: none; font-weight: 700">تابع طلبك</a>'
+             '<a class="btn btn-y" href="Track.dc.html" style="min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 30px; border-radius: 999px; background: #FFC800; color: #2B4944; text-decoration: none; font-weight: 700">تابع طلبك</a>'
              '<a class="btn" href="Main.dc.html" style="min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 30px; border-radius: 999px; color: var(--fg); text-decoration: none; font-weight: 600; border: 1.5px solid rgba(var(--ln),.3)">العودة للرئيسية</a></div>'
              '</div></sc-if>')
     steps = ('<ol class="stepsbar" aria-label="خطوات الطلب" style="list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">'
@@ -229,7 +229,7 @@ def booking():
     bind(['first', 'last', 'phone', 'email', 'orgName', 'note', 'as', 'size', 'svc', 'method', 'pay'], errs, st.tried);
     if (st.payTried && !st.pay) { F.e_pay = 'اختر طريقة الدفع'; }
     const stepDefs = [['البيانات والخدمة', 'الخطوة 1'], ['التحقق', 'الخطوة 2'], ['الدفع', 'الخطوة 3'], ['التأكيد', 'الخطوة 4']];
-    const steps = stepDefs.map((d, i) => { const n = i + 1, cur = n === st.step, done = n < st.step; return { num: done ? '✓' : String(n), label: d[0], sub: d[1], bg: cur ? '#FFC800' : (done ? '#2B4944' : 'rgba(var(--ln),0.1)'), fg: cur ? '#1A2B28' : (done ? '#FFC800' : 'var(--fg3)'), cardBg: cur ? 'var(--card)' : 'transparent', cardBorder: cur ? '#FFC800' : 'rgba(var(--ln),0.14)' }; });
+    const steps = stepDefs.map((d, i) => { const n = i + 1, cur = n === st.step, done = n < st.step; return { num: done ? '✓' : String(n), label: d[0], sub: d[1], bg: cur ? '#FFC800' : (done ? '#2B4944' : 'rgba(var(--ln),0.1)'), fg: cur ? '#2B4944' : (done ? '#FFC800' : 'var(--fg3)'), cardBg: cur ? 'var(--card)' : 'transparent', cardBorder: cur ? '#FFC800' : 'rgba(var(--ln),0.14)' }; });
     const p = st.phone.trim();'''
     vals = '''...F, steps,
       L_as: one('as', ['فرد', 'منشأة']), isOrg: st.as === 'منشأة',
@@ -289,7 +289,7 @@ def careers():
             '<button type="button" class="pbtn btn btn-y" onClick="{{submit}}" style="margin-top: 26px">إرسال الطلب' + svg(ARROW, 18, sw=2.2) + '</button>'
             '</div></sc-if>')
     done = ('<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div style="text-align: center; padding: 30px 0">'
-            '<div class="pop" style="width: 88px; height: 88px; border-radius: 50%; background: #FFC800; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px">' + svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 42, '#1A2B28', 2.6) + '</div>'
+            '<div class="pop" style="width: 88px; height: 88px; border-radius: 50%; background: #FFC800; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px">' + svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 42, '#2B4944', 2.6) + '</div>'
             '<h2 style="margin: 0 0 10px; font-size: 30px">تم استلام طلبك</h2>'
             '<p style="margin: 0 auto 26px; color: var(--fg3); font-size: 17px; max-width: 460px; line-height: 1.9">شكرًا لاهتمامك بالانضمام إلى أفكار الريادة. وصل طلب {{doneKind}} إلى فريقنا، وسنتواصل معك إن كان ملفك مناسبًا.</p>'
             '<a class="btn" href="Main.dc.html" style="min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 30px; border-radius: 999px; color: var(--fg); text-decoration: none; font-weight: 600; border: 1.5px solid rgba(var(--ln),.3)">العودة للرئيسية</a>'
@@ -350,7 +350,7 @@ def contact():
             '<button type="button" class="pbtn btn btn-y" onClick="{{submit}}" style="margin-top: 26px">إرسال' + svg(ARROW, 18, sw=2.2) + '</button>'
             '</div></sc-if>')
     done = ('<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div style="text-align: center; padding: 30px 0">'
-            '<div class="pop" style="width: 88px; height: 88px; border-radius: 50%; background: #FFC800; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px">' + svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 42, '#1A2B28', 2.6) + '</div>'
+            '<div class="pop" style="width: 88px; height: 88px; border-radius: 50%; background: #FFC800; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px">' + svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 42, '#2B4944', 2.6) + '</div>'
             '<h2 style="margin: 0 0 10px; font-size: 30px">وصلتنا رسالتك</h2>'
             '<p style="margin: 0 auto 26px; color: var(--fg3); font-size: 17px; max-width: 440px; line-height: 1.9">شكرًا لتواصلك معنا. سيرد عليك فريقنا في أقرب وقت على رقم جوالك أو بريدك الإلكتروني.</p>'
             '<button type="button" class="sbtn" onClick="{{reset}}">إرسال رسالة أخرى</button></div></sc-if>')
