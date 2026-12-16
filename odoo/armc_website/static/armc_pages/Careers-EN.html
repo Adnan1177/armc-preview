@@ -188,7 +188,7 @@ textarea.in{resize:vertical;min-height:120px;line-height:1.8}
 .fileb{display:flex;align-items:center;gap:14px;border:1.5px dashed rgba(var(--ln),.32);border-radius:18px;padding:18px 20px;cursor:pointer;background:var(--bg3);transition:border-color .2s}
 .fileb:hover{border-color:#FFC800}
 .sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-.otp{width:66px;height:74px;text-align:center;font-size:30px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;border:2px solid rgba(var(--ln),.35);border-radius:16px;background:var(--bg3);color:var(--fg);outline:none}
+.otp{flex:1 1 0;min-width:0;max-width:66px;width:auto;height:auto;aspect-ratio:66/74;box-sizing:border-box;padding:0;margin:0;-webkit-appearance:none;appearance:none;text-align:center;font-size:30px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;border:2px solid rgba(var(--ln),.35);border-radius:16px;background:var(--bg3);color:var(--fg);outline:none}
 .otp{caret-color:#FFC800;transition:border-color .25s,box-shadow .25s,transform .25s cubic-bezier(.2,.7,.2,1),background .25s}
 .otp:focus{border-color:#FFC800;box-shadow:0 0 0 4px rgba(255,200,0,.18);transform:translateY(-2px)}
 .otp::selection{background:transparent}
@@ -206,7 +206,7 @@ textarea.in{resize:vertical;min-height:120px;line-height:1.8}
 .sbtn{min-height:56px;padding:0 26px;font-family:inherit;font-size:16px;font-weight:600;border:1.5px solid rgba(var(--ln),.3);border-radius:999px;background:transparent;color:var(--fg);cursor:pointer}
 .side{background:#2B4944;color:#FFFFFF;border-radius:32px 32px 32px 96px;padding:34px 30px;box-sizing:border-box;position:relative;overflow:hidden;min-width:0}
 .side dt{color:#B9CCC7}.side dd{margin:0;font-weight:600;text-align:right}
-@media (max-width: 640px){.fgrid{grid-template-columns:1fr}.fcard{padding:28px 20px;border-radius:26px}.otp{width:56px;height:64px}}
+@media (max-width: 640px){.fgrid{grid-template-columns:1fr}.fcard{padding:28px 20px;border-radius:26px}.otp{max-width:60px;font-size:26px;border-radius:14px}}
 </style>
 <!--ARMC_API--><script src="/armc_website/static/src/js/dc-lite.js"></script>
 <script>
