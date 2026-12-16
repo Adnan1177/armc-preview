@@ -9,6 +9,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;family=IBM+Plex+Sans:wght@300;400;500;600&amp;display=swap">
 <style>
+.wlogo{display:inline-block;vertical-align:-.04em;margin:0 .08em;line-height:0}
+.wlogo svg{height:1.4em;width:auto;overflow:visible;display:block}
+.wl-mk{filter:drop-shadow(0 0 0 rgba(255,200,0,0));animation:wlglow 3.6s ease-in-out 1.6s infinite}
+.wl-m1,.wl-m2,.wl-l{transform-box:fill-box;transform-origin:center}
+.wlogo .wl-m1{animation:wlm1 1.1s cubic-bezier(.2,.85,.25,1) .15s both paused}
+.wlogo .wl-m2{animation:wlm2 1.1s cubic-bezier(.2,.85,.25,1) .15s both paused}
+.wlogo .wl-l{animation:wll .7s cubic-bezier(.2,.8,.2,1) calc(.55s + var(--i) * .09s) both paused}
+.wlogo.in .wl-m1,.wlogo.in .wl-m2,.wlogo.in .wl-l{animation-play-state:running}
+.wl-sh{mix-blend-mode:overlay;pointer-events:none}
+.th.light .wl-sh{opacity:.5}
+@keyframes wlm1{0%{transform:translate(34%,-34%) rotate(-14deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes wlm2{0%{transform:translate(-34%,34%) rotate(-14deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes wll{0%{transform:translateY(28%);opacity:0;filter:blur(3px)}100%{transform:none;opacity:1;filter:none}}
+@keyframes wlglow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,200,0,0))}50%{filter:drop-shadow(0 0 10px rgba(255,200,0,.55))}}
+.wlogo.done .wl-m1,.wlogo.done .wl-m2,.wlogo.done .wl-l{animation:none}
+@media (prefers-reduced-motion: reduce){.wlogo .wl-m1,.wlogo .wl-m2,.wlogo .wl-l,.wl-mk{animation:none !important}.wl-sh{display:none}}
+
 body{margin:0;background:#F7F2EB}
 .th{--bg:#2B4944;--bg3:#33554F;--fg:#F7F2EB;--fg2:#D3E0DC;--fg3:#B9CCC7;--acc:#FFC800;--acc2:#FFC800;--ln:255,255,255;--logo:#F7F2EB;--wa:#7FD9A6;--tglow:0 0 40px rgba(255,200,0,0.45);--tglow2:0 0 30px rgba(255,200,0,0.4);--card:rgba(var(--ln),0.05);--soft:rgba(var(--ln),0.04);--shadow:0 30px 80px -30px rgba(0,0,0,0.6);--tex:.5;--glow:1}
 .th.light{--bg:#F7F2EB;--bg3:#FFFFFF;--fg:#1F2D2A;--fg2:#3E524E;--fg3:#4A5E5A;--acc:#A84F00;--acc2:#2B4944;--ln:43,73,68;--logo:#2B4944;--wa:#1E7A47;--tglow:none;--tglow2:none;--card:#FFFFFF;--soft:#EFE8DC;--shadow:0 30px 70px -36px rgba(43,73,68,0.45);--tex:0;--glow:.55}

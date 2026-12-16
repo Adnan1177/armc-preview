@@ -52,7 +52,40 @@ def logo(w=112, fill='#F7F2EB', var=False):
     word = ''.join(f'<path d="{d}" {f}/>' for d in LOGO_WORD_D)
     return f'<svg width="{w}" height="{h}" viewBox="{LOGO_VB}" role="img" aria-label="أفكار الريادة">{mark}{word}</svg>'
 
+
+def title_logo(uid):
+    """The official logo inline in a heading (e.g. «لماذا تختار ARMC؟»), with an entrance and a light sweep.
+    The two halves of the mark (the company and its client, per the brand story) slide in and meet."""
+    m1, m2 = LOGO_MARK_D
+    word = ''.join(f'<path class="wl-l" style="--i:{i}" d="{d}"/>' for i, d in enumerate(LOGO_WORD_D))
+    shine = ''.join(f'<path d="{d}"/>' for d in LOGO_WORD_D + LOGO_MARK_D)
+    return (f'<span class="wlogo" data-k="{uid}" dir="ltr" role="img" aria-label="ARMC"><svg viewBox="{LOGO_VB}" aria-hidden="true">'
+            f'<defs><linearGradient id="wlsh-{uid}" gradientUnits="userSpaceOnUse" x1="-140" y1="0" x2="0" y2="0">'
+            f'<stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>'
+            f'<animateTransform attributeName="gradientTransform" type="translate" values="0 0;640 0;640 0" keyTimes="0;.55;1" dur="4.2s" begin="1.4s" repeatCount="indefinite"/>'
+            f'</linearGradient></defs>'
+            f'<g class="wl-mk"><path class="wl-m1" d="{m1}" fill="#FFC800"/><path class="wl-m2" d="{m2}" fill="#FFC800"/></g>'
+            f'<g class="wl-w" style="fill: var(--logo)">{word}</g>'
+            f'<g class="wl-sh" fill="url(#wlsh-{uid})">{shine}</g></svg></span>')
+
 HEAD_CSS = r'''
+.wlogo{display:inline-block;vertical-align:-.04em;margin:0 .08em;line-height:0}
+.wlogo svg{height:1.4em;width:auto;overflow:visible;display:block}
+.wl-mk{filter:drop-shadow(0 0 0 rgba(255,200,0,0));animation:wlglow 3.6s ease-in-out 1.6s infinite}
+.wl-m1,.wl-m2,.wl-l{transform-box:fill-box;transform-origin:center}
+.wlogo .wl-m1{animation:wlm1 1.1s cubic-bezier(.2,.85,.25,1) .15s both paused}
+.wlogo .wl-m2{animation:wlm2 1.1s cubic-bezier(.2,.85,.25,1) .15s both paused}
+.wlogo .wl-l{animation:wll .7s cubic-bezier(.2,.8,.2,1) calc(.55s + var(--i) * .09s) both paused}
+.wlogo.in .wl-m1,.wlogo.in .wl-m2,.wlogo.in .wl-l{animation-play-state:running}
+.wl-sh{mix-blend-mode:overlay;pointer-events:none}
+.th.light .wl-sh{opacity:.5}
+@keyframes wlm1{0%{transform:translate(34%,-34%) rotate(-14deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes wlm2{0%{transform:translate(-34%,34%) rotate(-14deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes wll{0%{transform:translateY(28%);opacity:0;filter:blur(3px)}100%{transform:none;opacity:1;filter:none}}
+@keyframes wlglow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,200,0,0))}50%{filter:drop-shadow(0 0 10px rgba(255,200,0,.55))}}
+.wlogo.done .wl-m1,.wlogo.done .wl-m2,.wlogo.done .wl-l{animation:none}
+@media (prefers-reduced-motion: reduce){.wlogo .wl-m1,.wlogo .wl-m2,.wlogo .wl-l,.wl-mk{animation:none !important}.wl-sh{display:none}}
+
 body{margin:0;background:#F7F2EB}
 .th{--bg:#2B4944;--bg3:#33554F;--fg:#F7F2EB;--fg2:#D3E0DC;--fg3:#B9CCC7;--acc:#FFC800;--acc2:#FFC800;--ln:255,255,255;--logo:#F7F2EB;--wa:#7FD9A6;--tglow:0 0 40px rgba(255,200,0,0.45);--tglow2:0 0 30px rgba(255,200,0,0.4);--card:rgba(var(--ln),0.05);--soft:rgba(var(--ln),0.04);--shadow:0 30px 80px -30px rgba(0,0,0,0.6);--tex:.5;--glow:1}
 .th.light{--bg:#F7F2EB;--bg3:#FFFFFF;--fg:#1F2D2A;--fg2:#3E524E;--fg3:#4A5E5A;--acc:#A84F00;--acc2:#2B4944;--ln:43,73,68;--logo:#2B4944;--wa:#1E7A47;--tglow:none;--tglow2:none;--card:#FFFFFF;--soft:#EFE8DC;--shadow:0 30px 70px -36px rgba(43,73,68,0.45);--tex:0;--glow:.55}
@@ -504,7 +537,7 @@ def home():
 <h3 style="margin: 0; font-size: 22px">{t}</h3><p style="margin: 0; color: var(--fg3); line-height: 1.85; font-size: 16px">{d}</p></div>''' for i, (t, d, p) in enumerate(why_items))
     why = f'''<section class="mwhy" style="display: none; position: relative; padding: 0 24px 120px">
 <div style="max-width: 1240px; margin: 0 auto">
-{section_head('02', 'لماذا نحن', 'لماذا تختار <span style="color: var(--acc)" dir="ltr">ARMC</span>؟', 'لأن القرار الإداري له أثر قانوني، والالتزام القانوني له أثر مالي — ونحن نرى الصورة كاملة.')}
+{section_head('02', 'لماذا نحن', 'لماذا تختار ' + title_logo('m') + '؟', 'لأن القرار الإداري له أثر قانوني، والالتزام القانوني له أثر مالي — ونحن نرى الصورة كاملة.')}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">{why_cards}</div>
 </div>
 </section>'''
@@ -539,7 +572,7 @@ def home():
     loop = f"""<section id="loop" class="dwhy" style="position: relative; padding: 0 24px 120px; scroll-margin-top: 90px">
 <div style="max-width: 1240px; margin: 0 auto">
 <div class="rv" style="text-align: center; margin-bottom: 52px">
-<h2 style="margin: 0; font-size: 50px; line-height: 1.25">لماذا تختار <span style="color: var(--acc)" dir="ltr">ARMC</span>؟</h2>
+<h2 style="margin: 0; font-size: 50px; line-height: 1.25">لماذا تختار {title_logo('d')}؟</h2>
 <p style="margin: 16px auto 0; max-width: 640px; color: var(--fg3); line-height: 1.8; font-size: 17px">لأن القرار الإداري له أثر قانوني، والالتزام القانوني له أثر مالي — ونحن نرى الصورة كاملة.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: center">

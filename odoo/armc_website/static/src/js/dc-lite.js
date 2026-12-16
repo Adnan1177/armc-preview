@@ -83,6 +83,16 @@
   function fieldKey(el, i) {
     return el.tagName + '|' + (el.id || el.getAttribute('aria-label') || el.getAttribute('placeholder') || el.name || i);
   }
+  // Elements with class .wlogo play their entrance once they scroll into view (only the first time).
+  const played = new Set();
+  const seen = ('IntersectionObserver' in window) ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); played.add(e.target.dataset.k); seen.unobserve(e.target); }
+  }), { threshold: 0.5 }) : null;
+  function watch() {
+    root.querySelectorAll('.wlogo').forEach((el) => {
+      if (played.has(el.dataset.k) || !seen) el.classList.add('in', 'done'); else seen.observe(el);
+    });
+  }
   function render() {
     const saved = {};
     root.querySelectorAll('input,select,textarea').forEach((el, i) => {
@@ -99,6 +109,7 @@
       const k = fieldKey(el, i);
       if (k in saved && el.type !== 'file') { if (el.type === 'checkbox') el.checked = saved[k]; else el.value = saved[k]; }
     });
+    watch();
   }
 
   // A field's change event re-renders the page between pressing and releasing a button, so the
