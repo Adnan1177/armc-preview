@@ -40,7 +40,16 @@ textarea.in{resize:vertical;min-height:120px;line-height:1.8}
 .fileb:hover{border-color:#FFC800}
 .sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .otp{width:66px;height:74px;text-align:center;font-size:30px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;border:2px solid rgba(var(--ln),.35);border-radius:16px;background:var(--bg3);color:var(--fg);outline:none}
-.otp:focus{border-color:#FFC800}
+.otp{caret-color:#FFC800;transition:border-color .25s,box-shadow .25s,transform .25s cubic-bezier(.2,.7,.2,1),background .25s}
+.otp:focus{border-color:#FFC800;box-shadow:0 0 0 4px rgba(255,200,0,.18);transform:translateY(-2px)}
+.otp::selection{background:transparent}
+.otp.filled{border-color:rgba(255,200,0,.75);background:rgba(255,200,0,.08)}
+.otp.pop{animation:otppop .32s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes otppop{0%{transform:scale(.86)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+[role=group].done .otp{animation:otpdone .5s ease both}
+[role=group].done .otp:nth-child(2){animation-delay:.06s}[role=group].done .otp:nth-child(3){animation-delay:.12s}[role=group].done .otp:nth-child(4){animation-delay:.18s}
+@keyframes otpdone{0%{box-shadow:0 0 0 0 rgba(255,200,0,.45)}50%{box-shadow:0 0 0 6px rgba(255,200,0,.22);transform:translateY(-3px)}100%{box-shadow:0 0 0 0 rgba(255,200,0,0);transform:none}}
+@media (prefers-reduced-motion: reduce){.otp,.otp.pop,[role=group].done .otp{animation:none !important;transition:none !important;transform:none !important}}
 .tabs{display:inline-flex;gap:4px;background:var(--card);border:1px solid rgba(var(--ln),.14);border-radius:999px;padding:5px}
 .tab{font-family:inherit;font-size:16px;font-weight:600;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;background:transparent;color:var(--fg)}
 .tab[aria-selected="true"]{background:#FFC800;color:#2B4944}
@@ -151,7 +160,7 @@ def booking():
              '<sc-if value="{{showErrNote}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 22px 0 0; color: #E07B1F; font-weight: 600">يرجى استكمال الحقول المطلوبة المعلّمة أعلاه.</p></sc-if>' + APIERR +
              '<button type="button" class="pbtn btn btn-y" onClick="{{next}}" style="margin-top: 26px">{{nextLabel}}' + svg(ARROW, 18, sw=2.2) + '</button>'
              '</div></sc-if>')
-    otp = ''.join(f'<input class="otp" aria-label="الرقم {i+1}" inputmode="numeric" maxlength="1">' for i in range(4))
+    otp = ''.join(f'<input class="otp" aria-label="الرقم {i+1}" inputmode="numeric" pattern="[0-9]*" autocomplete="{"one-time-code" if i == 0 else "off"}"{" autofocus" if i == 0 else ""}>' for i in range(4))
     step2 = ('<sc-if value="{{isStep2}}" hint-placeholder-val="{{ false }}"><div class="up" style="max-width: 560px">'
              '<div class="pop" style="width: 72px; height: 72px; border-radius: 22px; background: rgba(255,200,0,.14); color: var(--acc); display: flex; align-items: center; justify-content: center; margin-bottom: 18px">' + svg('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/><path d="M9.5 9.5l1.8 1.8 3.2-3.3"/>', 34, 'currentColor', 1.9) + '</div>'
              '<h2 style="margin: 0 0 6px; font-size: 30px">تحقق من رقم جوالك</h2>'

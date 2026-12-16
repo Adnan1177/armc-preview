@@ -189,7 +189,16 @@ textarea.in{resize:vertical;min-height:120px;line-height:1.8}
 .fileb:hover{border-color:#FFC800}
 .sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .otp{width:66px;height:74px;text-align:center;font-size:30px;font-family:'IBM Plex Sans',sans-serif;font-weight:600;border:2px solid rgba(var(--ln),.35);border-radius:16px;background:var(--bg3);color:var(--fg);outline:none}
-.otp:focus{border-color:#FFC800}
+.otp{caret-color:#FFC800;transition:border-color .25s,box-shadow .25s,transform .25s cubic-bezier(.2,.7,.2,1),background .25s}
+.otp:focus{border-color:#FFC800;box-shadow:0 0 0 4px rgba(255,200,0,.18);transform:translateY(-2px)}
+.otp::selection{background:transparent}
+.otp.filled{border-color:rgba(255,200,0,.75);background:rgba(255,200,0,.08)}
+.otp.pop{animation:otppop .32s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes otppop{0%{transform:scale(.86)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+[role=group].done .otp{animation:otpdone .5s ease both}
+[role=group].done .otp:nth-child(2){animation-delay:.06s}[role=group].done .otp:nth-child(3){animation-delay:.12s}[role=group].done .otp:nth-child(4){animation-delay:.18s}
+@keyframes otpdone{0%{box-shadow:0 0 0 0 rgba(255,200,0,.45)}50%{box-shadow:0 0 0 6px rgba(255,200,0,.22);transform:translateY(-3px)}100%{box-shadow:0 0 0 0 rgba(255,200,0,0);transform:none}}
+@media (prefers-reduced-motion: reduce){.otp,.otp.pop,[role=group].done .otp{animation:none !important;transition:none !important;transform:none !important}}
 .tabs{display:inline-flex;gap:4px;background:var(--card);border:1px solid rgba(var(--ln),.14);border-radius:999px;padding:5px}
 .tab{font-family:inherit;font-size:16px;font-weight:600;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;background:transparent;color:var(--fg)}
 .tab[aria-selected="true"]{background:#FFC800;color:#2B4944}
@@ -215,6 +224,20 @@ class Component extends DCLogic {
     const api = (path, params) => fetch(path, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', method: 'call', params: params || {} }) }).then((r) => r.json()).then((d) => { if (d.error) throw new Error((d.error.data && d.error.data.message) || d.error.message || 'error'); return d.result; });
     const NETERR = 'تعذّر الاتصال، حاول مرة أخرى.';
     const otpCode = () => Array.from(document.querySelectorAll('input.otp')).map((i) => i.value.trim()).join('');
+    if (!window.__armcOtp) { window.__armcOtp = true;
+      const boxes = (el) => Array.from(el.closest('[role=group]').querySelectorAll('input.otp'));
+      const mark = (i) => { i.classList.toggle('filled', !!i.value); if (i.value) { i.classList.remove('pop'); void i.offsetWidth; i.classList.add('pop'); } };
+      const spread = (el, digits) => { const all = boxes(el); let k = all.indexOf(el); for (const d of digits) { if (k >= all.length) break; all[k].value = d; mark(all[k]); k++; } const next = all[Math.min(k, all.length - 1)]; next.focus(); next.select(); if (all.every((b) => b.value)) { const g = el.closest('[role=group]'); g.classList.remove('done'); void g.offsetWidth; g.classList.add('done'); } };
+      document.addEventListener('input', (e) => { const i = e.target; if (!i.classList || !i.classList.contains('otp')) return; const d = (i.value || '').replace(/[^0-9]/g, ''); i.value = ''; if (!d) { mark(i); return; } spread(i, d.slice(0, 4)); });
+      document.addEventListener('keydown', (e) => { const i = e.target; if (!i.classList || !i.classList.contains('otp')) return; const all = boxes(i), k = all.indexOf(i);
+        if (e.key === 'Backspace' && !i.value && k > 0) { e.preventDefault(); all[k - 1].value = ''; mark(all[k - 1]); all[k - 1].focus(); }
+        else if (e.key === 'ArrowLeft' && k > 0) { e.preventDefault(); all[k - 1].focus(); all[k - 1].select(); }
+        else if (e.key === 'ArrowRight' && k < all.length - 1) { e.preventDefault(); all[k + 1].focus(); all[k + 1].select(); }
+        else if (/^[0-9]$/.test(e.key) && i.value) { e.preventDefault(); spread(i, e.key); } });
+      document.addEventListener('paste', (e) => { const i = e.target; if (!i.classList || !i.classList.contains('otp')) return; e.preventDefault(); const d = ((e.clipboardData || window.clipboardData).getData('text') || '').replace(/[^0-9]/g, ''); if (d) { const all = boxes(i); spread(all[0], d.slice(0, 4)); } });
+      new MutationObserver(() => { const f = document.querySelector('input.otp'); if (f && !f.dataset.seen) { document.querySelectorAll('input.otp').forEach((b) => { b.dataset.seen = '1'; }); setTimeout(() => f.focus(), 120); } }).observe(document.body || document.documentElement, { childList: true, subtree: true });
+      document.addEventListener('focusin', (e) => { const i = e.target; if (i.classList && i.classList.contains('otp')) setTimeout(() => i.select(), 0); });
+    }
     const PH = /^05\d{8}$/, EM = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const REQ = 'هذا الحقل مطلوب';
     const one = (k, opts) => opts.map((o) => ({ label: o, cls: '', pressed: st[k] === o ? 'true' : 'false', pick: () => this.setState({ [k]: o }) }));

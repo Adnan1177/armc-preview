@@ -49,7 +49,7 @@ def demo_chips(k, label):
 
 
 def track():
-    otp = ''.join(f'<input class="otp" aria-label="الرقم {i+1}" inputmode="numeric" maxlength="1">' for i in range(4))
+    otp = ''.join(f'<input class="otp" aria-label="الرقم {i+1}" inputmode="numeric" pattern="[0-9]*" autocomplete="{"one-time-code" if i == 0 else "off"}"{" autofocus" if i == 0 else ""}>' for i in range(4))
     login = ('<sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}"><div class="fcard up" style="max-width: 560px; margin: 0 auto">'
              '<div style="width: 64px; height: 64px; border-radius: 20px; background: rgba(255,200,0,.14); color: var(--acc); display: flex; align-items: center; justify-content: center; margin-bottom: 18px">' + svg('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/>', 30, 'currentColor', 1.9) + '</div>'
              '<h2 style="margin: 0 0 6px; font-size: 30px">الدخول برقم الجوال</h2><p style="margin: 0 0 24px; color: var(--fg3); line-height: 1.8">أدخل رقم الجوال الذي سجّلت به طلبك، وسنرسل لك رمز تحقق على واتساب.</p>'
