@@ -90,7 +90,7 @@
   }), { threshold: 0.5 }) : null;
   function watch() {
     root.querySelectorAll('.wlogo').forEach((el) => {
-      if (played.has(el.dataset.k) || !seen) el.classList.add('in', 'done'); else seen.observe(el);
+      if (played.has(el.dataset.k) || !seen) el.classList.add('in', 'done'); else { el.classList.add('armed'); seen.observe(el); }
     });
   }
   function render() {

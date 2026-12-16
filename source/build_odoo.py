@@ -56,6 +56,9 @@ def tokenise_reviews(s):
     return s[:sec_a] + sec + s[sec_b:]
 
 
+DC_VER = __import__('hashlib').md5((SRC / 'dc-lite.js').read_bytes()).hexdigest()[:8]
+
+
 def main(module_dir):
     out = pathlib.Path(module_dir) / 'static' / 'armc_pages'
     js = pathlib.Path(module_dir) / 'static' / 'src' / 'js'
@@ -68,7 +71,7 @@ def main(module_dir):
     for name in PAGES + [p + '-EN' for p in PAGES]:
         s = (tmp / f'{name}.html').read_text(encoding='utf-8')
         s = link_tokens(s)
-        s = re.sub(r'<script src="dc-lite\.js"', '<!--ARMC_API--><script src="/armc_website/static/src/js/dc-lite.js"', s, count=1)
+        s = re.sub(r'<script src="dc-lite\.js"', f'<!--ARMC_API--><script src="/armc_website/static/src/js/dc-lite.js?v={DC_VER}"', s, count=1)
         s = tokenise_reviews(s)
         (out / f'{name}.html').write_text(s, encoding='utf-8')
     shutil.copy(SRC / 'dc-lite.js', js / 'dc-lite.js')
