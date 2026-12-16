@@ -7,6 +7,13 @@ _logger = logging.getLogger(__name__)
 
 PARAM = 'armc_website.'
 
+# Arabic-Indic (٠-٩) and Persian (۰-۹) digits -> 0-9, so «٠٥٥» and «055» are the same number.
+DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
+
+
+def ascii_digits(value):
+    return (value or '').translate(DIGITS)
+
 # Exceptions shown in «تابع طلبك» (key -> Arabic title). Messages are the client's approved texts.
 EXCEPTIONS = {
     'unpaid': 'لم يكتمل الدفع',
@@ -45,7 +52,7 @@ class ArmcTools(models.AbstractModel):
     @api.model
     def normalize_phone(self, raw):
         """Return (local, e164) for a Saudi mobile, e.g. ('0551234567', '+966551234567'), or (False, False)."""
-        digits = re.sub(r'\D', '', raw or '')
+        digits = re.sub(r'[^0-9]', '', ascii_digits(raw))
         if digits.startswith('00966'):
             digits = digits[5:]
         elif digits.startswith('966'):

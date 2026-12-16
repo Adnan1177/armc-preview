@@ -5,6 +5,8 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 
+from .armc_tools import ascii_digits
+
 _logger = logging.getLogger(__name__)
 
 TTL_MINUTES = 5
@@ -66,7 +68,7 @@ class ArmcOtp(models.Model):
         """Validate a code. Returns (ok, error_message)."""
         tools = self.env['armc.tools']
         _local, e164 = tools.normalize_phone(raw_phone)
-        code = (code or '').strip()
+        code = ascii_digits(code).strip()
         if not e164 or not code:
             return False, 'رمز التحقق غير صحيح.'
         otp = self.sudo().search([('phone', '=', e164), ('purpose', '=', purpose), ('used', '=', False)], limit=1)
