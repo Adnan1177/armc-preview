@@ -191,7 +191,7 @@ def track():
     const p = st.phone.trim();
     const noAct = !!ex;'''
     vals = '''isLogin: st.screen === 'login', isOtp: st.screen === 'otp', isDash: st.screen === 'dash',
-      v_phone: st.phone, on_phone: (e) => this.setState({ phone: e.target.value }), e_phone: pErr, b_phone: pErr ? '#E07B1F' : 'rgba(var(--ln),0.22)',
+      v_phone: st.phone, on_phone: (e) => this.setState({ phone: toEn(e.target.value).trim() }), e_phone: pErr, b_phone: pErr ? '#E07B1F' : 'rgba(var(--ln),0.22)',
       maskedPhone: p.length >= 4 ? p.slice(0, 2) + '•• ••• •' + p.slice(-2) : '05•• ••• •••',
       notLive: !LIVE, apiErr: st.apiErr,
       oRef: O.ref || '#ARMC-[____]', oName: O.name || '[الاسم]', oSvc: O.svc || '[الخدمة المطلوبة]', oAdvisor: O.advisor || '[اسم المستشار]', oDate: O.date || '[التاريخ]',

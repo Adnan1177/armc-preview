@@ -227,14 +227,15 @@ class Component extends DCLogic {
     const LIVE = !!window.ARMC_API;
     const api = (path, params) => fetch(path, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', method: 'call', params: params || {} }) }).then((r) => r.json()).then((d) => { if (d.error) throw new Error((d.error.data && d.error.data.message) || d.error.message || 'error'); return d.result; });
     const NETERR = 'Connection failed. Please try again.';
-    const otpCode = () => Array.from(document.querySelectorAll('input.otp')).map((i) => i.value.trim()).join('').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 1632));
+    const otpCode = () => toEn( Array.from(document.querySelectorAll('input.otp')).map((i) => i.value.trim()).join(''));
+    const toEn = (v) => String(v || '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 1632)).replace(/[۰-۹]/g, (c) => String(c.charCodeAt(0) - 1776));
     if (!window.__armcOtp) { window.__armcOtp = true;
-      const toEn = (v) => String(v || '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 1632)).replace(/[۰-۹]/g, (c) => String(c.charCodeAt(0) - 1776));
       const boxes = (el) => Array.from(el.closest('[role=group]').querySelectorAll('input.otp'));
       const mark = (i) => { i.classList.toggle('filled', !!i.value); if (i.value) { i.classList.remove('pop'); void i.offsetWidth; i.classList.add('pop'); } };
       const spread = (el, digits) => { const all = boxes(el); let k = all.indexOf(el); for (const d of digits) { if (k >= all.length) break; all[k].value = d; mark(all[k]); k++; } const next = all[Math.min(k, all.length - 1)]; next.focus(); next.select(); if (all.every((b) => b.value)) { const g = el.closest('[role=group]'); g.classList.remove('done'); void g.offsetWidth; g.classList.add('done'); } };
       document.addEventListener('input', (e) => { const i = e.target; if (!i.classList || !i.classList.contains('otp')) return; const d = toEn(i.value).replace(/[^0-9]/g, ''); i.value = ''; if (!d) { mark(i); return; } spread(i, d.slice(0, 4)); });
-      document.addEventListener('input', (e) => { const i = e.target; if (!i || i.tagName !== 'INPUT' || i.classList.contains('otp') || !(i.type === 'tel' || i.inputMode === 'numeric')) return; const v = toEn(i.value); if (v !== i.value) { const pos = i.selectionStart; i.value = v; try { i.setSelectionRange(pos, pos); } catch (x) {} } }, true);
+      document.addEventListener('change', (e) => { const i = e.target; if (i && i.dataset && i.tagName === 'INPUT') i.dataset.cv = i.value; }, true);
+      document.addEventListener('focusout', (e) => { const i = e.target; if (!i || i.tagName !== 'INPUT' || i.classList.contains('otp') || !(i.type === 'tel' || i.inputMode === 'numeric')) return; if ((i.dataset.cv || '') !== i.value) i.dispatchEvent(new Event('change', { bubbles: true })); }, true);
       document.addEventListener('keydown', (e) => { const i = e.target; if (!i.classList || !i.classList.contains('otp')) return; const all = boxes(i), k = all.indexOf(i);
         if (e.key === 'Backspace' && !i.value && k > 0) { e.preventDefault(); all[k - 1].value = ''; mark(all[k - 1]); all[k - 1].focus(); }
         else if (e.key === 'ArrowLeft' && k > 0) { e.preventDefault(); all[k - 1].focus(); all[k - 1].select(); }
@@ -251,7 +252,7 @@ class Component extends DCLogic {
     const fileOn = (k, re, msg) => (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const ok = re.test(f.name) && f.size <= 5 * 1024 * 1024; window.__armcFiles = window.__armcFiles || {}; window.__armcFiles[k] = ok ? f : null; this.setState({ [k]: ok ? f.name : '', [k + 'Bad']: ok ? '' : msg }); };
     const post = (path, fields, files) => { const fd = new FormData(); Object.keys(fields).forEach((k) => fd.append(k, Array.isArray(fields[k]) ? JSON.stringify(fields[k]) : (fields[k] == null ? '' : fields[k]))); (files || []).forEach((k) => { const fl = (window.__armcFiles || {})[k]; if (fl) fd.append(k, fl, fl.name); }); fd.append('csrf_token', window.ARMC_API.csrf); return fetch(path, { method: 'POST', credentials: 'same-origin', body: fd }).then((r) => r.json()); };
     const F = {};
-    const bind = (keys, errs, show) => keys.forEach((k) => { const e = show ? (errs[k] || '') : ''; F['v_' + k] = st[k]; F['on_' + k] = (ev) => this.setState({ [k]: ev.target.value }); F['e_' + k] = e; F['b_' + k] = e ? '#E07B1F' : 'rgba(var(--ln),0.22)'; });
+    const bind = (keys, errs, show) => keys.forEach((k) => { const e = show ? (errs[k] || '') : ''; F['v_' + k] = st[k]; F['on_' + k] = (ev) => this.setState({ [k]: k === 'phone' ? toEn(ev.target.value).trim() : ev.target.value }); F['e_' + k] = e; F['b_' + k] = e ? '#E07B1F' : 'rgba(var(--ln),0.22)'; });
     const SV = ["Management Consulting", "Legal Services", "Financial & Tax Services", "I need guidance choosing the right service"];
     const G = "I need guidance choosing the right service";
     const SUBM = ["Strategy & business development", "Business setup & organization", "Organizational structures, policies & procedures", "Operations & process improvement", "Risk management & business continuity", "Performance & KPIs", "I need guidance choosing the right service"];

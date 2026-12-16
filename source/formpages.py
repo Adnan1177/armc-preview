@@ -113,7 +113,7 @@ JS_HELPERS = r'''const st = this.state;
     const fileOn = (k, re, msg) => (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const ok = re.test(f.name) && f.size <= 5 * 1024 * 1024; window.__armcFiles = window.__armcFiles || {}; window.__armcFiles[k] = ok ? f : null; this.setState({ [k]: ok ? f.name : '', [k + 'Bad']: ok ? '' : msg }); };
     const post = (path, fields, files) => { const fd = new FormData(); Object.keys(fields).forEach((k) => fd.append(k, Array.isArray(fields[k]) ? JSON.stringify(fields[k]) : (fields[k] == null ? '' : fields[k]))); (files || []).forEach((k) => { const fl = (window.__armcFiles || {})[k]; if (fl) fd.append(k, fl, fl.name); }); fd.append('csrf_token', window.ARMC_API.csrf); return fetch(path, { method: 'POST', credentials: 'same-origin', body: fd }).then((r) => r.json()); };
     const F = {};
-    const bind = (keys, errs, show) => keys.forEach((k) => { const e = show ? (errs[k] || '') : ''; F['v_' + k] = st[k]; F['on_' + k] = (ev) => this.setState({ [k]: ev.target.value }); F['e_' + k] = e; F['b_' + k] = e ? '#E07B1F' : 'rgba(var(--ln),0.22)'; });'''
+    const bind = (keys, errs, show) => keys.forEach((k) => { const e = show ? (errs[k] || '') : ''; F['v_' + k] = st[k]; F['on_' + k] = (ev) => this.setState({ [k]: k === 'phone' ? toEn(ev.target.value).trim() : ev.target.value }); F['e_' + k] = e; F['b_' + k] = e ? '#E07B1F' : 'rgba(var(--ln),0.22)'; });'''
 
 
 def small_hero(kicker, h1, lead, extra=''):
