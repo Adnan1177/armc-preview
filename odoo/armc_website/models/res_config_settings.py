@@ -21,3 +21,10 @@ class ResConfigSettings(models.TransientModel):
     armc_otp_debug = fields.Boolean(
         'وضع التجربة لرمز التحقق', config_parameter='armc_website.otp_debug',
         help='للنسخة التجريبية فقط: يُكتب الرمز في سجل الخادم بدل إرساله. لا تفعّله في الإنتاج.')
+
+    # Home page sections (switch a section off to hide it from the home page)
+    armc_home_hide_services = fields.Boolean('إخفاء قسم «خدماتنا»', config_parameter='armc_website.home_hide_services')
+    armc_home_hide_why = fields.Boolean('إخفاء قسم «لماذا تختار ARMC»', config_parameter='armc_website.home_hide_why')
+    armc_home_hide_journey = fields.Boolean('إخفاء قسم «رحلتك معنا»', config_parameter='armc_website.home_hide_journey')
+    armc_home_hide_reviews = fields.Boolean('إخفاء قسم «آراء العملاء»', config_parameter='armc_website.home_hide_reviews')
+    armc_home_hide_cta = fields.Boolean('إخفاء قسم الدعوة لطلب الاستشارة', config_parameter='armc_website.home_hide_cta')

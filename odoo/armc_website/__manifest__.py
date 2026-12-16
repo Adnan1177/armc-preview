@@ -1,7 +1,7 @@
 {
     'name': 'ARMC Website',
-    'summary': 'موقع أفكار الريادة للاستشارات: الصفحات، وطلب الاستشارة والدفع، وتابع طلبك، والتقييمات، ولوحة الإدارة',
-    'version': '19.0.1.0.0',
+    'summary': 'موقع أفكار الريادة للاستشارات: الصفحات، وطلب الاستشارة والدفع، وتابع طلبك، والتقييمات، وإدارة كل شيء من أودو',
+    'version': '19.0.1.1.0',
     'category': 'Website',
     'author': 'Adnan Albanna',
     'license': 'LGPL-3',
@@ -15,6 +15,7 @@
         'views/armc_review_views.xml',
         'views/armc_application_views.xml',
         'views/armc_message_views.xml',
+        'views/armc_visit_views.xml',
         'views/crm_views.xml',
         'views/res_config_settings_views.xml',
         'views/armc_menus.xml',

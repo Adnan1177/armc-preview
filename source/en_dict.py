@@ -24,7 +24,6 @@ EN = {
 'اختر عدد النجوم.': 'Select a star rating.',
 ' من 5': ' of 5',
 'لا يوجد طلب مسجّل بهذا الرقم.': 'No request is registered with this number.',
-'دخول الإدارة': 'Admin sign-in',
 'خطوتك الأولى': 'Your first step',
 'تبدأ بحديث.': 'starts with a conversation.',
 'احجز استشارتك الأولى، ونرسم معك الصورة كاملة إداريًا وقانونيًا وماليًا.': 'Book your initial consultation, and we will map out the full picture with you — managerial, legal, and financial.',

@@ -30,6 +30,15 @@
                             <field name="armc_otp_debug"/>
                         </setting>
                     </block>
+                    <block title="الصفحة الرئيسية">
+                        <setting help="فعّل الخيار لإخفاء القسم من الصفحة الرئيسية للموقع (عربي وإنجليزي)">
+                            <div><field name="armc_home_hide_services"/> <label for="armc_home_hide_services"/></div>
+                            <div><field name="armc_home_hide_why"/> <label for="armc_home_hide_why"/></div>
+                            <div><field name="armc_home_hide_journey"/> <label for="armc_home_hide_journey"/></div>
+                            <div><field name="armc_home_hide_reviews"/> <label for="armc_home_hide_reviews"/></div>
+                            <div><field name="armc_home_hide_cta"/> <label for="armc_home_hide_cta"/></div>
+                        </setting>
+                    </block>
                 </app>
             </xpath>
         </field>

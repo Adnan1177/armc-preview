@@ -9,12 +9,12 @@ SRC = pathlib.Path(__file__).resolve().parent
 REPO = SRC.parent
 PAGES = ['Main', 'About', 'Services', 'Service-Management', 'Service-Legal', 'Service-Accounting',
          'Booking', 'Careers', 'Contact', 'Track']
-ALL = PAGES + [p + '-EN' for p in PAGES] + ['Admin']
+ALL = PAGES + [p + '-EN' for p in PAGES]
 
 def run(*args):
     subprocess.run([sys.executable, *args], cwd=SRC, check=True, stdout=subprocess.DEVNULL)
 
-run('gensite.py'); run('adminpage.py'); run('make_en.py')
+run('gensite.py'); run('make_en.py')
 tmp = pathlib.Path(tempfile.mkdtemp())
 run('convert2.py', str(REPO / 'design'), str(tmp))
 

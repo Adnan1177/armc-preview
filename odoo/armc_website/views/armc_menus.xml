@@ -1,15 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="armc_admin_url_action" model="ir.actions.act_url">
-        <field name="name">لوحة إدارة الموقع</field>
-        <field name="url">/armc-admin</field>
-        <field name="target">new</field>
-    </record>
     <menuitem id="armc_menu_root" name="موقع ARMC" sequence="45" groups="armc_website.group_armc_manager"/>
-    <menuitem id="armc_menu_dashboard" name="لوحة الإدارة" parent="armc_menu_root" action="armc_admin_url_action" sequence="1"/>
     <menuitem id="armc_menu_leads" name="طلبات الموقع" parent="armc_menu_root" action="armc_lead_action" sequence="5"/>
     <menuitem id="armc_menu_reviews" name="التقييمات" parent="armc_menu_root" action="armc_review_action" sequence="10"/>
     <menuitem id="armc_menu_applications" name="التوظيف والتدريب" parent="armc_menu_root" action="armc_application_action" sequence="20"/>
     <menuitem id="armc_menu_messages" name="رسائل تواصل معنا" parent="armc_menu_root" action="armc_message_action" sequence="30"/>
+    <menuitem id="armc_menu_visits" name="زيارات الموقع" parent="armc_menu_root" action="armc_visit_action" sequence="40"/>
     <menuitem id="armc_menu_settings" name="الإعدادات" parent="armc_menu_root" action="armc_settings_action" sequence="90" groups="base.group_system"/>
 </odoo>

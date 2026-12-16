@@ -21,9 +21,9 @@ REPO = SRC.parent
 ROUTES = {
     'Main': '/', 'About': '/about', 'Services': '/services', 'Service-Management': '/services/management',
     'Service-Legal': '/services/legal', 'Service-Accounting': '/services/accounting', 'Booking': '/booking',
-    'Track': '/track', 'Careers': '/careers', 'Contact': '/contact', 'Admin': '/armc-admin',
+    'Track': '/track', 'Careers': '/careers', 'Contact': '/contact',
 }
-PAGES = [p for p in ROUTES if p != 'Admin']
+PAGES = list(ROUTES)
 
 
 def run(*args):
@@ -62,11 +62,10 @@ def main(module_dir):
     out.mkdir(parents=True, exist_ok=True)
     js.mkdir(parents=True, exist_ok=True)
     run('gensite.py')
-    run('adminpage.py')
     run('make_en.py')
     tmp = pathlib.Path(tempfile.mkdtemp())
     run('convert2.py', str(REPO / 'design'), str(tmp))
-    for name in PAGES + [p + '-EN' for p in PAGES] + ['Admin']:
+    for name in PAGES + [p + '-EN' for p in PAGES]:
         s = (tmp / f'{name}.html').read_text(encoding='utf-8')
         s = link_tokens(s)
         s = re.sub(r'<script src="dc-lite\.js"', '<!--ARMC_API--><script src="/armc_website/static/src/js/dc-lite.js"', s, count=1)

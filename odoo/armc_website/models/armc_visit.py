@@ -15,15 +15,23 @@ SOURCE_NAMES = {
 
 
 class ArmcVisit(models.Model):
-    """Daily page-view counters for the admin dashboard (no personal data is stored)."""
+    """Daily page-view counters, shown under ARMC website > Site visits (no personal data is stored)."""
     _name = 'armc.visit'
     _description = 'ARMC page views'
     _order = 'day desc'
 
-    day = fields.Date(required=True, index=True)
+    day = fields.Date('اليوم', required=True, index=True)
     page = fields.Char(required=True)
     source = fields.Char(required=True)
-    count = fields.Integer(default=0)
+    count = fields.Integer('الزيارات', default=0)
+    page_name = fields.Selection(list(PAGE_NAMES.items()), 'الصفحة', compute='_compute_names', store=True)
+    source_name = fields.Selection(list(SOURCE_NAMES.items()), 'المصدر', compute='_compute_names', store=True)
+
+    @api.depends('page', 'source')
+    def _compute_names(self):
+        for rec in self:
+            rec.page_name = rec.page if rec.page in PAGE_NAMES else False
+            rec.source_name = rec.source if rec.source in SOURCE_NAMES else 'other'
 
     _day_page_source_uniq = models.Constraint('UNIQUE(day, page, source)', 'One counter per day, page and source.')
 
@@ -41,7 +49,8 @@ class ArmcVisit(models.Model):
     @api.model
     def hit(self, page, source):
         self.env.cr.execute("""
-            INSERT INTO armc_visit (day, page, source, count, create_uid, write_uid, create_date, write_date)
-            VALUES ((now() AT TIME ZONE 'UTC')::date, %s, %s, 1, %s, %s, now() AT TIME ZONE 'UTC', now() AT TIME ZONE 'UTC')
+            INSERT INTO armc_visit (day, page, source, page_name, source_name, count, create_uid, write_uid, create_date, write_date)
+            VALUES ((now() AT TIME ZONE 'UTC')::date, %s, %s, %s, %s, 1, %s, %s, now() AT TIME ZONE 'UTC', now() AT TIME ZONE 'UTC')
             ON CONFLICT (day, page, source) DO UPDATE SET count = armc_visit.count + 1
-        """, (page, source, self.env.uid, self.env.uid))
+        """, (page, source, page if page in PAGE_NAMES else None, source if source in SOURCE_NAMES else 'other',
+              self.env.uid, self.env.uid))

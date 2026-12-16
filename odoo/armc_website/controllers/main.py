@@ -94,23 +94,22 @@ class ArmcPages(Website):
             return {}
 
     # ------------------------------------------------------------------ rendering
-    def _armc_render(self, key, admin=False):
+    def _armc_render(self, key):
         ar, en, is_en = self._armc_langs()
-        name = 'Admin' if admin else PAGES[key][1] + ('-EN' if is_en else '')
+        name = PAGES[key][1] + ('-EN' if is_en else '')
         html = _read_page(name)
         html = TOKEN.sub(lambda m: self._armc_url(m.group(2), ar if m.group(1) == 'A' else en), html)
         cfg = {'csrf': request.csrf_token(), 'lang': 'en' if is_en else 'ar'}
-        if key == 'booking' and not admin:
+        if key == 'booking':
             cfg.update(self._armc_fee_preview())
         html = html.replace('<!--ARMC_API-->', f'<script>window.ARMC_API = {json.dumps(cfg)};</script>', 1)
         tools = request.env['armc.tools']
         html = html.replace('__ARMC_WA__', re.sub(r'\D', '', tools.get_param('whatsapp_number', '')) or '')
-        if not admin and key in REVIEW_SCOPE:
+        if key in REVIEW_SCOPE:
             html = self._armc_fill_reviews(html, REVIEW_SCOPE[key])
-        if not admin and key == 'home':
+        if key == 'home':
             html = self._armc_apply_home(html, is_en)
-        if not admin:
-            self._armc_count_visit(key)
+        self._armc_count_visit(key)
         return request.make_response(html, headers=[('Content-Type', 'text/html; charset=utf-8'), ('Cache-Control', 'no-store')])
 
     def _armc_fill_reviews(self, html, scope):
@@ -145,11 +144,9 @@ class ArmcPages(Website):
         return html[:a] + section + html[b:]
 
     def _armc_apply_home(self, html, is_en):
-        try:
-            home = json.loads(request.env['armc.tools'].get_param('home', '{}') or '{}')
-        except ValueError:
-            home = {}
-        hidden = [HOME_SECTIONS[s['k']] for s in home.get('secs', []) if not s.get('on') and s.get('k') in HOME_SECTIONS]
+        """Hide the home-page sections switched off in Settings > ARMC website."""
+        tools = request.env['armc.tools']
+        hidden = [sel for key, sel in HOME_SECTIONS.items() if tools.get_param(f'home_hide_{key}')]
         if hidden:
             css = ', '.join(hidden) + '{display:none !important}'
             html = html.replace('</head>', f'<style>{css}</style></head>', 1)
@@ -206,10 +203,6 @@ class ArmcPages(Website):
     def armc_contact(self, **kw):
         return self._armc_render('contact')
 
-    @http.route('/armc-admin', type='http', auth='public', website=True, sitemap=False)
-    def armc_admin_page(self, **kw):
-        return self._armc_render('admin', admin=True)
-
 
 class ArmcApi(http.Controller):
     """JSON endpoints used by the pages. Business errors return {'ok': False, 'error': '...'}."""
@@ -217,7 +210,7 @@ class ArmcApi(http.Controller):
     # ------------------------------------------------------------------ OTP
     @http.route('/armc/otp/send', type='jsonrpc', auth='public', website=True, methods=['POST'])
     def otp_send(self, phone='', purpose='booking', **kw):
-        if purpose not in ('booking', 'track', 'admin'):
+        if purpose not in ('booking', 'track'):
             return _err('طلب غير صالح.')
         tools = request.env['armc.tools']
         local, _e164 = tools.normalize_phone(phone)
@@ -225,8 +218,6 @@ class ArmcApi(http.Controller):
             return _err('أدخل رقم جوال صحيحًا بصيغة 05xxxxxxxx')
         if purpose == 'track' and not self._leads_for_phone(local):
             return _err('لا يوجد طلب مسجّل بهذا الرقم.')
-        if purpose == 'admin' and not self._admin_user_for_phone(local):
-            return _err('هذا الرقم غير مسجّل كمدير للموقع.')
         ok, error = request.env['armc.otp'].issue(local, purpose)
         return _ok() if ok else _err(error)
 
@@ -376,161 +367,6 @@ class ArmcApi(http.Controller):
             'attachment': att or False, 'attachment_name': att_name or False,
         })
         return self._json(_ok())
-
-    # ------------------------------------------------------------------ admin
-    def _admin_user_for_phone(self, raw):
-        tools = request.env['armc.tools']
-        users = request.env['res.users'].sudo().search([('share', '=', False)])
-        return users.filtered(lambda u: tools.same_phone(u.partner_id.phone, raw) and u.has_group('armc_website.group_armc_manager'))[:1]
-
-    def _admin_user(self):
-        uid = request.session.get('armc_admin_uid')
-        if uid:
-            user = request.env['res.users'].sudo().browse(uid).exists()
-            if user and user.has_group('armc_website.group_armc_manager'):
-                return user
-        if request.session.uid and request.env.user.has_group('armc_website.group_armc_manager'):
-            return request.env.user
-        return None
-
-    @http.route('/armc/admin/login', type='jsonrpc', auth='public', website=True, methods=['POST'])
-    def admin_login(self, phone='', code='', **kw):
-        user = self._admin_user_for_phone(phone)
-        if not user:
-            return _err('هذا الرقم غير مسجّل كمدير للموقع.')
-        ok, error = request.env['armc.otp'].check(phone, 'admin', code)
-        if not ok:
-            return _err(error)
-        request.session['armc_admin_uid'] = user.id
-        return _ok()
-
-    @http.route('/armc/admin/logout', type='jsonrpc', auth='public', website=True, methods=['POST'])
-    def admin_logout(self, **kw):
-        request.session.pop('armc_admin_uid', None)
-        return _ok()
-
-    @http.route('/armc/admin/data', type='jsonrpc', auth='public', website=True, methods=['POST'])
-    def admin_data(self, **kw):
-        user = self._admin_user()
-        if not user:
-            return _err('')
-        env = request.env(su=True)
-        leads = env['crm.lead'].search([('armc_from_site', '=', True)], order='create_date desc', limit=300)
-        now = fields.Datetime.now()
-        orders = []
-        for lead in leads:
-            idx = lead.stage_id.armc_index
-            if idx < 0:
-                continue  # unpaid requests stay in CRM; the board shows paid ones
-            age = now - lead.create_date
-            ago = f'منذ {age.days} يوم' if age.days >= 1 else f'منذ {max(1, age.seconds // 3600)} ساعة'
-            orders.append({
-                'id': lead.armc_ref, 'lid': lead.id, 'name': lead.partner_name or lead.contact_name or lead.partner_id.name or '',
-                'svc': lead.armc_services or '', 'method': METHODS.get(lead.armc_method, ''),
-                'amount': f'{lead.armc_invoice_id.amount_total:,.2f} ر.س' if lead.armc_invoice_id else '',
-                'stage': idx, 'ago': ago, 'exc': EXCEPTIONS.get(lead.armc_exception, '') if lead.armc_exception != 'unpaid' else '',
-            })
-        reviews = [{
-            'rid': r.id, 'name': r.name, 'svc': SERVICES.get(r.service, ''), 'stars': r.stars,
-            'date': r.create_date.strftime('%d/%m'), 'status': r.state, 'home': r.on_home, 'text': r.text,
-        } for r in env['armc.review'].search([], limit=200)]
-        msg_types = dict(env['armc.message']._fields['msg_type'].selection)
-        msgs = [{
-            'mid': m.id, 'name': m.full_name, 'type': msg_types.get(m.msg_type, ''), 'date': m.create_date.strftime('%d/%m %H:%M'),
-            'att': bool(m.attachment), 'new': m.state == 'new', 'text': m.body,
-        } for m in env['armc.message'].search([], limit=200)]
-        app_states = dict(env['armc.application']._fields['state'].selection)
-        apps = [{
-            'name': a.full_name, 'type': 'توظيف' if a.kind == 'job' else 'تدريب', 'major': a.major or '', 'qual': a.qual or '',
-            'city': a.city or '', 'birk': a.birkman or '', 'date': a.create_date.strftime('%d/%m'), 'status': app_states.get(a.state, ''),
-        } for a in env['armc.application'].search([], limit=200)]
-        series, kpi = self._admin_stats(env, leads)
-        try:
-            home = json.loads(env['armc.tools'].get_param('home', '{}') or '{}')
-        except ValueError:
-            home = {}
-        return _ok(orders=orders, reviews=reviews, msgs=msgs, apps=apps, S=series, kpi=kpi, home=home, user=user.name)
-
-    def _admin_stats(self, env, leads):
-        today = fields.Date.context_today(env['res.users'])
-        visits = env['armc.visit'].search([('day', '>', today - timedelta(days=180))])
-        per_day = {}
-        for v in visits:
-            per_day[v.day] = per_day.get(v.day, 0) + v.count
-        series, kpi = {}, {'orders': {}, 'ordersD': {}, 'visitsD': {}, 'conv': {}, 'sources': [], 'pages': []}
-        for n in (7, 30, 90):
-            days = [today - timedelta(days=n - 1 - i) for i in range(n)]
-            cur = [per_day.get(d, 0) for d in days]
-            prev = sum(per_day.get(today - timedelta(days=2 * n - 1 - i), 0) for i in range(n))
-            series[str(n)] = cur
-            start = fields.Datetime.to_datetime(days[0])
-            prev_start = start - timedelta(days=n)
-            paid = leads.filtered(lambda l: l.armc_paid)
-            cur_orders = len(paid.filtered(lambda l: l.create_date >= start))
-            prev_orders = len(paid.filtered(lambda l: prev_start <= l.create_date < start))
-            pct = lambda a, b: (f'{"+" if a >= b else "−"}{abs(round((a - b) / b * 100))}%' if b else '')  # noqa: E731
-            kpi['orders'][str(n)] = str(cur_orders)
-            kpi['ordersD'][str(n)] = pct(cur_orders, prev_orders)
-            kpi['visitsD'][str(n)] = pct(sum(cur), prev)
-            kpi['conv'][str(n)] = f'{(cur_orders / sum(cur) * 100):.1f}%' if sum(cur) else '—'
-        last30 = visits.filtered(lambda v: v.day > today - timedelta(days=30))
-        total = sum(last30.mapped('count')) or 0
-        by_src, by_page = {}, {}
-        for v in last30:
-            by_src[v.source] = by_src.get(v.source, 0) + v.count
-            by_page[v.page] = by_page.get(v.page, 0) + v.count
-        kpi['sources'] = [[SOURCE_NAMES.get(k, k), round(c / total * 100) if total else 0]
-                          for k, c in sorted(by_src.items(), key=lambda x: -x[1])[:5]] or [['لا توجد زيارات بعد', 0]]
-        kpi['pages'] = [[PAGE_NAMES.get(k, k), f'{c:,}'] for k, c in sorted(by_page.items(), key=lambda x: -x[1])[:5]] or [['—', '0']]
-        return series, kpi
-
-    @http.route('/armc/admin/order', type='jsonrpc', auth='public', website=True, methods=['POST'])
-    def admin_order(self, lead_id=0, stage=None, exc=None, **kw):
-        if not self._admin_user():
-            return _err('انتهت الجلسة.')
-        lead = request.env['crm.lead'].sudo().browse(int(lead_id)).exists()
-        if not lead or not lead.armc_from_site:
-            return _err('الطلب غير موجود.')
-        vals = {}
-        if stage is not None:
-            st = request.env['crm.stage'].sudo().search([('armc_index', '=', int(stage))], limit=1)
-            if st:
-                vals['stage_id'] = st.id
-        if exc is not None:
-            vals['armc_exception'] = {v: k for k, v in EXCEPTIONS.items()}.get(exc, False)
-        if vals:
-            lead.with_user(self._admin_user()).sudo().write(vals)
-        return _ok()
-
-    @http.route('/armc/admin/review', type='jsonrpc', auth='public', website=True, methods=['POST'])
-    def admin_review(self, review_id=0, status=None, home=None, **kw):
-        if not self._admin_user():
-            return _err('انتهت الجلسة.')
-        review = request.env['armc.review'].sudo().browse(int(review_id)).exists()
-        if not review:
-            return _err('التقييم غير موجود.')
-        vals = {}
-        if status in ('pending', 'shown', 'hidden'):
-            vals['state'] = status
-        if home is not None:
-            vals['on_home'] = bool(home)
-        review.write(vals)
-        return _ok()
-
-    @http.route('/armc/admin/message_done', type='jsonrpc', auth='public', website=True, methods=['POST'])
-    def admin_message_done(self, message_id=0, **kw):
-        if not self._admin_user():
-            return _err('انتهت الجلسة.')
-        request.env['armc.message'].sudo().browse(int(message_id)).exists().write({'state': 'done'})
-        return _ok()
-
-    @http.route('/armc/admin/home', type='jsonrpc', auth='public', website=True, methods=['POST'])
-    def admin_home(self, **data):
-        if not self._admin_user():
-            return _err('انتهت الجلسة.')
-        keep = {k: data[k] for k in ('secs', 'heroTitle', 'heroText', 'btn1', 'btn2') if k in data}
-        request.env['armc.tools'].set_param('home', json.dumps(keep, ensure_ascii=False))
-        return _ok()
 
 
 class ArmcPaymentPortal(PaymentPortal):

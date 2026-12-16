@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="armc_visit_view_list" model="ir.ui.view">
+        <field name="name">armc.visit.list</field>
+        <field name="model">armc.visit</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="day"/>
+                <field name="page_name"/>
+                <field name="source_name"/>
+                <field name="count" sum="الإجمالي"/>
+            </list>
+        </field>
+    </record>
+    <record id="armc_visit_view_pivot" model="ir.ui.view">
+        <field name="name">armc.visit.pivot</field>
+        <field name="model">armc.visit</field>
+        <field name="arch" type="xml">
+            <pivot string="زيارات الموقع">
+                <field name="page_name" type="row"/>
+                <field name="source_name" type="col"/>
+                <field name="count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="armc_visit_view_graph" model="ir.ui.view">
+        <field name="name">armc.visit.graph</field>
+        <field name="model">armc.visit</field>
+        <field name="arch" type="xml">
+            <graph string="زيارات الموقع" type="line">
+                <field name="day" interval="day"/>
+                <field name="count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="armc_visit_view_search" model="ir.ui.view">
+        <field name="name">armc.visit.search</field>
+        <field name="model">armc.visit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="page_name"/>
+                <field name="source_name"/>
+                <filter name="last30" string="آخر 30 يومًا" domain="[('day', '&gt;=', (context_today() - relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <filter name="by_page" string="الصفحة" context="{'group_by': 'page_name'}"/>
+                <filter name="by_source" string="المصدر" context="{'group_by': 'source_name'}"/>
+                <filter name="by_day" string="اليوم" context="{'group_by': 'day:day'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="armc_visit_action" model="ir.actions.act_window">
+        <field name="name">زيارات الموقع</field>
+        <field name="res_model">armc.visit</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="context">{'search_default_last30': 1}</field>
+        <field name="help" type="html"><p>عدد زيارات صفحات الموقع يوميًا ومصدرها. لا تُحفظ أي بيانات شخصية عن الزوار.</p></field>
+    </record>
+</odoo>

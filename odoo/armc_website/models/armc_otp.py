@@ -13,7 +13,7 @@ MAX_SENDS_PER_HOUR = 5
 
 
 class ArmcOtp(models.Model):
-    """One-time codes sent to a mobile number (booking, «تابع طلبك», admin sign-in).
+    """One-time codes sent to a mobile number (booking and «تابع طلبك»).
 
     The code is kept only until it is used or expires (a cron wipes old rows), and no user group
     has access to this model: it is read and written with sudo by the website controllers only.
@@ -23,7 +23,7 @@ class ArmcOtp(models.Model):
     _order = 'id desc'
 
     phone = fields.Char(required=True, index=True)  # +9665XXXXXXXX
-    purpose = fields.Selection([('booking', 'طلب استشارة'), ('track', 'تابع طلبك'), ('admin', 'دخول الإدارة')], required=True)
+    purpose = fields.Selection([('booking', 'طلب استشارة'), ('track', 'تابع طلبك')], required=True)
     code = fields.Char(required=True)
     expires_at = fields.Datetime(required=True)
     attempts = fields.Integer(default=0)
