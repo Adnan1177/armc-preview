@@ -50,12 +50,18 @@ class CrmLead(models.Model):
         first_stage = self.env.ref('armc_website.stage_armc_new', raise_if_not_found=False)
         org = data.get('as') == 'منشأة'
         ref = self.env['ir.sequence'].sudo().next_by_code('armc.lead') or '/'
+        # Who receives website requests (Settings > ARMC website); empty = unassigned.
+        owner = self.env['res.users'].sudo().browse(int(tools.get_param('lead_user_id', '0') or 0)).exists()
+        team = self.env['crm.team'].sudo().browse(int(tools.get_param('lead_team_id', '0') or 0)).exists()
+        if not team and owner:
+            team = owner.sale_team_id if 'sale_team_id' in owner._fields else self.env['crm.team']
         lead = self.sudo().create({
             'type': 'opportunity',
             'name': f"{ref} — {'، '.join(services) or 'طلب استشارة'}",
             'armc_ref': ref,
             'armc_from_site': True,
-            'user_id': False,
+            'user_id': owner.id or False,
+            'team_id': team.id or False,
             'partner_id': partner.id,
             'contact_name': name,
             'partner_name': data.get('orgName') if org else False,

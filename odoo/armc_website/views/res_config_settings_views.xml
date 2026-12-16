@@ -11,6 +11,10 @@
                         <setting help="سعر المنتج وضريبته هما رسوم الجلسة الأولى">
                             <field name="armc_fee_product_id"/>
                         </setting>
+                        <setting help="الطلبات الجديدة من الموقع تُسند لهذا المستخدم وفريقه، فتظهر في CRM عنده مباشرة">
+                            <div class="row"><label class="col-lg-5" for="armc_lead_user_id"/><field name="armc_lead_user_id" class="col-lg-7"/></div>
+                            <div class="row"><label class="col-lg-5" for="armc_lead_team_id"/><field name="armc_lead_team_id" class="col-lg-7"/></div>
+                        </setting>
                         <setting help="رقم زر «راسلنا على واتساب» في الموقع">
                             <field name="armc_whatsapp_number"/>
                         </setting>

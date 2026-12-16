@@ -15,6 +15,11 @@ class ResConfigSettings(models.TransientModel):
     armc_wa_tpl_exc_info = fields.Char('قالب: بحاجة إلى معلومات', config_parameter='armc_website.wa_tpl_exc_info', default='armc_exc_info')
     armc_wa_tpl_exc_resched = fields.Char('قالب: تأجيل الموعد', config_parameter='armc_website.wa_tpl_exc_resched', default='armc_exc_resched')
     armc_wa_tpl_exc_cancel = fields.Char('قالب: إلغاء الطلب', config_parameter='armc_website.wa_tpl_exc_cancel', default='armc_exc_cancel')
+    armc_lead_user_id = fields.Many2one(
+        'res.users', 'مسؤول طلبات الموقع', config_parameter='armc_website.lead_user_id',
+        help='كل طلب استشارة جديد من الموقع يُسند لهذا المستخدم ويظهر في «My Pipeline» عنده. اتركه فارغًا ليبقى الطلب بلا مسؤول.')
+    armc_lead_team_id = fields.Many2one(
+        'crm.team', 'فريق المبيعات لطلبات الموقع', config_parameter='armc_website.lead_team_id')
     armc_whatsapp_number = fields.Char(
         'رقم واتساب «راسلنا»', config_parameter='armc_website.whatsapp_number',
         help='بالصيغة الدولية بدون + أو أصفار، مثل 9665XXXXXXXX')
