@@ -101,6 +101,25 @@
     });
   }
 
+  // A field's change event re-renders the page between pressing and releasing a button, so the
+  // browser may drop the click. If the pressed button was replaced, click its replacement once.
+  let downEl = null, pending = null;
+  const press = (e) => { const t = e.target.closest ? e.target.closest('button,a') : null; if (t || e.type === 'pointerdown') downEl = t; };
+  const release = (e) => {
+    if (!downEl || downEl.isConnected || pending) return;
+    const at = document.elementFromPoint(e.clientX, e.clientY);
+    const t = at && at.closest('button,a');
+    if (t && t.textContent.trim() === downEl.textContent.trim()) {
+      pending = t;
+      setTimeout(() => { if (pending === t && t.isConnected) t.click(); pending = null; downEl = null; }, 0);
+    }
+  };
+  document.addEventListener('pointerdown', press, true);
+  document.addEventListener('mousedown', press, true);
+  document.addEventListener('pointerup', release, true);
+  document.addEventListener('mouseup', release, true);
+  document.addEventListener('click', (e) => { if (pending && e.isTrusted && pending.contains(e.target)) pending = null; if (e.isTrusted) downEl = null; }, true);
+
   document.addEventListener('DOMContentLoaded', () => {
     tpl = document.getElementById('dc-tpl');
     root = document.getElementById('dc-root');
